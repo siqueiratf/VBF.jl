@@ -1,0 +1,81 @@
+# Portal metadata of this reproduction (schema vbf-paper-1).
+# Reviewed on 2026-11-18 against the paper (Finite Fields Appl. 88, 2023) and the code of this
+# folder. Open (README, reproduction issues): 2 (the headline N_F values at n = 12 are not in
+# the tests), 3 (Remark 1 at n = 10), 4 (Lemma 1), 5 (the proof identities), 6 (the count
+# phi(m)/2), 7 (degree 2 not asserted), and a catalog gap at n = 6.
+schema = "vbf-paper-1"
+code = []
+corpora = []
+functions = ["n12_CalderiniLiVilla2023_F1", "n12_CalderiniLiVilla2023_F2"]
+support = ["helpers.jl"]
+unassigned = []
+
+[[publications]]
+key = "Calderini_202306"
+role = "primary"
+
+[[claims]]
+id = "theorem3"
+label = "Lemma 1 and Theorem 3"
+summary = 'For $\gcd(k, m) = 1$ and $\alpha$ such that $x^{q+1} + x + \alpha$ has no root in $\mathbb{F}_{2^m}$, the bivariate family $F_1$ is APN on $\mathbb{F}_{2^m}^2$.'
+files = ["theorem3.jl"]
+targets = ["theorem3"]
+tests = ["test/test_theorem3.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = '$(m, k) \in \{(3, 1), (4, 1), (4, 3)\}$: APN; the helpers refuse $k$ with $\gcd(k, m) \ne 1$, where the family is not APN (differential uniformity 4 or 8)'
+api = ["SBox", "differential_uniformity", "is_permutation", "gf_mul", "gf_pow", "primitive_polynomial"]
+review = "done"
+
+[[claims]]
+id = "theorem4"
+label = "Lemma 3 and Theorem 4"
+summary = 'The bivariate family $F_2$ is APN under the conditions of Theorem 4.'
+files = ["theorem4.jl"]
+targets = ["theorem4"]
+tests = ["test/test_theorem4.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = 'the tested dimensions; the identities of the proof, Eqs. (7) and (9), are not reproduced'
+api = ["differential_uniformity", "gf_inv", "gf_is_dth_power", "gf_mul", "gf_pow", "gf_trace", "primitive_polynomial", "subfield_elements"]
+review = "done"
+
+[[claims]]
+id = "theorem5"
+label = "Theorem 5 and Section 5"
+summary = 'The Walsh spectra of the functions of the two families.'
+files = ["theorem5.jl"]
+targets = ["theorem5"]
+tests = ["test/test_theorem5.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = 'the tested pairs $(m, k)$'
+api = ["SBox", "absolute_walsh_spectrum", "differential_uniformity", "is_3_to_1", "primitive_polynomial"]
+review = "done"
+
+[[claims]]
+id = "section4_1"
+label = "Section 4.1 and Table 3"
+summary = 'The invariant $N_F$ at $n = 12$ separates $F_1$ and $F_2$ from all the known families of Table 2, so both families are new.'
+files = ["section4_1.jl", "table3.jl"]
+targets = ["section4_1", "table3"]
+tests = ["test/test_table3.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = 'all 11 rows of the known families and the two new rows reproduce, by the targets; the tests do not compute $N_F$ at $n = 12$ (README, issue 2)'
+note = 'Table 2 has two misprints: row 9 (Zhou-Pott) writes $x$ where $y$ is meant, and as printed it is not APN; row 12 (Göloğlu-Kölsch) mixes the exponents $i$ and $k$, and only $i = k$ is APN (README, P1 and P2). The code uses the corrected forms.'
+api = ["SBox", "differential_uniformity", "differential_spectrum", "nonbent_signature", "ortho_derivative", "gold_apn", "bcp_apn", "taniguchi_apn", "is_quadratic_apn", "is_permutation", "terms_to_lut"]
+review = "done"
+
+[[claims]]
+id = "remark1"
+label = "Remark 1"
+summary = 'For small $m$, the new families are CCZ-equivalent to known functions.'
+files = ["remark1.jl"]
+targets = ["remark1"]
+tests = []
+verification = "computational-check"
+completeness = "partial"
+scope = 'the smaller case only; the case $n = 10$ is taken from the paper (README, issue 3)'
+api = ["are_ccz_equivalent", "primitive_polynomial"]
+review = "done"

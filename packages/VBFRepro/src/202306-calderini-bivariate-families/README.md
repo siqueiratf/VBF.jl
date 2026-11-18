@@ -89,7 +89,10 @@ layout — these are OCR artifacts of the extracted `.tex`, not errors in the pu
 
 ## Reproduction Issues
 
-### 1. `family_f1_lut` / `find_alpha` / `has_no_root_projective` do not enforce Theorem 3's `gcd(k,m) = 1`, and silently return non-APN functions
+### 1. `family_f1_lut` / `find_alpha` / `has_no_root_projective` do not enforce Theorem 3's `gcd(k,m) = 1`, and silently return non-APN functions [RESOLVED 2026-11-18]
+
+> `find_alpha` and `family_f1_lut` throw `ArgumentError` when gcd(k, m) ≠ 1; the Theorem 3
+> test asserts it. `has_no_root_projective` is a plain predicate and stays unguarded.
 
 - **Location**: `helpers.jl:16` (`has_no_root_projective`), `:27` (`find_alpha`), `:34`
   (`family_f1_lut`)

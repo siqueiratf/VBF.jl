@@ -27,4 +27,7 @@
     m4k3 = findfirst(r -> r.m == 4 && r.k == 3, results)
     @test m4k3 !== nothing
     @test results[m4k3].apn
+    # Theorem 3 assumes gcd(k, m) = 1; the helpers refuse other k (README, issue 1).
+    @test_throws ArgumentError find_alpha(4, 2)
+    @test_throws ArgumentError family_f1_lut(6, 3, 1)
 end

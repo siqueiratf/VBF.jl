@@ -25,6 +25,9 @@ function has_no_root_projective(m::Int, k::Int, alpha::Int;
 end
 
 function find_alpha(m::Int, k::Int; modulus::Int = primitive_polynomial(m))
+    # Theorem 3 and Lemma 1 assume gcd(k, m) = 1; otherwise the family is not APN
+    # (README, issue 1).
+    gcd(k, m) == 1 || throw(ArgumentError("Theorem 3 needs gcd(k, m) = 1, got k = $k, m = $m"))
     for alpha in 1:(1 << m) - 1
         has_no_root_projective(m, k, alpha; modulus = modulus) && return alpha
     end
@@ -33,6 +36,7 @@ end
 
 function family_f1_lut(m::Int, k::Int, alpha::Int;
                        modulus::Int = primitive_polynomial(m))
+    gcd(k, m) == 1 || throw(ArgumentError("Theorem 3 needs gcd(k, m) = 1, got k = $k, m = $m"))
     q  = 1 << k
     q2 = 1 << (2 * k)
     len = 1 << m
