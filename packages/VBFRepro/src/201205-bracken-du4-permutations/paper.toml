@@ -1,0 +1,107 @@
+# Portal metadata of this reproduction (schema vbf-paper-1).
+# Reviewed on 2026-11-18 against the paper (Finite Fields Appl. 18, 2012) and the code of this
+# folder. Not reproduced (README): the signed Walsh histograms at n = 30, the general family G
+# of Section 1 beyond the finite instance, and the CCZ-inequivalence for t = 2, which the paper
+# itself only expects.
+schema = "vbf-paper-1"
+code = []
+corpora = []
+functions = []
+support = ["helpers.jl"]
+unassigned = []
+
+[[publications]]
+key = "Bracken_201205"
+role = "primary"
+
+[[claims]]
+id = "theorem1_1"
+label = "Theorem 1.1"
+summary = 'For $n = 3k$, $k$ even, $3 \nmid k$, $k/2$ odd, $\gcd(3k, s) = 2$ and $3 \mid k + s$, $F(x) = \alpha x^{2^s+1} + \alpha^{2^k} x^{2^{-k} + 2^{k+s}}$ is a differentially 4-uniform permutation with Walsh values in $\{0, \pm 2^{n/2}, \pm 2^{(n+2)/2}\}$.'
+files = ["theorem1_1.jl", "orbit_certificate.jl"]
+targets = ["theorem1_1", "orbit_certificate", "verify_certificate"]
+tests = ["test/test_theorem1_1.jl", "test/test_orbit_certificate.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = '$n = 30$, $(k, s) = (10, 2)$: a finite certificate over all 49,981 distinct coefficients (derivative and polar ranks 28, augmented ranks 29) gives differential uniformity 4, a permutation and nonzero Walsh values in $\{\pm 65536\}$; an independent verifier without VBF replays every row. $n = 6$ is the only smaller instance and is degenerate.'
+note = 'At $n = 6$ ($k = 2$, $s = 4$) the two exponents are equal modulo 63 and $F$ is linearly equivalent to $x^5$, so the smallest instance is not a new function.'
+api = ["gf_multiplicative_order", "gf_trace", "are_linear_equivalent"]
+review = "done"
+
+[[claims]]
+id = "lemma2_1"
+label = "Lemma 2.1"
+summary = 'With $t = \gcd(3k, s)$, $3 \nmid k$ and $3 \mid k + s$, $F$ is a permutation if and only if $k/t$ is odd.'
+files = ["section2.jl"]
+targets = ["section2"]
+tests = ["test/test_section2.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = 'all 12 feasible $(k, s)$ with $n = 3k \le 15$: the permutation property agrees with the parity of $k/t$; for $t = 1$, $F$ equals $\alpha$ times the core construction bcp_apn on every point'
+api = ["SBox", "is_permutation", "bcp_apn"]
+review = "done"
+
+[[claims]]
+id = "lemma3_1"
+label = "Lemma 3.1"
+summary = 'The function $F$ is differentially $2^t$-uniform, with differential spectrum $\{0, 2^t\}$.'
+files = ["section3.jl"]
+targets = ["section3"]
+tests = ["test/test_section3.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = '9 instances (12 with full_search), $t \in \{1, 2, 4, 5\}$: spectra $\{0, 2\}$, $\{0, 4\}$, $\{0, 16\}$, $\{0, 32\}$'
+api = ["SBox", "differential_spectrum", "differential_uniformity"]
+review = "done"
+
+[[claims]]
+id = "section4"
+label = "Lemmas 4.1 and 4.2"
+summary = 'A bound of $2^d$ on the roots of a linearized polynomial (Lemma 4.1) and the resulting bound on the Walsh values of $F$ (Lemma 4.2).'
+files = ["section4.jl"]
+targets = ["section4"]
+tests = ["test/test_section4.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = 'Lemma 4.1: 8 seeded random trials for $n \in \{6, 8, 9\}$, $d \le 3$; Lemma 4.2: the rows with $k/t$ odd, where the bounds 4, 16, 256, 256 and 1024 are attained'
+api = ["SBox", "lat", "linearity", "nonlinearity", "absolute_walsh_spectrum", "walsh_hadamard!"]
+review = "done"
+
+[[claims]]
+id = "table1"
+label = "Table 1"
+summary = 'Known differentially 4-uniform permutations with high nonlinearity, with their degree, linearity and Walsh values.'
+files = ["section5.jl"]
+targets = ["section5"]
+tests = ["test/test_section5.jl"]
+verification = "replication"
+completeness = "complete"
+scope = 'every row recomputed: permutation, differential uniformity 4, degree, linearity, nonlinearity and set of Walsh values'
+api = ["SBox", "is_permutation", "differential_uniformity", "algebraic_degree", "lat", "linearity", "nonlinearity"]
+review = "done"
+
+[[claims]]
+id = "section5"
+label = "Section 5"
+summary = 'The new permutations are CCZ-inequivalent to the inverse function.'
+files = ["section5.jl"]
+targets = ["section5"]
+tests = ["test/test_section5.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = '$n = 6$: the Walsh values of the inverse function are not in $\{0, \pm 8, \pm 16\}$, while those of $F$ are'
+api = ["SBox", "lat", "gf_monomial_lut", "are_linear_equivalent"]
+review = "done"
+
+[[claims]]
+id = "problem5_1"
+label = "Problem 5.1"
+summary = 'The open problem of Section 5: whether the function $G$ of Problem 5.1 is a differentially $2^t$-uniform permutation.'
+files = ["problem5_1.jl"]
+targets = ["problem5_1"]
+tests = ["test/test_problem5_1.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = '$t = 1$: over all 993 pairs $(v, w)$ and six primitive $u$, $G$ is not always a permutation, which answers the permutation half in the negative; the differential half holds on every sample'
+api = ["SBox", "is_permutation", "differential_uniformity"]
+review = "done"
