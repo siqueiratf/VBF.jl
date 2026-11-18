@@ -1,0 +1,81 @@
+# Portal metadata of this reproduction (schema vbf-paper-1).
+# Reviewed on 2026-11-18 against the paper (IEEE Trans. Inf. Theory 68(1), 2022) and the code of
+# this folder. The audit note at the top of README.md (2026-10-10) supersedes the dated review.
+# Not reproduced (README): Table 1, the three explicit functions, the extended Walsh spectra of
+# Section 4.2, the LE-automorphism search of Section 4, and the switching of Section 5.
+schema = "vbf-paper-1"
+code = []
+corpora = ["beierleleander2022_n8"]
+functions = []
+support = ["helpers.jl"]
+unassigned = []
+
+[[publications]]
+key = "Beierle_202201"
+role = "primary"
+
+[[claims]]
+id = "algorithm1"
+label = "Algorithm 1"
+summary = 'The recursive tree search for quadratic APN functions (QuadraticAPNSearch).'
+files = ["algorithm1.jl"]
+targets = ["algorithm1"]
+tests = ["test/test_algorithm1.jl"]
+verification = "replication"
+completeness = "partial"
+scope = 'the basic variant: the search finds solutions, and each is APN of degree 2'
+api = ["SBox", "differential_uniformity", "algebraic_degree"]
+review = "done"
+
+[[claims]]
+id = "lemmas4_5"
+label = "Lemmas 4 and 5"
+summary = 'The fixed points and the cycles of the linear self-equivalences used to search the canonical classes of Section 4.2.'
+files = ["lemma4.jl", "lemma5.jl"]
+targets = ["lemma4", "lemma5"]
+tests = ["test/test_lemma4.jl", "test/test_lemma5.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = 'the two counting functions on small permutations; the search that uses them is not implemented'
+api = []
+review = "done"
+
+[[claims]]
+id = "proposition1"
+label = "Proposition 1"
+summary = 'Different ortho-derivative spectra prove that two quadratic APN functions are CCZ-inequivalent.'
+files = ["proposition1.jl"]
+targets = ["proposition1"]
+tests = ["test/test_proposition1.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = 'the ortho-derivative spectrum is computed for Gold functions; the statement itself is not tested on pairs (README, issue 6)'
+api = ["ortho_derivative", "differential_spectrum", "gold_apn"]
+review = "done"
+
+[[claims]]
+id = "dataset"
+label = "Published dataset"
+summary = 'The 12,921 new quadratic APN functions of the paper, all APN and quadratic.'
+files = ["catalog_validation.jl", "dataset_validation.jl"]
+targets = ["catalog_validation", "dataset_counts", "verify_apn", "verify_quadratic"]
+tests = ["test/test_catalog_validation.jl", "test/test_dataset_validation.jl", "test/test_optional_inputs.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = 'the catalog corpus beierleleander2022_n8 has 12,923 entries, read from sboxU; the original dataset is optional input and is absent, so the checks of its count and properties stay inconclusive'
+note = 'The paper describes 12,921 functions; the sboxU copy in the catalog has 12,923. Equality with the original dataset is not established.'
+api = ["SBox", "algebraic_degree", "differential_uniformity", "VBFCatalog.load_catalog", "VBFCatalog.list_corpora", "VBFCatalog.corpus_length", "VBFCatalog.corpus_function"]
+review = "done"
+
+[[claims]]
+id = "table1"
+label = "Table 1"
+summary = 'The new instances for $n = 8$ by class of the linear self-equivalence, with their extended Walsh spectra.'
+files = ["table1_invariants.jl"]
+targets = ["table1_invariants"]
+tests = ["test/test_table1_invariants.jl"]
+verification = "computational-check"
+completeness = "not-reproduced"
+scope = 'the target reports the reconstruction as unsupported: the class of each instance and the comparison set of 8192 instances are not available'
+api = []
+review = "done"
