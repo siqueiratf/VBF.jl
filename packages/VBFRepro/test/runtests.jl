@@ -265,8 +265,8 @@ end
 
 @testset "Makefile targets: one rule line with several names" begin
     mktempdir() do dir
-        write(joinpath(dir, "Makefile"), "x ?= 1\ntest:\n\techo\nalpha beta  gamma:\n\techo\nV := 2\n")
-        @test VBFRepro.makefile_targets(dir).rules == ["test", "alpha", "beta", "gamma"]
+        write(joinpath(dir, "Makefile"), "x ?= 1\ntest:\n\techo\nalpha beta  gamma:\n\techo\ndelta \\\nepsilon:\n\techo\nV := 2\n")
+        @test VBFRepro.makefile_targets(dir).rules == ["test", "alpha", "beta", "gamma", "delta", "epsilon"]
     end
 end
 

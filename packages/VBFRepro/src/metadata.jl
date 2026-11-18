@@ -32,7 +32,8 @@ claim_id(label::AbstractString) = replace(lowercase(replace(label, r"\s+" => "")
 
 """Make targets with their help text (from `  name   text` lines of the help target)."""
 function makefile_targets(path)
-    text = read(joinpath(path, "Makefile"), String)
+    # A rule can continue over several lines with a final backslash: join those lines first.
+    text = replace(read(joinpath(path, "Makefile"), String), r"\\\r?\n" => " ")
     # A rule line can name several targets ("proposition2 proposition3: ..."); each counts.
     rules = String[t for m in eachmatch(r"^([A-Za-z0-9_]+(?:[ \t]+[A-Za-z0-9_]+)*)[ \t]*:(?!=)"m, text)
                    for t in split(m[1])]
