@@ -6,7 +6,9 @@
     count4 = 0
     for u in 1:N-1, v in u+1:N-1
         pred = theorem1_predict(u, v, n, mod)
-        actual = differential_uniformity(inverse_swap(u, v, n; modulus=mod))
+        G = inverse_swap(u, v, n; modulus=mod)
+        @test is_permutation(G)    # the swap keeps the permutation property
+        actual = differential_uniformity(G)
         @test actual == pred.predicted
         actual == 4 && (count4 += 1)
     end

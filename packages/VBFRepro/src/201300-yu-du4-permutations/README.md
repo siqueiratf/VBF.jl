@@ -174,7 +174,9 @@ constructed function.
         `[missing]` / `[out of scope]` tag.
 
 8. **The permutation property — the paper's title claim — is never verified on
-   any output.**
+   any output.** **[PARTIALLY RESOLVED 2026-11-18]** The tests now assert
+   `is_permutation` on all 2016 swaps of the Dillon permutation and on all 105
+   inverse swaps at n = 4. The reports do not print it yet (plan step 2).
    - **Location**: `proposition1.jl:23` (input only); `theorem1.jl` and
      `proposition3.jl` contain no `is_permutation` call.
    - **Symptom**: a reproduction of a paper titled "…Differentially 4 Uniform

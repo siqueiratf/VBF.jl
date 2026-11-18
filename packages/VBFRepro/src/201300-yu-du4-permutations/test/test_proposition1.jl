@@ -15,6 +15,9 @@
     @test differential_uniformity(G01) == 4
     @test parameter_A_from_ddt(G01) == 54
 
+    # A swap of two outputs keeps the permutation property (.tex l.247): all 2016 swaps.
+    @test all(is_permutation(swap_function(F, i, j)) for i in 0:63 for j in i+1:63)
+
     # Spot-check: a few more swaps give δ ∈ {2,4}
     for (i, j) in [(0, 2), (1, 3), (10, 20), (30, 50)]
         G = swap_function(F, i, j)

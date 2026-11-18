@@ -1,0 +1,67 @@
+# Portal metadata of this reproduction (schema vbf-paper-1).
+# Reviewed on 2026-11-18 against the paper (Chinese J. Electron. 22(3), 2013) and the code of
+# this folder. Not reproduced (README, Missing items): Lemmas 1 to 3, Corollaries 1 and 2,
+# Proposition 2, the CCZ-inequivalence conclusion of the abstract, and the coefficient counts.
+schema = "vbf-paper-1"
+code = []
+corpora = []
+functions = []
+support = ["helpers.jl"]
+unassigned = []
+
+[[publications]]
+key = "Yuyin_201300"
+role = "primary"
+
+[[claims]]
+id = "table1"
+label = "Table 1"
+summary = 'The APN permutation of Dillon on $\mathbb{F}_2^6$.'
+files = ["proposition1.jl"]
+targets = ["proposition1"]
+tests = ["test/test_proposition1.jl"]
+verification = "transcription"
+completeness = "complete"
+scope = "the table equals the Dillon permutation of the library on every entry; a permutation with differential uniformity 2"
+api = ["dillon_apn_permutation", "SBox", "is_permutation", "differential_uniformity"]
+review = "done"
+
+[[claims]]
+id = "proposition1"
+label = "Proposition 1 and Example 1"
+summary = 'If two output values of an APN function are exchanged, the result has differential uniformity 2 or 4; Example 1 gives $\delta = 4$ and $A = 54$ for $F_{(0,1)}$, and 1176 examples come from the Dillon permutation.'
+files = ["proposition1.jl"]
+targets = ["proposition1"]
+tests = ["test/test_proposition1.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = 'the Dillon permutation, $n = 6$: all 2016 swaps have differential uniformity 4 and stay permutations; Example 1 and the count 1176 agree'
+api = ["dillon_apn_permutation", "SBox", "differential_uniformity", "is_permutation"]
+review = "done"
+
+[[claims]]
+id = "proposition3"
+label = "Proposition 3 and Remark 1"
+summary = 'The swaps $I_{(0,v)}$ of the inverse function (Eqs. (6) and (7)): differential uniformity 6 exactly when $m$ is even; Remark 1 gives their nonlinearity.'
+files = ["proposition3.jl"]
+targets = ["proposition3"]
+tests = ["test/test_proposition3.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = '$m = 1$ to 4, every $v$: Eq. (6) equals the swap; $\delta = 6$ for $m = 2, 4$ and $4$ for $m = 3$; nonlinearity 112 for $m = 4$ and 24 for $m = 3$'
+api = ["SBox", "differential_uniformity", "nonlinearity", "gf_inv", "gf_mul", "gf_pow"]
+review = "done"
+
+[[claims]]
+id = "theorem1"
+label = "Theorem 1 and Remark 2"
+summary = 'A trace criterion (Eqs. (9) and (10)) for a swap $I_{(u,v)}$ of the inverse function to be differentially 4-uniform; for $n = 8$, 9180 of the 32385 pairs qualify.'
+files = ["theorem1.jl"]
+targets = ["theorem1"]
+tests = ["test/test_theorem1.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = '$n = 2, 4, 6, 8$: the criterion agrees with the computed differential uniformity (0 mismatches); $n = 8$: 32385 pairs, 9180 with $\delta = 4$; the example $I_{(g, g^{12})}$ has $\delta = 4$, nonlinearity 110 and $A = 477$; all swaps tested at $n = 4$ are permutations'
+note = 'Remark 2 states that each of the 32385 functions has more than 230 nonzero coefficients; the computed range is 169 to 254, with 765 functions at 230 or fewer (README, paper issue 1).'
+api = ["SBox", "differential_uniformity", "nonlinearity", "gf_inv", "gf_mul", "gf_trace", "conway_polynomial"]
+review = "done"
