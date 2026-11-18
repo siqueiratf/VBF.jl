@@ -1,0 +1,105 @@
+# Portal metadata of this reproduction (schema vbf-paper-1).
+# Reviewed on 2026-11-18 against the paper (IEEE Trans. Inf. Theory, 2020) and the code of this
+# folder. The audit note at the top of README.md (2026-10-10) supersedes the older R6 text.
+# Open (README): R8, the n = 8 co-headline result; Conjecture VII.2 (not testable).
+schema = "vbf-paper-1"
+code = []
+corpora = []
+functions = []
+support = ["helpers.jl"]
+unassigned = []
+
+[[publications]]
+key = "Budaghyan_202008"
+role = "primary"
+
+[[claims]]
+id = "section7b"
+label = "Section VII-B"
+summary = 'The isotopic shift of Theorem VI.3 gives a new quadratic APN function on $\mathbb{F}_{2^9}$ (Table I, row 8), CCZ-inequivalent to every known APN function.'
+files = ["section7.jl", "table1.jl"]
+targets = ["section7", "table1"]
+tests = ["test/test_section7.jl", "test/test_table1.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = 'the new function equals the explicit polynomial of the paper on every point (APN, degree 2, not a permutation); its EA mugshot differs from those of the 7 known rows of Table I and of the 5 quadratic $n = 9$ functions of the catalog, which proves CCZ-inequivalence between quadratic APN functions. The 4 power functions of the catalog are not quadratic; their exclusion is the argument of the paper, not a computation.'
+api = ["apn_ea_mugshot", "algebraic_degree", "differential_uniformity", "gold_apn", "gf_trace", "VBFCatalog.load_apn_function"]
+review = "done"
+
+[[claims]]
+id = "section7a"
+label = "Section VII-A"
+summary = 'The APN function $x^9 + \mathrm{Tr}(x^3)$ on $\mathbb{F}_{2^8}$ arises as an isotopic shift $G_{3,L}$ with $k = 4$, $m = 2$.'
+files = ["section7.jl"]
+targets = ["section7"]
+tests = ["test/test_section7.jl"]
+verification = "computational-check"
+completeness = "not-reproduced"
+scope = 'only the APN property of $x^9 + \mathrm{Tr}(x^3)$ is checked; the isotopic shift is not built, because the paper does not give the map $L$ and the search is not done (README, R8)'
+api = ["differential_uniformity", "gf_trace"]
+review = "done"
+
+[[claims]]
+id = "section7d"
+label = "Section VII-D"
+summary = 'Each quadratic APN function of the classification for $n = 6$ is EA-equivalent to an isotopic shift of the Gold function $x^3$, with $L$ a permutation and with $L$ 2-to-1.'
+files = ["section7d.jl"]
+targets = ["section7d", "section7d_discover"]
+tests = ["test/test_section7d.jl"]
+verification = "computational-check"
+completeness = "complete"
+scope = 'all 13 named representatives (Edel and Pott, Table 5): 26 replayed certificates, each with explicit linear maps checked on all 64 points; the search found all 26 witnesses after 65,614,477 sampled maps (seed 20261010)'
+api = ["F2LinearMap", "F2AffineMap", "rank_f2", "is_qam", "gold_apn", "encode_quadratic", "apn_ea_mugshot", "partition_refinement_equivalence"]
+review = "done"
+
+[[claims]]
+id = "section4"
+label = "Theorem IV.1 and Corollary IV.2"
+summary = 'Properties of the isotopic shift $F_L(x) = F(x + L(x)) - F(x) - F(L(x))$ of a function $F$ (Definition I.1).'
+files = ["section4.jl"]
+targets = ["section4"]
+tests = ["test/test_section4.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = 'the Gold function with a positive case ($L = x^2$ gives $F_L \ne 0$) and a discriminating negative case for Corollary IV.2(ii)'
+api = ["gold_apn", "terms_to_lut", "zero_linear_map", "identity_linear_map"]
+review = "done"
+
+[[claims]]
+id = "section5"
+label = "Theorem V.1"
+summary = 'Conditions on the linear map $L$ for the isotopic shift to be APN, with $L$ a permutation or 2-to-1.'
+files = ["section5.jl"]
+targets = ["section5"]
+tests = ["test/test_section5.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = 'every linear map $L$ with one or two terms at $n = 6$; both shapes of $L$ occur'
+api = ["gold_apn", "terms_to_lut", "kernel_f2", "is_permutation", "SBox", "differential_uniformity"]
+review = "done"
+
+[[claims]]
+id = "section6"
+label = "Theorems VI.2 and VI.3"
+summary = 'Isotopic shifts of the Gold functions by maps over subfields, with the conditions (i) to (iii) of Theorem VI.3.'
+files = ["section6.jl"]
+targets = ["section6"]
+tests = ["test/test_section6.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = 'the conditions (i), (ii) and (iii) on the instances of the paper'
+api = ["gold_apn", "terms_to_lut", "in_subfield", "are_linear_equivalent", "are_ea_equivalent", "SBox", "differential_uniformity", "primitive_polynomial"]
+review = "done"
+
+[[claims]]
+id = "proposition_vi1"
+label = "Proposition VI.1"
+summary = 'The normalisation of the linear map $L$ under scalar and Frobenius actions.'
+files = ["proposition_vi1.jl"]
+targets = ["proposition_vi1"]
+tests = ["test/test_proposition_vi1.jl"]
+verification = "computational-check"
+completeness = "complete"
+scope = 'all 512 coefficient vectors at $n = 3$ under all 21 group actions, with explicit linear witnesses; the result is a minimum over the orbit, not an EA canonical form'
+api = ["gf_primitive_element", "terms_to_lut", "gold_apn", "is_permutation", "SBox"]
+review = "done"
