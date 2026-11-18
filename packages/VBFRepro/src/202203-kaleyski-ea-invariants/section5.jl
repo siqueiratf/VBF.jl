@@ -5,7 +5,8 @@
 #
 # Paper claims (bounded verification on catalog APN functions):
 #   - For n even: partitions have many distinct classes (mostly 12–16 buckets).
-#   - "Gold-like" partition (3 classes: sizes 1, 70, 185 for n=8) is rarest.
+#   - "Gold-like" partition (3 classes: sizes 1, 85, 170 for n=8; the paper prints
+#     1, 70, 185) is rarest.
 #   - For n odd (n=5,7): trivial partition = 2 buckets ({0} and F₂ⁿ\{0}).
 #   - Distinct partitions outnumber functions (most partitions are unique).
 #
@@ -36,7 +37,7 @@ end
     is_gold_like_partition(p::EAPartition) -> Bool
 
 True iff the partition has exactly 3 buckets (Gold-like structure).
-At n=8 this corresponds to sizes [1, 70, 185]; at other n the sizes differ
+At n=8 this corresponds to sizes [1, 85, 170] (the paper prints [1, 70, 185]); at other n the sizes differ
 but the 3-class structure is the Gold hallmark.
 """
 is_gold_like_partition(p::EAPartition) = nbuckets(p) == 3
@@ -123,15 +124,17 @@ function section5_survey(
         print_kv("  Gold x^3 n=$n bucket sizes", sort(p.bucket_sizes; rev = true), io)
     end
 
-    # n=8 Gold-like claim: sizes should be [185, 70, 1]
+    # n=8 Gold-like partition. The paper prints sizes 1, 70, 185; the computed sizes are
+    # 1, 85, 170 (the cube / non-cube split, (2^8-1)/3 = 85), and |K| = 680 agrees with the
+    # paper's own Table 1 (README, paper issue 1).
     if 8 in n_values
         F8 = gold_x3(8)
         p8 = ea_partition(F8, k)
-        expected = [185, 70, 1]
+        expected = [170, 85, 1]
         sizes8 = sort(p8.bucket_sizes; rev = true)
         gold8_ok = (sizes8 == expected)
         print_check(
-            "Gold x^3 n=8 partition = [185, 70, 1] (paper Section 5)",
+            "Gold x^3 n=8 partition = [170, 85, 1] (the paper prints [185, 70, 1])",
             gold8_ok,
             io,
         )

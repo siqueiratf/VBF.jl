@@ -1,0 +1,94 @@
+# Portal metadata of this reproduction (schema vbf-paper-1).
+# Reviewed on 2026-11-18 against the paper (2022) and the code of this folder. Open (README,
+# reproduction issues): 2 (gold_x3 fails for n >= 9), 3 and 4 (Propositions 1 and 2 have no
+# real test), 5 (the x^15 counterexample), 6 (Table 1: 1 row of 37), 9 (Proposition 7),
+# 10 (Proposition 6 through |K| only).
+schema = "vbf-paper-1"
+code = []
+corpora = []
+functions = []
+support = ["helpers.jl"]
+unassigned = []
+
+[[publications]]
+key = "Kaleyski_202203"
+role = "primary"
+
+[[claims]]
+id = "algorithm1"
+label = "Algorithm 1"
+summary = 'The partition of $\mathbb{F}_2^n$ by the multiplicities of the sums of $k$ values, an EA invariant.'
+files = ["algorithm1.jl"]
+targets = ["algorithm1"]
+tests = ["test/test_algorithm1.jl"]
+verification = "replication"
+completeness = "partial"
+scope = 'the partition covers the field, and two EA-equivalent functions at $n = 6$ have equal partition signatures; one row of Table 1'
+api = ["SBox", "ea_partition", "ea_partition_signature", "nbuckets", "VBFCatalog.load_catalog", "VBFCatalog.list_functions", "VBFCatalog.load_sbox"]
+review = "done"
+
+[[claims]]
+id = "algorithm2"
+label = "Algorithm 2"
+summary = 'The outer linear permutations $A_1$ that respect the partitions of two functions.'
+files = ["algorithm2.jl"]
+targets = ["algorithm2"]
+tests = ["test/test_algorithm2.jl"]
+verification = "replication"
+completeness = "partial"
+scope = '1008 partition automorphisms for the Gold function at $n = 6$, and a large group for the trivial partition at $n = 5$'
+api = ["SBox", "ea_partition", "enumerate_bucket_maps", "outer_permutations", "partition_automorphisms"]
+review = "done"
+
+[[claims]]
+id = "algorithm3"
+label = "Algorithm 3"
+summary = 'The recovery of the inner linear permutation $A_2$ once $A_1$ is known.'
+files = ["algorithm3.jl"]
+targets = ["algorithm3"]
+tests = ["test/test_algorithm3.jl"]
+verification = "replication"
+completeness = "partial"
+scope = 'one demonstration: the recovered map equals the planted bijection'
+api = ["SBox", "inner_permutation"]
+review = "done"
+
+[[claims]]
+id = "proposition4"
+label = "Proposition 4"
+summary = 'The multiplicities of the sums of $k$ values can be computed from the Walsh transform.'
+files = ["proposition4.jl"]
+targets = ["proposition4"]
+tests = ["test/test_proposition4.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = 'the direct count equals the Walsh formula for the tested functions, $n = 5, 6$'
+api = ["SBox", "ea_multiplicities", "VBFCatalog.load_catalog", "VBFCatalog.list_functions", "VBFCatalog.load_sbox"]
+review = "done"
+
+[[claims]]
+id = "propositions1_2"
+label = "Propositions 1 and 2"
+summary = 'The partition is invariant under EA-equivalence, and maps the classes of one function to those of an equivalent one.'
+files = ["proposition1.jl"]
+targets = ["proposition1"]
+tests = []
+verification = "computational-check"
+completeness = "partial"
+scope = 'checked only with partners that differ by constants, so the linear parts are the identity and the content of the propositions is not exercised; no test file (README, issues 3 and 4)'
+api = ["SBox", "are_ea_equivalent", "sigma_multiplicities"]
+review = "done"
+
+[[claims]]
+id = "section5"
+label = "Section 5"
+summary = 'The partitions of the known APN functions: trivial for odd $n$, and a rare Gold-like partition with three classes.'
+files = ["section5.jl"]
+targets = ["section5"]
+tests = ["test/test_section5.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = 'odd $n$: trivial partitions; $n = 6$: Gold-like sizes 1, 21, 42; $n = 8$: Gold-like sizes 1, 85, 170'
+note = 'The paper prints the $n = 8$ sizes as 1, 70, 185. The computed sizes are 1, 85, 170 (the cube and non-cube split), and $|K| = 680$ agrees with Table 1 of the paper (README, paper issue 1).'
+api = ["ea_partition", "nbuckets", "VBFCatalog.load_catalog", "VBFCatalog.list_functions", "VBFCatalog.load_sbox"]
+review = "done"

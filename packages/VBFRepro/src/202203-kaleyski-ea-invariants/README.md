@@ -186,7 +186,9 @@ for every `n ≥ 9`, and a hard-coded partition constant is both wrong and on a 
   3. Add the n=8 Gold row `|K| = 680` — **verified**.
   4. Record the `7` as an open question rather than silently omitting 36 rows.
 
-### 7. `section5.jl` hard-codes the paper's wrong n=8 partition, on a dead code path
+### 7. `section5.jl` hard-codes the paper's wrong n=8 partition, on a dead code path [RESOLVED 2026-11-18]
+
+> The check now expects the computed sizes [170, 85, 1] and names the misprint of the paper.
 
 - **Location**: `section5.jl:126-138`, `expected = [185, 70, 1]` (line 130).
 - **Symptom**: it is guarded by `if 8 in n_values`, but the default is `[5,6]`
