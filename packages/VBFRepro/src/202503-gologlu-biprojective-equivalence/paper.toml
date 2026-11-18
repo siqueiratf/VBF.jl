@@ -1,0 +1,94 @@
+# Portal metadata of this reproduction (schema vbf-paper-1).
+# Reviewed on 2026-11-18 against the paper (Combinatorial Theory 5(3), 2025) and the code of
+# this folder. The appendix files (Lemma A.1, Lemma B.2, Theorems B.3 and C.3) have tests but
+# no Make target. Open (README, reproduction issues 2 to 5): code-level duplication and cost.
+schema = "vbf-paper-1"
+code = []
+corpora = []
+functions = []
+support = ["helpers.jl"]
+unassigned = []
+
+[[publications]]
+key = "Gologlu_202503"
+role = "primary"
+
+[[claims]]
+id = "theorem3_3"
+label = "Theorem 3.3 and Lemma 3.2"
+summary = 'The new family $\mathcal{F}_4$ of biprojective APN functions, with the gcd identities of Lemma 3.2.'
+files = ["theorem3_3.jl", "lemma3_2.jl"]
+targets = ["theorem3_3", "lemma3_2"]
+tests = ["test/test_theorem3_3.jl", "test/test_lemma3_2.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = '$m = 6$ ($n = 12$): 504 admissible parameters, APN on a sample; the identities of Lemma 3.2 for $m \le 14$'
+api = ["algebraic_degree", "differential_uniformity"]
+review = "done"
+
+[[claims]]
+id = "lemma2_1"
+label = "Lemma 2.1"
+summary = 'A criterion for a biprojective pair to be APN.'
+files = ["lemma2_1.jl"]
+targets = ["lemma2_1"]
+tests = ["test/test_lemma2_1.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = 'the criterion agrees with APN-ness on every checked pair, positives included'
+api = []
+review = "done"
+
+[[claims]]
+id = "section4"
+label = "Lemmas 4.5, 4.7 and Theorem 4.8"
+summary = 'The automorphisms of biprojective pairs, the normalizer and centralizer in $GL$, and the shape of the equivalences between biprojective pairs.'
+files = ["lemma4_5.jl", "lemma4_7.jl", "theorem4_8.jl"]
+targets = ["lemma4_5", "lemma4_7", "theorem4_8"]
+tests = ["test/test_lemma4_5.jl", "test/test_lemma4_7.jl", "test/test_theorem4_8.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = 'the automorphism orders and dimensions on small $m$; Theorem 4.8 at $m = 5$: the hypotheses and the positive cases'
+api = ["algebraic_degree", "apn_ea_mugshot", "are_linear_equivalent", "compose"]
+review = "done"
+
+[[claims]]
+id = "theorem5_1"
+label = "Theorem 5.1 and Corollary 5.2"
+summary = 'The equivalence classes within each biprojective family.'
+files = ["theorem5_1.jl"]
+targets = ["theorem5_1"]
+tests = ["test/test_theorem5_1.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = '$m = 5$: the numbers of classes agree with the theorem'
+note = 'In the proof, the printed map $L_4$ for $q \leftrightarrow \bar{q}$ in parts (a) and (b) is wrong, and part (c)(i) has a wrong coefficient in the map for $\mathcal{F}_4$ (README, paper issues 2 and 3).'
+api = []
+review = "done"
+
+[[claims]]
+id = "theorem6_1"
+label = "Theorem 6.1"
+summary = 'The inequivalences between the biprojective families.'
+files = ["theorem6_1.jl"]
+targets = ["theorem6_1"]
+tests = ["test/test_theorem6_1.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = '$m = 5$: all functions quadratic and APN, and the pairs of the theorem are separated'
+api = ["algebraic_degree", "are_ccz_equivalent", "differential_uniformity", "gf_trace"]
+review = "done"
+
+[[claims]]
+id = "appendices"
+label = "Appendices A to C"
+summary = 'Lemma A.1 (the centralizer and condition (C)), Lemmas B.1 and B.2, Theorem B.3 (Carlet functions for $m$ even are EA-equivalent to Zhou-Pott functions) and Theorem C.3 ($\mathcal{F}_4$ is 3-to-1).'
+files = ["lemmaA_1.jl", "lemmaB_2.jl", "theoremB_3.jl", "theoremC_3.jl"]
+targets = []
+tests = ["test/test_lemmaA_1.jl", "test/test_lemmaB_2.jl", "test/test_theoremB_3.jl", "test/test_theoremC_3.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = 'Theorem B.3 at $m = 4$: the identity $L \circ C \circ M + N = ZP$ holds pointwise; Theorem C.3 at $m = 6$ on a sample: 3-to-1'
+note = 'The multiplicity in the classical extended Walsh spectrum of Appendix C is wrong; Theorem B.3 targets $j = 0$ while Table 2.1 has $0 < j < m$; Eq. (A.6) has a transposition (README, paper issues 1, 4 and 5).'
+api = ["SBox", "gold_apn", "image_set", "is_3_to_1", "lat", "gf_is_dth_power"]
+review = "done"
