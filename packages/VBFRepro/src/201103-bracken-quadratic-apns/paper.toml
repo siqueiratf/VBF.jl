@@ -1,0 +1,69 @@
+# Portal metadata of this reproduction (schema vbf-paper-1).
+# Reviewed on 2026-11-18 against the paper (Cryptogr. Commun. 3, 2011) and the code of this
+# folder. The scoped review F071 at the top of README.md supersedes the older verdict below it.
+# Open (README): the comparison of the new functions with every earlier family (the novelty
+# claim), the n = 12 Delta-ranks of Table 3 (transcribed, not recomputed), Br11-5 to Br11-9.
+schema = "vbf-paper-1"
+code = []
+corpora = []
+functions = []
+support = ["helpers.jl"]
+unassigned = []
+
+[[publications]]
+key = "Bracken_201103"
+role = "primary"
+
+[[claims]]
+id = "theorem2_1"
+label = "Theorem 2.1"
+summary = 'For $3 \mid k + s$, $\gcd(s, 3k) = \gcd(3, k) = 1$, $u$ primitive in $\mathbb{F}_{2^{3k}}$ and $v, w \in \mathbb{F}_{2^k}$ with $vw \ne 1$, the quadrinomial $F(x) = u^{2^k} x^{2^{-k} + 2^{k+s}} + u x^{2^s+1} + v x^{2^{-k}+1} + w u^{2^k+1} x^{2^{k+s} + 2^s}$ is APN on $\mathbb{F}_{2^{3k}}$.'
+files = ["theorem1.jl"]
+targets = ["theorem1", "parameter_sweep"]
+tests = ["test/test_theorem1.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = '$n = 6$: the four subfamilies and all 13 admissible pairs $(v, w)$; $n = 12$: both admissible $s$, and a bounded part of the 241 pairs per $s$; $n = 15$: the full grid of 993 pairs for each of $s = 1, 4, 7, 13$ (parameter_sweep with full_search), all APN'
+api = ["SBox", "differential_uniformity", "algebraic_degree", "gf_mul"]
+review = "done"
+
+[[claims]]
+id = "section3_n6"
+label = "Section 3, n = 6"
+summary = 'At $n = 6$, Family 1 ($v = w = 0$) is CCZ-inequivalent to the other three subfamilies, and has the invariants of the Gold function $x^3$.'
+files = ["section3.jl"]
+targets = ["section3"]
+tests = ["test/test_section3.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = '$\Delta$-rank 94 for Family 1 against 96 for Families 7, 8W and 8; Family 1 and $x^3$ have equal $\Delta$-rank, $\Gamma$-rank and ortho-derivative spectrum'
+note = 'Equal invariants are consistent with the CCZ-equivalence of Family 1 and $x^3$ that the paper states, but they do not prove it (README, Br11-4).'
+api = ["SBox", "differential_uniformity", "delta_rank", "gold_apn"]
+review = "done"
+
+[[claims]]
+id = "section3_n12"
+label = "Section 3, n = 12"
+summary = 'At $n = 12$, the four exact functions of Table 2 are pairwise CCZ-inequivalent.'
+files = ["family_separation.jl"]
+targets = ["family_separation"]
+tests = []
+verification = "computational-check"
+completeness = "partial"
+scope = 'all six pairs have different sigma signatures, which proves CCZ-inequivalence for quadratic APN functions. The comparison with every earlier family, which the paper needs for its novelty claim, is not done.'
+api = ["is_quadratic_apn", "VBFCatalog.sigma_key"]
+review = "done"
+
+[[claims]]
+id = "table3"
+label = "Table 3"
+summary = 'The $\Delta$-ranks at $n = 12$ of the new functions and of the earlier families.'
+files = ["section3.jl"]
+targets = ["section3"]
+tests = ["test/test_section3.jl"]
+verification = "transcription"
+completeness = "partial"
+scope = 'the values are transcribed and checked for internal consistency only; they are not recomputed at $n = 12$'
+note = 'Row 6 of the table prints $x^3 + \mathrm{Tr}(x^3)$; Section 1 defines that family as $x^3 + \mathrm{Tr}(x^9)$. At $n = 12$ the printed form has the ortho-derivative spectrum of Gold $x^3$ (README, paper issue 1).'
+api = ["delta_rank"]
+review = "done"
