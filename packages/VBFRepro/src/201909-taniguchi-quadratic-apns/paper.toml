@@ -1,0 +1,80 @@
+# Portal metadata of this reproduction (schema vbf-paper-1).
+# Reviewed on 2026-11-18 against the paper (Des. Codes Cryptogr., 2019) and the code of this
+# folder. Not reproduced (README): Theorem 2 in general (only Corollary 1), Lemmas 1 and 3,
+# Proposition 2, Theorem 6 with Propositions 3 to 6, Proposition 1. The Gamma-ranks of the
+# Section 3 table at n = 8 come from Magma and are transcribed only.
+schema = "vbf-paper-1"
+code = []
+corpora = ["taniguchi2019_n8"]
+functions = []
+support = ["helpers.jl"]
+unassigned = []
+
+[[publications]]
+key = "Taniguchi_201909"
+role = "primary"
+
+[[claims]]
+id = "theorem3"
+label = "Theorem 3"
+summary = 'The function $G(x, y)$ of Eq. (2) on $\mathbb{F}_{2^m}^2$ is APN if and only if the stated condition on $(a, b)$ holds; for $a \ne 0$ on $\mathbb{F}_2^8$ it is not CCZ-equivalent to the two former families.'
+files = ["theorem3.jl"]
+targets = ["theorem3"]
+tests = ["tests/test_theorem3.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = 'both directions of the condition, exhaustive over all $(a, b)$ for half-dimensions 4 and 5; on $\mathbb{F}_2^8$ both representatives with $a \ne 0$ differ from Carlet Theorem 1 and Zhou-Pott Corollary 1, by EA mugshot and by a CCZ test; the three rows of the Section 3 partition by $b^5$ (20, 30, 120)'
+api = ["taniguchi_apn", "taniguchi_apn_representatives", "are_ccz_equivalent", "differential_uniformity", "algebraic_degree", "apn_ea_mugshot"]
+review = "done"
+
+[[claims]]
+id = "section2"
+label = "Theorem 1 and Corollaries 1 and 2"
+summary = 'The families of Carlet (Theorem 1) and Zhou-Pott (Corollary 1), and the normalisation of Corollary 2.'
+files = ["section2_carlet_zhou_pott.jl"]
+targets = ["section2"]
+tests = ["tests/test_section2_carlet_zhou_pott.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = 'Theorem 1: the condition in $t$ at $n = 4$, and all 57,600 instances at $i = 1$, $j = 0$ (20,400 APN); Corollary 2: the normalisation, checked on the lookup tables of all 20,400 APN instances (18,000 in the branch $a^{\prime} = 1$)'
+api = ["differential_uniformity", "algebraic_degree", "apn_ea_mugshot", "are_ccz_equivalent"]
+review = "done"
+
+[[claims]]
+id = "fact1"
+label = "Fact 1"
+summary = 'The count of Helleseth and Kholosha of the elements for which $x^{2^i+1} + x + a$ has no root.'
+files = ["fact_helleseth_kholosha.jl"]
+targets = ["fact"]
+tests = ["tests/test_fact_helleseth_kholosha.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = 'exhaustive for $n = 5, 6, 7$: 11, 21 and 43'
+api = ["gf_pow", "gf_mul", "primitive_polynomial"]
+review = "done"
+
+[[claims]]
+id = "theorem4"
+label = "Theorem 4 and Lemma 2"
+summary = 'The second form $F_4$ of the family: $F_3(x, y) = F_4(x^{2^{2m}}, y)$; Lemma 2.'
+files = ["theorem4.jl"]
+targets = ["theorem4"]
+tests = ["tests/test_theorem4.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = 'the identity of the lookup tables for all $(a, b)$ at (half, $m$) $\in \{(4,1), (4,3), (5,1), (5,2)\}$; Lemma 2 on $\mathbb{F}_{2^4}$, exhaustive'
+api = ["taniguchi_apn", "apn_ea_mugshot", "differential_uniformity", "SBox"]
+review = "done"
+
+[[claims]]
+id = "theorem5"
+label = "Theorem 5"
+summary = 'The presemifield of Eq. (3), defined by the APN functions of Theorem 3.'
+files = ["theorem5_presemifield.jl"]
+targets = ["theorem5"]
+tests = ["tests/test_theorem5_presemifield.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = 'all 1020 admissible $(a, b, \alpha)$ (900 with $a \ne 0$): no failure; two negative controls fail as expected'
+api = ["gf_pow", "gf_mul", "primitive_polynomial"]
+review = "done"

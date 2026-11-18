@@ -38,6 +38,11 @@ identical mugshots.
 **R1. A VBF core docstring states something false, and contradicts a passing
 test in its own package.** *(core library, not paper-local)*
 
+> **[RESOLVED]** (checked 2026-11-18) The docstring in
+> `packages/VBF/src/invariants/design_ranks.jl` no longer gives the false example; it now
+> states generically that Γ- and Δ-ranks can separate classes that the spectral invariants
+> cannot, and that an `apn_ea_mugshot` mismatch certifies EA-inequivalence only.
+
 - **Location:** `packages/VBF/src/invariants/design_ranks.jl:15-17`
 - **Symptom:** The docstring reads: *"They distinguish CCZ-classes that share
   differential and Walsh spectra — e.g. Taniguchi's two new `F₂⁸` families have
