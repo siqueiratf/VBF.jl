@@ -1,0 +1,106 @@
+# Portal metadata of this reproduction (schema vbf-paper-1).
+# Reviewed on 2026-11-18 against the paper (2022) and the code of this folder. Open (README,
+# reproduction issues): 1 (the quantitative corpus claims are not checked), 2 (the exhaustive
+# flag at n = 4), 3 (the test of 13 classes on F_2^6 is tautological), 4 (Conjectures 1, 3).
+schema = "vbf-paper-1"
+code = []
+corpora = ["yuperrin2022_qam_n8"]
+functions = []
+support = ["helpers.jl"]
+unassigned = []
+
+[[publications]]
+key = "Yu_202211"
+role = "primary"
+
+[[claims]]
+id = "qam"
+label = "QAM correspondence"
+summary = 'A quadratic function is APN exactly when its matrix is a quadratic APN matrix (QAM), and the homogeneous function of a QAM gives back that matrix.'
+files = ["qam_correspondence.jl"]
+targets = ["qam_correspondence"]
+tests = ["test/test_qam_correspondence.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = 'the round trip on QAMs, and the APN and QAM tests agree on Gold $x^3$ for $n = 5$'
+api = ["differential_uniformity", "gold_apn", "is_qam", "qam_to_sbox", "quadratic_apn_matrix"]
+review = "done"
+
+[[claims]]
+id = "conjecture2"
+label = "Conjecture 2"
+summary = 'The model $H_8$ of the QAM of $x^3$, and the search over modified entries that gives new quadratic APN functions on $\mathbb{F}_2^8$.'
+files = ["conjecture2_search.jl"]
+targets = ["conjecture2_search"]
+tests = ["test/test_conjecture2.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = '$H_8$ equals the QAM of $x^3$ as printed; a bounded search'
+api = ["SBox", "algebraic_degree", "apn_ea_mugshot", "differential_uniformity", "gold_apn", "is_qam", "qam_to_sbox"]
+review = "done"
+
+[[claims]]
+id = "proposition3"
+label = "Proposition 3"
+summary = 'Restrictions of the candidate sets for the $H_8$ search that avoid EA-equivalent functions.'
+files = ["proposition3_partitions.jl"]
+targets = ["proposition3_partitions"]
+tests = ["test/test_proposition3_partitions.jl"]
+verification = "computational-check"
+completeness = "complete"
+scope = 'the spanning subspaces $U$ and $V$ (both of dimension 5) and the partitions of the proposition'
+api = ["apn_ea_mugshot", "is_qam", "qam_to_sbox"]
+review = "done"
+
+[[claims]]
+id = "theorem6"
+label = "Theorem 6"
+summary = 'A model that handles the last two columns of $H_8$ together, with condition (2).'
+files = ["theorem6_model.jl"]
+targets = ["theorem6_model"]
+tests = ["test/test_theorem6_model.jl"]
+verification = "computational-check"
+completeness = "complete"
+scope = 'the properness of the leading block of $H_8$, and condition (2) with the corrected exclusion set'
+note = 'Eq. (2) excludes one vector; on the QAM $H_8$ the condition fails for 63 more vectors. Excluding the family $\{\mu = (1, 0), \lambda_{n-1} = 1\}$, as Theorem 4(i) gives, leaves no failure (README, paper issue 1).'
+api = ["is_qam", "rank_f2"]
+review = "done"
+
+[[claims]]
+id = "invariants"
+label = "Class invariants"
+summary = 'The invariants that sort the functions into CCZ classes: the ortho-derivative spectrum, the extended Walsh spectrum, and the $\Gamma$- and $\Delta$-ranks.'
+files = ["paper_invariants.jl"]
+targets = ["paper_invariants"]
+tests = ["test/test_paper_invariants.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = 'the ortho-derivative fingerprint is EA-invariant on random equivalent pairs; the Walsh class of the seed $x^3$; 13 pairwise-separated classes for $n = 6$, but the search stops at a limit of 13, so it cannot show that there are no more (README, issue 3; a run with limit 20 takes more than 10 minutes). The counts over the corpus of 5412 functions are not computed (README, issue 1).'
+api = ["absolute_walsh_spectrum", "delta_rank", "gamma_rank", "differential_spectrum", "ortho_derivative", "gold_apn", "qam_to_sbox", "random_linear_permutation"]
+review = "done"
+
+[[claims]]
+id = "small_searches"
+label = "Small dimensions"
+summary = 'The full QAM search in small dimensions: the quadratic APN functions of $\mathbb{F}_2^4$ form one CCZ class.'
+files = ["small_searches.jl"]
+targets = ["small_searches"]
+tests = []
+verification = "computational-check"
+completeness = "partial"
+scope = 'the full search for $n = 4$ finds the Gold class only'
+api = ["apn_ea_mugshot", "gold_apn", "search_qam", "search_qam_full", "search_solutions"]
+review = "done"
+
+[[claims]]
+id = "corpus"
+label = "Published functions"
+summary = 'The 5412 new quadratic APN functions on $\mathbb{F}_2^8$ that the paper publishes.'
+files = ["catalog_validation.jl"]
+targets = ["catalog_validation"]
+tests = ["test/test_catalog_validation.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = 'the catalog corpus yuperrin2022_qam_n8 has 5412 entries; a sample of 50, with the first and last, are quadratic APN functions with a QAM'
+api = ["algebraic_degree", "differential_uniformity", "is_qam", "quadratic_apn_matrix", "VBFCatalog.load_catalog", "VBFCatalog.corpus_info", "VBFCatalog.corpus_length", "VBFCatalog.corpus_function"]
+review = "done"
