@@ -1,0 +1,41 @@
+# Portal metadata of this reproduction (schema vbf-paper-1).
+# Reviewed on 2026-11-18 against the paper (IEEE Trans. Inf. Theory 68(7), 2022) and the code of
+# this folder. The audit corrections at the top of README.md (2026-10-10) supersede the older
+# issues. Open: the Gamma-ranks, the coverage of the families and the novelty argument
+# (README, issue 4).
+schema = "vbf-paper-1"
+code = []
+corpora = []
+functions = []
+support = ["helpers.jl"]
+unassigned = []
+
+[[publications]]
+key = "Li_202207"
+role = "primary"
+
+[[claims]]
+id = "theorem2"
+label = "Theorem 2"
+summary = 'For $\gcd(3, m) = 1$, $f(x, y) = (x^3 + xy^2 + y^3 + xy,\ x^5 + x^4 y + y^5 + xy + x^2 y^2)$ is APN on $\mathbb{F}_{2^m}^2$.'
+files = ["theorem2.jl"]
+targets = ["theorem2"]
+tests = ["tests/test_theorem2.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = '$m = 2, 4$: APN; the constructor refuses $m$ with $3 \mid m$'
+api = ["SBox", "algebraic_degree", "differential_uniformity", "gf_mul", "gf_pow", "primitive_polynomial"]
+review = "done"
+
+[[claims]]
+id = "theorem3"
+label = "Theorem 3"
+summary = 'A univariate family of quadratic APN functions on $\mathbb{F}_{2^{3m}}$ with $L(z) = z^{2^{m+s}} + \mu z^{2^s} + z$ and $v$ nonzero in the embedded $\mathbb{F}_{2^m}$.'
+files = ["theorem3.jl"]
+targets = ["theorem3"]
+tests = ["tests/test_theorem3.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = 'row 12 of Table V ($m = 3$, $s = 1$, $\mu = 32$, $v = 336$, modulus 529), with a pinned lookup-table digest recomputed independently; all seven nonzero scalars of the embedded $\mathbb{F}_8$; the exhaustive search over $\mu$ at $(m, s) = (2, 1)$ finds no admissible value'
+api = ["SBox", "algebraic_degree", "differential_uniformity", "gf_mul", "gf_pow", "primitive_polynomial"]
+review = "done"
