@@ -1,0 +1,110 @@
+# Portal metadata of this reproduction (schema vbf-paper-1).
+# Reviewed on 2026-11-18 against the paper (2022) and the code of this folder. The notes at the
+# top of README.md (2026-10-10) supersede the older text. Open (README, reproduction issues):
+# 2 (the Sigma-4 multiplicities of Section 4.3), 3 (the cases m != n of Propositions 14, 16,
+# 18, 22, 25 and Table 2), 5 (Lemma 20), 6 (Proposition 38), and the Table 8 bucket experiment.
+schema = "vbf-paper-1"
+code = []
+corpora = ["yuwangli2014_qam_n8", "beierleleander2022_n8"]
+functions = []
+support = ["helpers.jl"]
+unassigned = []
+
+[[publications]]
+key = "Canteaut_202205"
+role = "primary"
+
+[[claims]]
+id = "section4_5"
+label = "Section 4.5"
+summary = 'The 21,102 known quadratic APN functions of $\mathbb{F}_2^8$: six extended Walsh spectra, and pairwise CCZ-inequivalence.'
+files = ["section4_5.jl"]
+targets = ["section4_5"]
+parameters = { full_search = "true", check_ortho = "true", timeout_seconds = "600" }
+tests = ["test/test_section4_5.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = 'the catalog corpora yuwangli2014_qam_n8 and beierleleander2022_n8 (21,102 functions): all quadratic APN, exactly six extended Walsh spectra, and 21,102 distinct exact ortho-derivative signatures, which proves pairwise CCZ-inequivalence. The thickness and Walsh bucket experiment of Table 8 is not reproduced.'
+note = 'Rows 12 and 15 of Table 8 print spectra that are not among the six and do not sum to 65,280; both are misprints of $\mathcal{W}_0 = \{0{:}16320, 16{:}43520, 32{:}5440\}$ (README, paper issue 3).'
+api = ["SBox", "absolute_walsh_spectrum", "is_quadratic_apn", "sigma_key", "VBFCatalog.load_catalog", "VBFCatalog.corpus_info", "VBFCatalog.corpus_function"]
+review = "done"
+
+[[claims]]
+id = "section4_4"
+label = "Section 4.4 (Tables 6 and 7)"
+summary = 'Invariants of the quadratic APN functions of $\mathbb{F}_2^6$ and their partition into classes.'
+files = ["section4_4.jl"]
+targets = ["section4_4", "table7_full"]
+tests = ["test/test_section4_4.jl"]
+verification = "computational-check"
+completeness = "complete"
+scope = 'the 13 catalog functions for $n = 6$: every value of Table 7 that is recomputed agrees'
+api = ["algebraic_degree", "apn_ea_mugshot", "are_ea_equivalent", "delta_rank", "gamma_rank", "differential_spectrum", "linearity", "ortho_derivative", "thickness_spectrum", "walsh_zeroes", "VBFCatalog.load_catalog", "VBFCatalog.list_functions", "VBFCatalog.load_sbox"]
+review = "done"
+
+[[claims]]
+id = "section4_3"
+label = "Section 4.3"
+summary = 'The CCZ class of the Kim mapping: its Walsh zero spaces, its EA classes and the Dillon permutation.'
+files = ["section4_3.jl"]
+targets = ["section4_3"]
+tests = ["test/test_section4_3.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = '222 bases of Walsh zero spaces; the EA classes in the CCZ class; the open butterfly. The $\Sigma^4$ multiplicities are not computed (README, issue 2).'
+note = 'The open-butterfly formula printed below Remark 41 is an APN permutation of degree 4 but not an involution; with its two components swapped it is (README, paper issue 1).'
+api = ["kim_apn", "dillon_apn_permutation", "enumerate_ccz_class", "walsh_zeroes", "extract_linear_subspaces", "thickness_spectrum", "are_ea_equivalent", "is_ccz_equivalent_to_permutation", "is_permutation", "algebraic_degree", "differential_uniformity"]
+review = "done"
+
+[[claims]]
+id = "algorithm1"
+label = "Algorithm 1"
+summary = 'The recovery of the affine maps of an EA-equivalence between two quadratic functions.'
+files = ["algorithm1.jl"]
+targets = ["algorithm1"]
+tests = ["test/test_algorithm1.jl"]
+verification = "replication"
+completeness = "partial"
+scope = 'planted equivalences of Gold functions: the algorithm returns a valid triple'
+api = ["F2LinearMap", "SBox", "gold_apn", "is_invertible", "rank_f2"]
+review = "done"
+
+[[claims]]
+id = "propositions"
+label = "Propositions 14, 16, 18, 22 and 25"
+summary = 'Properties of the Jacobian matrices and of the quadratic APN matrix that restrict the EA-equivalences, with Corollary 15, Definition 17 and Table 2.'
+files = ["proposition14.jl", "section3_2.jl", "proposition18.jl", "proposition22.jl", "proposition25.jl"]
+targets = ["proposition14", "section3_2", "proposition18", "proposition22", "proposition25"]
+tests = ["test/test_proposition14.jl", "test/test_section3_2.jl", "test/test_proposition18.jl", "test/test_proposition22.jl", "test/test_proposition25.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = 'the case $m = n$ on Gold and Kim functions; the case $m \ne n$ is not reachable with the current types (README, issue 3)'
+note = 'Eq. (9) in the proof of Proposition 25 has $\mathrm{Jac}_{\mathrm{lin}} F(v)$ where it must be $F(w)$ (README, paper issue 2).'
+api = ["SBox", "F2LinearMap", "gold_apn", "kim_apn", "qam_to_sbox", "quadratic_apn_matrix", "is_qam", "ddt"]
+review = "done"
+
+[[claims]]
+id = "corollary24"
+label = "Corollary 24"
+summary = 'A consequence for APN functions of the rank conditions of Section 3.'
+files = ["corollary24.jl"]
+targets = ["corollary24"]
+tests = ["test/test_corollary24.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = 'Gold functions for small $n$'
+api = ["SBox", "differential_uniformity", "gf_monomial_lut", "gold_apn"]
+review = "done"
+
+[[claims]]
+id = "propositions35_36"
+label = "Propositions 35 and 36"
+summary = 'Definition 33, Lemma 34 and Propositions 35 and 36 on the ortho-derivative of a quadratic APN function.'
+files = ["proposition35_36.jl"]
+targets = ["proposition35_36"]
+tests = ["test/test_proposition35_36.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = 'Gold and Kim functions'
+api = ["SBox", "F2LinearMap", "differential_uniformity", "gold_apn", "kim_apn", "ortho_derivative"]
+review = "done"
