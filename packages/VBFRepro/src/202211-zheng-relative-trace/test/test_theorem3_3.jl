@@ -10,7 +10,6 @@
     # Parameter conditions must hold for m=5 (n=10)
     r_cond = verify_f15_conditions(m, a, b; modulus)
     @test r_cond.cond_m_odd
-    @test r_cond.cond_gcd3m
     @test r_cond.cond_a_not_sf
     @test r_cond.cond_b_noncube
     @test r_cond.cond_ratio_sf
@@ -35,4 +34,9 @@
     # Round-trip: LUT built from helpers vs zheng_lut directly agrees
     lut_direct = zheng_lut(m, 3, a, b, gf_pow(b, 3, n; modulus); modulus)
     @test F.lut == lut_direct
+    # Item iii) does not require gcd(3, m) = 1 (README, issue 1): m = 3, a = b = 2,
+    # modulus x^6 + x + 1 satisfies its conditions and gives an APN function.
+    r3 = verify_f15_conditions(3, 2, 2; modulus = 67)   # 67 = x^6 + x + 1
+    @test r3.all_ok && !r3.cond_gcd3m
+    @test differential_uniformity(f15_sbox(3; a = 2, b = 2, modulus = 67)) == 2
 end

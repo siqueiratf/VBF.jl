@@ -4,7 +4,7 @@
 # Section: 3A — Case iii of Theorem 3.3 and Table II (new family F15)
 #
 # Pseudocode:
-#   Choose m odd with gcd(3,m)=1, a ∉ F_{2^m}, b non-cube, c=b³ (c/b³=1∈F*_{2^m}).
+#   Choose m odd, a ∉ F_{2^m}, b non-cube, c=b³ (c/b³=1∈F*_{2^m}).
 #   Build F15: f₃(x) = a·Tr_m^n(b·x³) + a^q·Tr_m^n(b³·x⁹)  [s=3]
 #   Verify:
 #     1. Parameter conditions from Theorem 3.3 Case iii.
@@ -23,10 +23,11 @@ using VBFCatalog
 
 Check all parameter conditions for Theorem 3.3 Case iii (new family F15):
   1. m is odd
-  2. gcd(3, m) == 1
-  3. a ∉ F_{2^m}  (a is not in the subfield)
-  4. b is non-cube in F_{2^n}*  (b^{(2^n-1)/3} ≠ 1)
-  5. c/b³ = 1 ∈ F*_{2^m}  (holds by construction c = b³)
+  2. a ∉ F_{2^m}  (a is not in the subfield)
+  3. b is non-cube in F_{2^n}*  (b^{(2^n-1)/3} ≠ 1)
+  4. c/b³ = 1 ∈ F*_{2^m}  (holds by construction c = b³)
+`cond_gcd3m` (gcd(3, m) == 1) is information only: the theorem requires it in item iv),
+not in item iii) (README, issue 1).
 """
 function verify_f15_conditions(m::Int, a::Int, b::Int;
                                 modulus::Int = primitive_polynomial(2m))
@@ -38,7 +39,7 @@ function verify_f15_conditions(m::Int, a::Int, b::Int;
     cond_b_noncube = !gf_is_dth_power(b, 3, n; modulus)
     # c/b³ = 1 by construction; verify 1 ∈ F*_{2^m}
     cond_ratio_sf = in_subfield(1, m, n; modulus)
-    all_ok = cond_m_odd & cond_gcd3m & cond_a_not_sf & cond_b_noncube & cond_ratio_sf
+    all_ok = cond_m_odd & cond_a_not_sf & cond_b_noncube & cond_ratio_sf
     (; all_ok, cond_m_odd, cond_gcd3m, cond_a_not_sf, cond_b_noncube, cond_ratio_sf, c)
 end
 
@@ -125,7 +126,7 @@ function theorem3_3_report(io::IO = stdout;
         print_kv("  c = b³", c, io)
 
         r_cond = verify_f15_conditions(m, a, b; modulus)
-        print_check("Parameter conditions (m odd, gcd(3,m)=1, a∉F_q, b non-cube, c/b³∈F*_q)",
+        print_check("Parameter conditions (m odd, a∉F_q, b non-cube, c/b³∈F*_q)",
                     r_cond.all_ok, io)
         all_cond_ok &= r_cond.all_ok
 

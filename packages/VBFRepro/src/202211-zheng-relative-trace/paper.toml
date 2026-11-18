@@ -1,0 +1,41 @@
+# Portal metadata of this reproduction (schema vbf-paper-1).
+# Reviewed on 2026-11-18 against the paper (arXiv:2101.11535; 2022) and the code of this folder.
+# Not reproduced (README, issues 2 and 3): items i), ii) and iv) to vii) of Theorem 3.3,
+# Corollary 1, Theorem 3.10, Lemmas 3.1 and 3.2, Example 1, Remarks 3.4 to 3.8 and Table III.
+schema = "vbf-paper-1"
+code = []
+corpora = []
+functions = []
+support = ["helpers.jl"]
+unassigned = []
+
+[[publications]]
+key = "Zheng_202211"
+role = "primary"
+
+[[claims]]
+id = "theorem3_3_iii"
+label = "Theorem 3.3 iii)"
+summary = 'For $n = 2m$, $m$ odd, $a \notin \mathbb{F}_{2^m}$, $s = 3$, $b$ not a cube and $c / b^3 \in \mathbb{F}_{2^m}^*$, the function $f_s$ (family F15) is APN on $\mathbb{F}_{2^n}$.'
+files = ["theorem3_3.jl"]
+targets = ["theorem3_3"]
+tests = ["test/test_theorem3_3.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = '$m = 5$ ($n = 10$) and $m = 3$ ($n = 6$, a case with $3 \mid m$): APN; the EA mugshots differ from those of the 11 quadratic functions for $n = 10$ in the catalog, which lacks 7 of the 13 representatives of Table III (README, issue 6)'
+note = 'Item iv) states $c / b^{2^{2s} - 2^s + 1} \in \mathbb{F}_{2^m}$, but its proof uses $c^{2^{2s} - 2^s + 1} / b$. Under the proof condition no element exists, as Remark 3.8 says; under the stated condition admissible pairs exist and give APN functions (README, paper issue 1). Example 1 depends on the primitive element: only 20 of 600 give an APN function (paper issue 2).'
+api = ["apn_ea_mugshot", "differential_uniformity", "gf_is_dth_power", "gf_pow", "in_subfield", "primitive_polynomial", "VBFCatalog.load_catalog", "VBFCatalog.list_functions", "VBFCatalog.load_sbox"]
+review = "done"
+
+[[claims]]
+id = "lemma2_1"
+label = "Lemma 2.1"
+summary = 'The bilinear form of $f_s$ splits into two traces with values in $\mathbb{F}_{2^m}$, and vanishes exactly when both do.'
+files = ["lemma2_1.jl"]
+targets = ["lemma2_1"]
+tests = ["test/test_lemma2_1.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = 'one pair $(F, G)$, in a re-parametrised form (README, issue 4)'
+api = ["differential_uniformity", "gf_mul", "gf_pow", "primitive_polynomial"]
+review = "done"

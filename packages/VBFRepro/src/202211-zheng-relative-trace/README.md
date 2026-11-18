@@ -64,7 +64,10 @@ reproduction is well-placed to document.
 
 ## Reproduction Issues
 
-### 1. `verify_f15_conditions` imposes `gcd(3,m)=1`, which Theorem 3.3 iii) does not require
+### 1. `verify_f15_conditions` imposes `gcd(3,m)=1`, which Theorem 3.3 iii) does not require [RESOLVED 2026-11-18]
+
+> Steps 1 to 3: `cond_gcd3m` is information only, the comments follow the theorem, and a
+> regression test checks the m=3 instance (δ = 2). Step 4 (item iv) is not done.
 
 - **Location**: `theorem3_3.jl:36` (`cond_gcd3m = gcd(3, m) == 1`), folded into `all_ok` at
   `:41`; also asserted in `test/test_theorem3_3.jl` (`@test r_cond.cond_gcd3m`) and stated in
