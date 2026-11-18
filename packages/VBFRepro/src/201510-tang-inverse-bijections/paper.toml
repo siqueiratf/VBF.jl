@@ -1,0 +1,81 @@
+# Portal metadata of this reproduction (schema vbf-paper-1).
+# Reviewed on 2026-11-18 against the paper (Des. Codes Cryptogr. 77, 2015) and the code of this
+# folder. Not reproduced (README, Missing items): Section 4.3, the CCZ-inequivalence results of
+# Theorems 7 to 9 and Corollary 4, which are the main contribution of the paper; Tables 1 and 2;
+# Corollary 2; Table 4 rows n = 6, 10, 12 and its comparison columns.
+schema = "vbf-paper-1"
+code = []
+corpora = []
+functions = []
+support = ["helpers.jl"]
+unassigned = []
+
+[[publications]]
+key = "Tang_201510"
+role = "primary"
+
+[[claims]]
+id = "theorem1"
+label = "Construction 1 and Theorem 1"
+summary = 'For a set $U$ that satisfies conditions a) and b), $F(x) = (x + \delta_U(x))^{-1}$ is a differentially 4-uniform bijection.'
+files = ["construction1.jl"]
+targets = ["construction1"]
+tests = ["test/test_construction1.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = '$n = 6, 8$: $\delta = 4$ for the three special sets; bijections at $n = 6, 8, 10$; all 127 valid sets $U$ at $n = 6$ give $\delta = 4$; $|U_{\max}| = 14$ at $n = 6$'
+api = ["is_permutation", "differential_uniformity"]
+review = "done"
+
+[[claims]]
+id = "theorem2"
+label = "Theorem 2"
+summary = 'The functions of Construction 1 have algebraic degree $n - 1$.'
+files = ["theorem2.jl"]
+targets = ["theorem2"]
+tests = ["test/test_theorem2.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = 'degree 5 at $n = 6$ and 7 at $n = 8$, for the three special sets'
+api = ["algebraic_degree"]
+review = "done"
+
+[[claims]]
+id = "theorems3_6"
+label = "Theorems 3 to 6"
+summary = 'Lower bounds on the nonlinearity of the functions of Construction 1.'
+files = ["theorem3.jl"]
+targets = ["theorem3"]
+tests = ["test/test_theorem3.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = '$n = 6$ only, where the bound of Theorems 5 and 6 is $-2$, so that check is empty (README, issue 6)'
+api = ["linearity"]
+review = "done"
+
+[[claims]]
+id = "table3"
+label = "Table 3"
+summary = 'The classes of the differentially 4-uniform bijections of Construction 1 at $n = 6$, by nonlinearity and differential spectrum.'
+files = ["table3.jl"]
+targets = ["table3"]
+tests = ["test/test_table3.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = 'all 127 valid sets $U$ fall into exactly 22 classes, and the multiplicities sum to 127; the $\alpha$-index column is not compared (README, issue 1)'
+api = ["differential_spectrum", "linearity"]
+review = "done"
+
+[[claims]]
+id = "example1"
+label = "Table 4, n = 8, and Example 1"
+summary = 'At $n = 8$, the special sets give nonlinearity 100, 102 and 102 (Table 4); Example 1 gives two sets with nonlinearity 106 and 104.'
+files = ["example1.jl"]
+targets = ["example1"]
+tests = ["test/test_example1.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = 'the Table 4 row at $n = 8$, under the moduli 283 and 285, all with $\delta = 4$. Example 1 itself is not implemented (README, issue 2).'
+note = 'The two sets printed in Example 1 do not satisfy condition a) for any primitive element of $\mathbb{F}_{2^8}$; as printed, they give functions that are not permutations. Without the trailing out-of-order indices they are valid sets of sizes 16 and 40 (not 20 and 48), with nonlinearity 106 and 104 as stated (README, paper issue 1).'
+api = ["linearity", "differential_uniformity", "is_permutation"]
+review = "done"
