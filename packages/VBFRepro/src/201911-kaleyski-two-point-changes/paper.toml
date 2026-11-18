@@ -1,0 +1,80 @@
+# Portal metadata of this reproduction (schema vbf-paper-1).
+# Reviewed on 2026-11-18 against the paper (Des. Codes Cryptogr., 2019) and the code of this
+# folder. Not reproduced (README): Example 9, Propositions 4, 6 and 12 to 16, Corollary 5, the
+# Walsh derivations of Section 4, most of Section 6 (Proposition 26, the main hard theorem),
+# and Section 7. README paper issue P1: Example 9's degree claim is false (computed twice).
+schema = "vbf-paper-1"
+code = []
+corpora = []
+functions = []
+support = ["helpers.jl"]
+unassigned = []
+
+[[publications]]
+key = "Kaleyski_201911"
+role = "primary"
+
+[[claims]]
+id = "theorem17"
+label = "Theorem 17 and Observation 7"
+summary = 'Swapping the values of an APN function $F$ at two points $u_1, u_2$ gives an APN function if and only if condition (29) holds; Observation 7 normalises the pair $(u_1, u_2)$.'
+files = ["theorem17.jl"]
+targets = ["theorem17"]
+tests = ["test/test_theorem17.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = 'the condition agrees with the computed differential uniformity of the swapped function for all 548 catalog APN functions with $n = 5$ to 8 (0 mismatches), and at $n = 4$, where APN swaps exist'
+api = ["SBox", "ddt", "differential_uniformity", "VBFCatalog.load_apn_function"]
+review = "done"
+
+[[claims]]
+id = "table2"
+label = "Table 2 and Formula (34)"
+summary = 'The values of Formula (34) for $n = 1$ to 20.'
+files = ["table2.jl"]
+targets = ["table2"]
+tests = ["test/test_table2.jl"]
+verification = "replication"
+completeness = "complete"
+scope = 'all 20 values agree with the table; the formula agrees with the difference distribution tables for $n = 2$ to 10'
+api = ["SBox", "gf_monomial_lut", "primitive_polynomial", "ddt"]
+review = "done"
+
+[[claims]]
+id = "table1"
+label = "Table 1 and Observation 18"
+summary = 'The values $S_1$ and $S_2$ for representatives of the quadratic APN functions, and the premise $S_1 + S_2 > 12$ of Observation 18.'
+files = ["table1.jl"]
+targets = ["table1"]
+tests = ["test/test_table1.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = 'the premise of Observation 18 on the catalog representatives; $S_1 \ne S_2$ occurs (465 of 1488 at $n = 5$, 1048 of 31,623 at $n = 6$). This is not a row-by-row reproduction of Table 1 (README, R4).'
+api = ["SBox", "ddt", "VBFCatalog.load_catalog", "VBFCatalog.list_functions", "VBFCatalog.load_sbox"]
+review = "done"
+
+[[claims]]
+id = "conjecture21"
+label = "Conjecture 21"
+summary = 'For a power APN function, $S_1$ and $S_2$ equal the value of Formula (34).'
+files = ["conjecture21.jl"]
+targets = ["conjecture21"]
+tests = ["test/test_conjecture21.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = 'all 28 power APN functions of the catalog for $n = 4$ to 10, both $S_1$ and $S_2$: all agree'
+api = ["SBox", "gf_mul", "ddt", "VBFCatalog.load_apn_function", "VBFCatalog.apn_catalog_names"]
+review = "done"
+
+[[claims]]
+id = "conjecture22"
+label = "Conjecture 22 and Observation 27"
+summary = 'Swapping two values of a known APN function does not give an APN function, except for $n \le 4$.'
+files = ["conjecture22.jl"]
+targets = ["conjecture22"]
+tests = ["test/test_conjecture22.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = 'all pairs at $n = 5$ and $n = 6$: no APN swap; at $n = 4$, the 15 APN swaps of $x^3$ (Observation 27) as a control; larger regions of the catalog by bounded search'
+api = ["SBox", "ddt", "differential_uniformity", "VBFCatalog.load_catalog", "VBFCatalog.list_functions", "VBFCatalog.load_sbox"]
+review = "done"
