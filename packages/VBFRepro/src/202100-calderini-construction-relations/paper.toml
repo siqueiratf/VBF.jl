@@ -1,0 +1,148 @@
+# Portal metadata of this reproduction (schema vbf-paper-1).
+# Reviewed on 2026-11-18 against the paper (Rad HAZU, Matematicke znanosti 25, 2021) and the code of this
+# folder. This is a survey with new results; the claims follow its numbering. Open (README,
+# reproduction issues): 1 (Theorem 4.1, Proposition 4.2), 3 (Proposition 7.5 runs only on
+# request), 7 (Corollary 5.7 uses b where the paper derives b^(2^i)), 8 (Remarks 6.3, 7.3,
+# Tables 1 and 2), 9 (the CCZ link of Section 7 to the Edel-Pott function).
+schema = "vbf-paper-1"
+code = []
+corpora = []
+functions = []
+support = ["helpers.jl"]
+unassigned = []
+
+[[publications]]
+key = "Calderini_202100"
+role = "primary"
+
+[[claims]]
+id = "theorem3_1"
+label = "Theorem 3.1"
+summary = 'A condition on $(i, c)$ for the hexanomial family to be APN.'
+files = ["theorem3_1.jl"]
+targets = ["theorem3_1"]
+tests = ["test/test_theorem3_1.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = '$m = 2$, $n = 4$: the condition agrees with APN-ness for every $c$'
+api = ["primitive_polynomial", "differential_uniformity", "algebraic_degree"]
+review = "done"
+
+[[claims]]
+id = "theorem4_4"
+label = "Theorems 4.3 and 4.4"
+summary = 'The pentanomial family has the same APN condition as Theorem 3.1, and gives the same EA classes.'
+files = ["theorem4_4.jl"]
+targets = ["theorem4_4"]
+tests = ["test/test_theorem4_4.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = '$m = 3$: the condition agrees with APN-ness, and the sets of EA mugshots of the two families are equal. Proposition 4.5 and Theorem 4.1 with Proposition 4.2 are not checked.'
+api = ["gf_is_dth_power", "differential_uniformity", "apn_ea_mugshot"]
+review = "done"
+
+[[claims]]
+id = "theorem5_1"
+label = "Theorem 5.1"
+summary = 'The Zhou-Pott family $F(x, y) = (xy, G(x, y))$: for $j$ even, $F$ is APN if and only if $\alpha$ is not a cube.'
+files = ["theorem5_1.jl"]
+targets = ["theorem5_1"]
+tests = ["test/test_theorem5_1.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = '$m = 4$, $i = 1$, $j = 0$, every $\alpha$: APN exactly for the 10 non-cubes'
+note = 'The iff-condition as printed reads $\alpha \in S$; the computation and the next sentence of the paper both need $\alpha \notin S$ (README, paper issue 1).'
+api = ["gf_is_dth_power", "differential_uniformity", "algebraic_degree", "apn_ea_mugshot"]
+review = "done"
+
+[[claims]]
+id = "theorem5_4"
+label = "Theorem 5.4"
+summary = "Carlet's general bivariate construction and its APN condition."
+files = ["theorem5_4.jl"]
+targets = ["theorem5_4"]
+tests = ["test/test_theorem5_4.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = 'seeded random samples: no mismatch between the condition and APN-ness; the structured Taniguchi instance is APN'
+api = ["primitive_polynomial", "SBox", "differential_uniformity", "gf_is_dth_power"]
+review = "done"
+
+[[claims]]
+id = "theorem5_6"
+label = "Theorem 5.6 and Corollary 5.7"
+summary = 'The canonical forms $F_1$, $F_2$, $F_3$ of the bivariate APN functions, and Corollary 5.7.'
+files = ["theorem5_6.jl"]
+targets = ["theorem5_6"]
+tests = ["test/test_theorem5_6.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = '$m = 4$: $F_3$ exists and every check passes; for $m$ odd, $F_3$ is never APN. Corollary 5.7 passes $b$ where the paper derives $b^{2^i}$, and the check compares EA classes only (README, issue 7).'
+api = ["taniguchi_apn", "differential_uniformity", "apn_ea_mugshot"]
+review = "done"
+
+[[claims]]
+id = "theorem6_2"
+label = "Theorem 6.2"
+summary = 'A new APN family outside the known classes, with its condition on $(b, c)$.'
+files = ["theorem6_2.jl"]
+targets = ["theorem6_2"]
+tests = ["test/test_theorem6_2.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = '$m = 4$, every $(b, c)$: when the condition holds, the function is APN of degree 2'
+api = ["differential_uniformity", "algebraic_degree", "apn_ea_mugshot"]
+review = "done"
+
+[[claims]]
+id = "section6_1"
+label = "Section 6.1"
+summary = 'The computational results of Section 6.1: the EA classes of the new family, with at least one new CCZ class.'
+files = ["section6_1.jl"]
+targets = ["section6_1", "section6_1_deep", "section6_1_n12"]
+tests = ["test/test_section6_1.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = 'the sweep finds at least one class different from the Gold, hexanomial, Taniguchi and Zhou-Pott classes, and no unclassified class'
+note = 'Section 6.1.3 says that $F_2$ with $k = 4$, $r = 2$ is equivalent to the second case for $b = 0$; the computation matches the first listed case (README, paper issue 2).'
+api = ["gold_apn", "kasami_apn", "taniguchi_apn_representatives", "differential_uniformity", "algebraic_degree", "apn_ea_mugshot"]
+review = "done"
+
+[[claims]]
+id = "theorem7_1"
+label = "Theorems 7.1 and 7.2"
+summary = 'Every biprojective APN function reduces to the forms $f_1$ to $f_4$ (Theorem 7.1); the families $F_1$ and $F_2$ of Göloğlu (Theorem 7.2).'
+files = ["theorem7_1.jl", "theorem7_2.jl"]
+targets = ["theorem7_1", "theorem7_2"]
+tests = ["test/test_theorem7_1.jl", "test/test_theorem7_2.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = '$m = 3$: the APN functions of the sweep fall into the four forms; $F_2$ of Göloğlu at $(m, i) = (5, 2)$ is APN'
+api = ["differential_uniformity", "algebraic_degree", "apn_ea_mugshot", "biprojective_sbox"]
+review = "done"
+
+[[claims]]
+id = "section7_example"
+label = "Section 7, example for n = 6"
+summary = 'A bivariate APN function on $\mathbb{F}_2^6$ built from a bent function, and its non-quadratic CCZ-equivalent form.'
+files = ["section7_example.jl"]
+targets = ["section7_example"]
+tests = ["test/test_section7_example.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = 'the function is APN of degree 2, and the second form has degree greater than 2; the CCZ link to the Edel-Pott function is not checked (README, issue 9)'
+api = ["primitive_polynomial", "SBox", "differential_uniformity", "algebraic_degree"]
+review = "done"
+
+[[claims]]
+id = "proposition7_5"
+label = "Proposition 7.5"
+summary = 'The Kaleyski-Li family of Theorem 7.4 is contained in the family $F_2$ of Göloğlu.'
+files = ["proposition7_5.jl"]
+targets = ["proposition7_5"]
+tests = []
+verification = "computational-check"
+completeness = "partial"
+scope = 'the target compares the EA mugshots of the two functions at $n = 10$, $(m, i, j) = (5, 3, 1)$; it runs only on request and has no test (README, issue 3)'
+api = ["differential_uniformity", "apn_ea_mugshot"]
+review = "done"
