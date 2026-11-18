@@ -1,0 +1,71 @@
+# Portal metadata of this reproduction (schema vbf-paper-1).
+# Reviewed on 2026-11-18 against the paper (IEEE Trans. Inf. Theory 68(7), 2022) and the code of
+# this folder. The audit corrections at the top of README.md (2026-10-10) supersede the older
+# notes. Open (README, reproduction issues): 3 (family F1 for even m), 4 (Table III: 2 of 9
+# rows), 5 (Proposition III.4 (iv)), 6 (the Taniguchi rows), 7 (Sections III.A, IV, V, VI.A,
+# VI.B).
+schema = "vbf-paper-1"
+code = []
+corpora = []
+functions = []
+support = ["helpers.jl"]
+unassigned = []
+
+[[publications]]
+key = "Gologlu_202207"
+role = "primary"
+
+[[claims]]
+id = "theorem3_2"
+label = "Theorem III.2"
+summary = 'The biprojective families $F_1$, $F_2$, $F_3$ on $\mathbb{F}_{2^m}^2$ are APN under the stated conditions on $(m, i)$.'
+files = ["theorem3_2.jl"]
+targets = ["theorem3_2"]
+tests = ["test/test_theorem3_2.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = 'odd $m$ (for example $m = 5$, $i = 1, 2$): the functions are APN of degree 2; $F_1$ is not tried for even $m$, the case behind the novelty argument (README, issue 3)'
+note = 'The Gold biprojective form of Section III.A holds only for odd $i$: for even $i$, $\omega^{2^i} = \omega$ and the univariate identification breaks; the stated pair is still APN (README, paper issue 2).'
+api = ["SBox", "algebraic_degree", "biprojective_sbox", "differential_uniformity", "gf_pow", "primitive_polynomial"]
+review = "done"
+
+[[claims]]
+id = "proposition3_4"
+label = "Proposition III.4"
+summary = 'The numbers $\eta_m$ of non-bent components for the Gold, Kim and $F_3$ functions.'
+files = ["proposition3_4.jl"]
+targets = ["proposition3_4"]
+tests = ["test/test_proposition3_4.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = 'part (i): Gold at $n = 6$ and $n = 10$ ($\eta = 3$ and 11); part (iii): $F_3$ with $m = 5$ ($\eta = 2$); part (ii) for the Kim function; part (iv) is not reproduced'
+note = 'Part (ii) gives $\eta_3(\kappa) = 2$ for the Kim function; the computed value is 3, by direct Walsh sums and by enumeration of all three-dimensional spans (README, paper issue 1). The Gold function $x^3$ has the same value and signature, so the signature alone does not separate the two classes.'
+api = ["SBox", "gold_apn", "kim_apn", "nonbent_components", "nonbent_signature"]
+review = "done"
+
+[[claims]]
+id = "table1"
+label = "Tables I and III"
+summary = 'The sequences of non-bent signatures for $n = 10$ ($m = 5$) for the families and the Taniguchi functions.'
+files = ["table1.jl"]
+targets = ["table1"]
+tests = ["test/test_table1.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = 'the rows of $F_1$ and $F_2$ for $i = 1, 4$ and $i = 2, 3$ agree with Table I; Table III is reproduced for 2 of 9 rows, and its Taniguchi rows are not computed'
+note = 'The captions of Tables I and II name a family $F_0$ that the paper does not define (README, paper issue 3).'
+api = ["SBox", "gold_apn", "nonbent_signature", "taniguchi_apn_representatives"]
+review = "done"
+
+[[claims]]
+id = "table2"
+label = "Table II"
+summary = 'The sequences of non-bent signatures for $n = 14$ ($m = 7$).'
+files = ["table2.jl"]
+targets = ["table2", "full"]
+tests = []
+verification = "computational-check"
+completeness = "partial"
+scope = 'runs only with full_search=true; no test, and practical completion is not promised'
+api = ["SBox", "nonbent_signature", "taniguchi_apn_representatives"]
+review = "done"
