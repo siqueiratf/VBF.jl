@@ -1,0 +1,69 @@
+# Portal metadata of this reproduction (schema vbf-paper-1).
+# Reviewed on 2026-11-18 against the paper (Cryptology ePrint 2020/1515; Cryptogr. Commun. 14)
+# and the code of this folder. The README notes that the supplied .tex is a lossy OCR copy;
+# the PDF is the reference for Section 5. Open (README): the derivation of the Section 5 counts,
+# the substitution of extend_quadratic_apn in Section 3.
+schema = "vbf-paper-1"
+code = []
+corpora = []
+functions = []
+support = ["helpers.jl"]
+unassigned = []
+
+[[publications]]
+key = "Kalgin_202000"
+role = "primary"
+
+[[claims]]
+id = "section4"
+label = "Section 4"
+summary = 'A new quadratic APN function on $\mathbb{F}_2^7$, given by a 28-term polynomial and its matrix $T$, CCZ-inequivalent to the earlier known functions.'
+files = ["section4.jl"]
+targets = ["section4"]
+tests = ["test/test_section4.jl"]
+verification = "computational-check"
+completeness = "complete"
+scope = 'all 28 coefficients agree with the paper; APN of degree 2; its sigma signature differs from those of 487 of the 488 known classes for $n = 7$, which proves CCZ-inequivalence to them; the one match is its own class'
+note = 'The matching class is in the catalog as reprs7_487 (EA-equivalent by a separate test), so the catalog already holds this class.'
+functions = ["reprs7_487"]
+api = ["is_qam", "qam_to_sbox", "quadratic_apn_matrix", "apn_ea_mugshot", "ea_mappings_from_ortho_derivative", "gold_apn", "differential_uniformity", "algebraic_degree", "polynomial_to_lut", "VBFCatalog.classify_ccz"]
+review = "done"
+
+[[claims]]
+id = "section3"
+label = "Section 3"
+summary = 'Theorem 1 and Propositions 1 to 3: the extension of a quadratic APN matrix (QAM), and the conditions for the extended function to be APN.'
+files = ["proposition2.jl"]
+targets = ["proposition2"]
+tests = ["test/test_proposition2.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = 'Proposition 1 as stated, against the QAM test and the DDT for Gold $n = 3$ to 7 and 600 random matrices; Proposition 2 over 1,052,672 vectors $\alpha$ with 0 disagreements; Theorem 1, Examples 1 and 2, and $G$ of Proposition 3, against the ANF of the paper'
+api = ["SBox", "quadratic_apn_matrix", "is_qam", "qam_to_sbox", "apn_ea_mugshot", "gold_apn", "extend_quadratic_apn", "differential_uniformity", "algebraic_degree"]
+review = "done"
+
+[[claims]]
+id = "section5"
+label = "Section 5"
+summary = 'The classification of quadratic APN functions in 7 variables: five cases of the second row of the QAM, with 3, 2, 0, 220 and 263 classes, 488 in all.'
+files = ["section5.jl"]
+targets = ["section5"]
+tests = ["test/test_section5.jl"]
+verification = "transcription"
+completeness = "partial"
+scope = 'the five rows are checked against Theorem 1 and Proposition 1, and the normalisation of the first row is computed; the counts are transcribed (488 agrees with the number of $n = 7$ classes in the catalog). The search that gives the counts is not run.'
+api = ["is_qam", "qam_to_sbox", "quadratic_apn_matrix", "gold_apn", "differential_uniformity", "algebraic_degree"]
+review = "done"
+
+[[claims]]
+id = "table3"
+label = "Table 3 and Section 6"
+summary = 'Cubic APN functions $F$ for $n = 4, 5, 6$ whose quadratic part $F^{(2)}$ is APN; the examples of Sections 6.1 and 6.2.'
+files = ["table3.jl"]
+targets = ["table3"]
+tests = ["test/test_table3.jl"]
+verification = "computational-check"
+completeness = "complete"
+scope = 'every table transcribed exactly: $F$ is APN of degree 3, $F^{(2)}$ is APN of degree 2 and equals the quadratic part of $F$; $\Delta_{F^{(2)}} = 8$ for the Dillon, Kasami and inverse functions; the $n = 6$ example of Section 6.2'
+api = ["SBox", "differential_uniformity", "algebraic_degree"]
+review = "done"
