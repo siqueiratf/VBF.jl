@@ -1,0 +1,55 @@
+# Portal metadata of this reproduction (schema vbf-paper-1).
+# Reviewed on 2026-11-18 against the paper (arXiv:2211.13485, 2022), as summarised in README.md,
+# and the code of this folder. Not reproduced: Section 3 (odd characteristic). Open (README,
+# reproduction issues 1 to 6).
+schema = "vbf-paper-1"
+code = []
+corpora = []
+functions = []
+support = ["helpers.jl"]
+unassigned = []
+
+[[publications]]
+key = "Kaleyski_202200"
+role = "primary"
+
+[[claims]]
+id = "theorem1"
+label = "Theorem 1"
+summary = 'Sufficient conditions on $(n, l, k)$ for the monomial $x^{e(l,k)}$ to be 0-APN on $\mathbb{F}_{2^n}$.'
+files = ["theorem1.jl"]
+targets = ["theorem1"]
+tests = ["test/test_theorem1.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = 'the corrected condition, with $e(l-1, k)$: whenever it holds in the tested range, $x^{e(l,k)}$ is 0-APN (no false positive)'
+note = 'The statement has $\gcd(e(k, l-1), 2^n - 1) = 1$; the proof uses $e(l-1, k)$. The printed condition accepts, for example, $x^7$ on $\mathbb{F}_4$, which is not 0-APN, and gives 101 false positives in the feasible range (README, paper issue 1). Remark 1 repeats the swap.'
+api = []
+review = "done"
+
+[[claims]]
+id = "remark2"
+label = "Remark 2"
+summary = 'Computer experiments for $(k, l) = (1, 7)$ and $(1, 5)$: the dimensions in which $x^{e(l,k)}$ is 0-APN.'
+files = ["remark2.jl"]
+targets = ["remark2"]
+tests = ["test/test_remark2.jl"]
+verification = "replication"
+completeness = "complete"
+scope = 'both experiments agree with the paper; the search range is inferred, as the paper does not state it (README, issue 1)'
+api = []
+review = "done"
+
+[[claims]]
+id = "remark3"
+label = "Remark 3"
+summary = 'The Gold and the inverse functions are special cases of $x^{e(l,k)}$; for $l = (n-1)/2$, $k = 2$, $x^{e(l,k)}$ is equivalent to a Gold function.'
+files = ["remark3.jl"]
+targets = ["remark3"]
+tests = ["test/test_remark3.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = 'the Gold exponents $e(2, k)$ and the inverse exponent $e(n-1, 1)$ (up to cyclotomic equivalence), with their APN property, for small $n$'
+note = 'The claim for $l = (n-1)/2$, $k = 2$ is false except at $n = 5$: $x^{21}$ on $\mathbb{F}_{2^7}$ has differential uniformity 6, $x^{85}$ on $\mathbb{F}_{2^9}$ has 8. The companion claim for $l = (n+1)/2$, $k = 1$ is correct (README, paper issue 3). The code does not check the false claim (issue 3).'
+api = ["SBox", "differential_uniformity", "gf_monomial_lut"]
+review = "done"
