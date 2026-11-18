@@ -1,0 +1,83 @@
+# Portal metadata of this reproduction (schema vbf-paper-1).
+# Reviewed on 2026-11-18 against the paper (Des. Codes Cryptogr. 89, 2021) and the code of this
+# folder. Open (README, reproduction issues): 1 (Theorem 3.1 is not derived), 2 (the Gamma-rank,
+# Delta-rank and |M_G| columns, the novelty evidence of the paper, are absent), 4 (Remark 3.2,
+# second half), 5 (the Niho case of Theorem 3.2), 6 (Propositions 3.1, 3.3, 3.4, Remarks 3.1,
+# 3.5 and Table 4).
+schema = "vbf-paper-1"
+code = []
+corpora = []
+functions = []
+support = ["helpers.jl"]
+unassigned = []
+
+[[publications]]
+key = "Budaghyan_202101"
+role = "primary"
+
+[[claims]]
+id = "tables1_3"
+label = "Tables 1 and 3"
+summary = 'Quadratic APN functions from the generalized isotopic shift: 12 for $n = 8$ (Table 1) and 17 for $n = 9$ (Table 3).'
+files = ["theorem3_1.jl"]
+targets = ["theorem3_1"]
+tests = ["test/test_theorem3_1.jl"]
+verification = "transcription"
+completeness = "partial"
+scope = 'every polynomial is transcribed term by term and is APN of degree 2, with the field moduli 285 ($n = 8$) and 529 ($n = 9$); the invariants that the paper uses for novelty are not computed'
+note = 'The tables depend on the modulus, which the paper does not state; with $x^8 + x^4 + x^3 + x + 1$ the element $\zeta = 2$ has order 51, not 255 (README, paper issue 2).'
+api = ["SBox", "differential_uniformity", "conway_polynomial", "primitive_polynomial"]
+review = "done"
+
+[[claims]]
+id = "theorem3_1"
+label = "Theorem 3.1"
+summary = 'For $n = km$, the function $F(x) = x L_1(x)^{2^i} + x^{2^i} L_2(x)$ with $\mathbb{F}_{2^m}$-linear $L_1, L_2$ is APN if and only if three conditions hold for every $v$ in $W$.'
+files = ["theorem3_1.jl"]
+targets = ["theorem3_1"]
+tests = ["test/test_theorem3_1.jl"]
+verification = "computational-check"
+completeness = "not-reproduced"
+scope = 'the three conditions are not built or tested; only the APN property of the table entries is checked (README, issue 1)'
+api = ["SBox", "differential_uniformity"]
+review = "done"
+
+[[claims]]
+id = "proposition2_1"
+label = "Proposition 2.1 and Remark 2.1"
+summary = 'An isotopic shift $F_L$ of the non-APN function $x^5$ on $\mathbb{F}_{2^6}$ is APN, with the closed form $F_L = \zeta x^{12} + \zeta^4 x^{33}$.'
+files = ["proposition2_1.jl"]
+targets = ["proposition2_1"]
+tests = ["test/test_proposition2_1.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = '$x^5$ has differential uniformity 4; $F_L$ equals the closed form and is APN'
+api = ["gf_monomial_lut", "SBox", "differential_uniformity"]
+review = "done"
+
+[[claims]]
+id = "proposition3_2"
+label = "Proposition 3.2 and Remark 3.2"
+summary = 'The numbers $N_i$ of $i$-dimensional subspaces in the Walsh-zero set $S(F)$ are EA invariants; Remark 3.2 gives $N_1, N_2, N_3$ for a function of Table 1.'
+files = ["proposition3_2.jl"]
+targets = ["proposition3_2"]
+tests = ["test/test_proposition3_2.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = 'Table 1, row 1: $N_2 = 340$ and $N_3 = 4$ as in the paper, $N_1 = 85$; the second half of the remark (function 1.9 with $N_3 = 8$) is not computed'
+note = 'The paper gives $N_1 = 86$. That is $|S(F)|$, which contains 0; the number of one-dimensional subspaces is 85 (README, paper issue 1).'
+api = ["walsh_zeroes", "SBox", "subspace_count_signature"]
+review = "done"
+
+[[claims]]
+id = "theorem3_2"
+label = "Theorem 3.2 and Section 3.5.1"
+summary = 'The isotopic shifts $G_{i,L}$ that are EA-equivalent to the APN power functions.'
+files = ["theorem3_2.jl"]
+targets = ["theorem3_2"]
+tests = ["test/test_theorem3_2.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = 'at least 7 cases: $G_{i,L}$ is APN and EA-equivalent to its target power function; 4 of the 5 cases of the proof, without the Niho case (README, issue 5)'
+api = ["SBox", "differential_uniformity", "gold_apn", "kasami_apn", "welch_apn", "inverse_apn"]
+review = "done"
