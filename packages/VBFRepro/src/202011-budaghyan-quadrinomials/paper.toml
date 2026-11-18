@@ -1,0 +1,106 @@
+# Portal metadata of this reproduction (schema vbf-paper-1).
+# Reviewed on 2026-11-18 against the paper (IEEE Trans. Inf. Theory 66(11), 2020) and the code
+# of this folder. Open (README, R5): the separation of C_3 and C_7 from the two non-quadratic
+# power functions of Table III (Kasami x^57, Dobbertin x^339) is not backed by an invariant.
+schema = "vbf-paper-1"
+code = []
+corpora = []
+functions = []
+support = ["helpers.jl"]
+unassigned = []
+
+[[publications]]
+key = "Budaghyan_202011"
+role = "primary"
+
+[[claims]]
+id = "observation1"
+label = "Observation 1"
+summary = 'The quadrinomials $C_3 = x^3 + \beta x^{36} + \beta^2 x^{96} + x^{129}$ and $C_7 = x^3 + \beta x^{129} + \beta^2 x^{96} + x^{36}$ on $\mathbb{F}_{2^{10}}$ are APN, and new.'
+files = ["observation1.jl", "table3.jl"]
+targets = ["observation1", "table3"]
+tests = ["test/test_observation1.jl", "test/test_table3.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = 'both polynomials, built from the paper, are APN of degree 2; their ortho-derivative mugshots differ from those of all 15 quadratic rows of Table III, which proves CCZ-inequivalence between quadratic APN functions. The two non-quadratic rows are not separated by an invariant.'
+api = ["differential_uniformity", "apn_ea_mugshot"]
+review = "done"
+
+[[claims]]
+id = "proposition1"
+label = "Proposition 1"
+summary = 'If the system $E_i$ of Eq. (2) has only trivial solutions, then the quadrinomial $C_i$ is APN.'
+files = ["proposition1.jl"]
+targets = ["proposition1"]
+tests = ["test/test_proposition1.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = 'the test of $E_i$ is exhaustive over $a \in \mathbb{F}^*$, $x \notin \mathbb{F}_2$; the implication is checked in its one direction, as the paper states it'
+api = ["differential_uniformity"]
+review = "done"
+
+[[claims]]
+id = "lemma3"
+label = "Lemma 3"
+summary = 'The polynomial $P(N)$ has exactly the roots $\{0, 1, S, S + 1\}$.'
+files = ["lemma3.jl"]
+targets = ["lemma3"]
+tests = ["test/test_lemma3.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = 'exhaustive over all $S$ and $N$, for $m \in \{5, 7\}$ and every $i$ with $\gcd(i, m) = 1$'
+api = ["gf_pow", "gf_mul", "primitive_polynomial"]
+review = "done"
+
+[[claims]]
+id = "theorem2"
+label = "Theorem 2"
+summary = 'For $n = 2m$, $m$ odd, the system $E_i$ has only trivial solutions for $i \in \{m - 2, m, (m-2)^{-1} \bmod n, n - 1\}$.'
+files = ["theorem2.jl"]
+targets = ["theorem2"]
+tests = ["test/test_theorem2.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = '$n = 10$; the other values of $i$ have non-trivial solutions and give non-APN functions; the set of APN values of $i$ is checked again at $n = 14$'
+api = ["differential_uniformity"]
+review = "done"
+
+[[claims]]
+id = "lemma4"
+label = "Lemma 4"
+summary = 'For $k$ odd, the system $E_i^{(k)}$ has only trivial solutions for $i \in \{m + 2, m, (m+2)^{-1}\}$.'
+files = ["lemma4.jl"]
+targets = ["lemma4"]
+tests = ["test/test_lemma4.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = '$k \in \{1, 3\}$: the three values give trivial solutions and APN functions; $i = n - 1$ gives non-trivial solutions (differential uniformity 32)'
+api = ["differential_uniformity"]
+review = "done"
+
+[[claims]]
+id = "corollary1"
+label = "Corollary 1"
+summary = 'Eight cases $(a, b, c, i, k)$ in which the quadrinomial is APN.'
+files = ["corollary1.jl"]
+targets = ["corollary1"]
+tests = ["test/test_corollary1.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = '$n = 10$: items 1 to 7 are APN; item 8 is not (also at $n = 14$)'
+note = 'Item 8 ($i = n - 1$, $k$ odd) is not APN: differential uniformity 32 for $k = 1, 3$. The text after Lemma 4 says that this case allows non-trivial solutions, and Lemma 4 omits $n - 1$, so the corollary contradicts its own source (README, paper issue P1).'
+api = ["differential_uniformity", "algebraic_degree"]
+review = "done"
+
+[[claims]]
+id = "table3"
+label = "Table III"
+summary = 'The known APN functions on $\mathbb{F}_{2^{10}}$, with their $\Gamma$-ranks.'
+files = ["table3.jl"]
+targets = ["table3"]
+tests = ["test/test_table3.jl"]
+verification = "transcription"
+completeness = "partial"
+scope = 'all 13 rows are built (17 functions) and all are APN; the $\Gamma$-ranks are transcribed from the paper, not recomputed'
+api = ["gold_apn", "kasami_apn", "dobbertin_apn", "taniguchi_apn_representatives", "terms_to_lut", "gf_trace", "differential_uniformity", "algebraic_degree"]
+review = "done"
