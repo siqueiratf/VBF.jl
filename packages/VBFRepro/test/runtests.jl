@@ -263,6 +263,13 @@ end
     end
 end
 
+@testset "Makefile targets: one rule line with several names" begin
+    mktempdir() do dir
+        write(joinpath(dir, "Makefile"), "x ?= 1\ntest:\n\techo\nalpha beta  gamma:\n\techo\nV := 2\n")
+        @test VBFRepro.makefile_targets(dir).rules == ["test", "alpha", "beta", "gamma"]
+    end
+end
+
 @testset "evidence: records, fingerprint, compatibility, reuse" begin
     mktempdir() do project
         # A self-contained project: a paper folder, paper.mk, a git history.

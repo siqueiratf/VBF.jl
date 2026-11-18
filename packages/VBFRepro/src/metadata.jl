@@ -33,7 +33,9 @@ claim_id(label::AbstractString) = replace(lowercase(replace(label, r"\s+" => "")
 """Make targets with their help text (from `  name   text` lines of the help target)."""
 function makefile_targets(path)
     text = read(joinpath(path, "Makefile"), String)
-    rules = String[m[1] for m in eachmatch(r"^([A-Za-z0-9_]+):(?!=)"m, text)]
+    # A rule line can name several targets ("proposition2 proposition3: ..."); each counts.
+    rules = String[t for m in eachmatch(r"^([A-Za-z0-9_]+(?:[ \t]+[A-Za-z0-9_]+)*)[ \t]*:(?!=)"m, text)
+                   for t in split(m[1])]
     help = Dict{String,String}()
     for m in eachmatch(r"@echo\s+['\"]\s+([A-Za-z0-9_]+)\s{2,}(.*?)['\"]\s*$"m, text)
         m[1] in rules && (help[m[1]] = strip(m[2]))
