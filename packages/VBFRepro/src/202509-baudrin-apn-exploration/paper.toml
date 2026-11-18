@@ -1,0 +1,85 @@
+# Portal metadata of this reproduction (schema vbf-paper-1).
+# Reviewed on 2026-11-18 against the paper (BFA 2025, HAL hal-05376704v2) and the code of this
+# folder. The first stage uses the native automorphism generators of VBF, with the
+# ortho-derivative route of the paper kept for comparison (README, Algorithm and attribution).
+# The result files of the full runs (results/) are ignored by git and are not archived.
+schema = "vbf-paper-1"
+code = []
+corpora = []
+functions = []
+support = ["helpers.jl", "catalog_validation.jl"]
+unassigned = []
+
+[[publications]]
+key = "Baudrin_202509"
+role = "primary"
+
+[[claims]]
+id = "section3_1"
+label = "Proposition 2, Theorem 2 and Section 3.1"
+summary = 'The EA-classes in the CCZ-class of $F$ correspond to the orbits of the automorphism group of $F$ on the $n$-dimensional subspaces of the Walsh zeroes; one admissible mapping per orbit gives one representative per EA-class.'
+files = ["section31.jl"]
+targets = ["section31", "report"]
+tests = ["test/test_section31.jl", "test/test_evidence.jl"]
+verification = "replication"
+completeness = "partial"
+scope = 'Gold functions on $\mathbb{F}_2^4$: the native and ortho-derivative orbit partitions agree, and each graph map is checked point by point; for complete APN closures, the orbit count is inside the bounds of Theorem 2'
+note = 'The Burnside sum of Theorem 2 is not computed: only its lower and upper bounds are checked, with the exact group order. The automorphism groups come from the partition refinement method of Kaleyski and Sunde (ePrint 2026/940), an extension of the method of the paper.'
+api = ["ea_class_orbits", "ea_class_representatives", "partition_refinement_automorphisms", "gold_apn", "is_quadratic_apn", "differential_uniformity"]
+review = "done"
+
+[[claims]]
+id = "census6"
+label = "Section 3.2, the 6-bit case"
+summary = 'The 13 quadratic APN CCZ-classes on $\mathbb{F}_2^6$ contain 691 EA-classes; the Brinkmann-Leander class adds 25, for 716 EA-classes of degrees 2, 3 and 4 in the numbers 13, 521 and 182; the class of $x^3$ has 3 EA-classes.'
+files = ["section32.jl"]
+targets = ["section32", "census6"]
+tests = ["test/test_section32.jl", "test/test_section32_census_drivers.jl"]
+verification = "replication"
+completeness = "complete"
+scope = 'the full census of the fourteen roots (opt-in target census6): all counts agree with the paper; all 91 pairs of roots are separated, 79 by invariants and 12 by exhausted CCZ searches'
+note = 'The tests run bounded cases only. The full census is a separate run, and its result file is not archived; test/audit_saved_evidence.jl checks a saved result file independently. The twelve negative CCZ searches are not independently checkable certificates.'
+api = ["absolute_walsh_spectrum", "algebraic_degree", "apn_ea_mugshot", "differential_uniformity", "gold_apn", "kim_apn", "partition_refinement_equivalence", "search_solutions", "VBFCatalog.load_catalog", "VBFCatalog.list_functions"]
+review = "done"
+
+[[claims]]
+id = "census7"
+label = "Section 3.2, the 7-bit case"
+summary = 'The CCZ-classes of the 488 known quadratic APN functions on $\mathbb{F}_2^7$ contain 82,409 EA-classes: 488 of degree 2, 60,302 of degree 3 and 21,619 of degree 4.'
+files = ["section32_sevenbit.jl", "section32_sevenbit_audit.jl"]
+targets = ["census7"]
+tests = ["test/test_section32_sevenbit_audit.jl", "test/test_section32_sevenbit_parallel.jl"]
+verification = "replication"
+completeness = "partial"
+scope = 'the full run of the 488 roots (opt-in target census7): complete closure of each root, and the totals agree with the paper; the tests use fixtures and small cases'
+note = 'The global total depends on the input classification: the CCZ-inequivalence of the 488 roots comes from the pinned sboxU collection and is not checked pair by pair. The claim that $x^3$ has 3 EA-classes for $n = 7$ is not checked separately.'
+api = ["algebraic_degree", "differential_uniformity", "ea_class_representatives", "F2AffineMap", "F2LinearMap", "rank_f2"]
+review = "done"
+
+[[claims]]
+id = "switching"
+label = "Section 3.2, switching neighbours"
+summary = 'The switching neighbours of all known 6-bit EA-classes give no new APN function.'
+files = ["section32_switching.jl", "section32_switching_audit.jl"]
+targets = ["closure6"]
+tests = ["test/test_section32_switching_audit.jl"]
+verification = "replication"
+completeness = "complete"
+scope = 'one-coordinate switching of all 716 EA representatives (opt-in target closure6, which needs a saved census6 result): 45,108 output directions and 20,674 nonzero combinations; each APN neighbour has a checked graph map into one of the fourteen known CCZ-classes'
+note = 'This shows that the known set is closed under this switching operation. It does not prove Conjecture 1.'
+api = ["F2AffineMap", "F2LinearMap", "SBox", "absolute_walsh_spectrum", "apn_ea_mugshot", "differential_uniformity", "is_quadratic_apn", "partition_refinement_automorphisms", "partition_refinement_equivalence", "switching_neighbors_bounded"]
+review = "done"
+
+[[claims]]
+id = "conjecture1"
+label = "Conjecture 1"
+summary = 'All 6-bit APN functions are known: they fit in 716 EA-classes and 14 CCZ-classes, and none has degree 5 or 6.'
+files = ["conjecture1.jl"]
+targets = ["conjecture1", "switching"]
+tests = ["test/test_conjecture1.jl"]
+verification = "computational-check"
+completeness = "not-reproduced"
+scope = 'bounded switching runs from the cube and the Kim function; the frontier stays incomplete, and no new CCZ-class or undecided comparison occurs in the samples'
+note = 'A conjecture. A switching closure cannot prove it, because an APN function outside the closed set can exist. The paper also says that the switching exploration from the cube and the Kim function generates all known EA-classes; the bounded runs do not reproduce this.'
+api = ["differential_uniformity", "ea_class_representatives", "gold_apn", "kim_apn", "partition_refinement_equivalence", "search_solutions", "switching_neighbors_bounded"]
+review = "done"
