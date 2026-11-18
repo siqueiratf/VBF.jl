@@ -80,8 +80,10 @@ function proposition3_report(io::IO = stdout; save_results::Bool = false)
         G = graph_affine_map(F, y -> gf_relative_trace(gf_pow(y, 2, n; modulus = M) ⊻ gf_pow(y, 4, n; modulus = M), n, 3; modulus = M))
         du = differential_uniformity(G); dg = algebraic_degree(G)
         ok = du == 2 && dg == 4
-        all_ok &= ok; push!(rows, (; case = 3, n, du, deg = dg, matches = true))
+        # The explicit closed form of case (3) is not built, so nothing is compared.
+        all_ok &= ok; push!(rows, (; case = 3, n, du, deg = dg, matches = missing))
         print_check("(3) n=6 corr=tr_{n/3}(y²+y⁴): APN deg 4 (du=$du,deg=$dg)", ok, io)
+        print_kv("(3) explicit closed form", "not reproduced (graph construction only)", io)
     end
 
     # (4) n odd and divisible by 3, corr(y)=tr_{n/3}(y+y⁴), degree 4.
@@ -90,8 +92,10 @@ function proposition3_report(io::IO = stdout; save_results::Bool = false)
         G = graph_affine_map(F, y -> gf_relative_trace(y ⊻ gf_pow(y, 4, n; modulus = M), n, 3; modulus = M))
         du = differential_uniformity(G); dg = algebraic_degree(G)
         ok = du == 2 && dg == 4
-        all_ok &= ok; push!(rows, (; case = 4, n, du, deg = dg, matches = true))
+        # The explicit closed form of case (4) is not built, so nothing is compared.
+        all_ok &= ok; push!(rows, (; case = 4, n, du, deg = dg, matches = missing))
         print_check("(4) n=9 corr=tr_{n/3}(y+y⁴): APN deg 4 (du=$du,deg=$dg)", ok, io)
+        print_kv("(4) explicit closed form", "not reproduced (graph construction only)", io)
     end
 
     print_kv("CCZ-equivalence", "holds by construction (L affine automorphism of GF(2ⁿ)²)", io)

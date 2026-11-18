@@ -93,7 +93,11 @@ Defects introduced in our implementation.
   3. Add `n_max`/`r` sweep options and state explicitly that the paper's dimension-15 sweep is
      out of scope.
 
-#### BCL04-5 — Proposition 3(3),(4) report an unverified `matches = true`
+#### BCL04-5 — Proposition 3(3),(4) report an unverified `matches = true` [RESOLVED]
+
+> **Resolved (option 2), 2026-11-18.** Cases (3) and (4) now record `matches = missing` and
+> print "explicit closed form: not reproduced (graph construction only)". The explicit
+> polynomials of these two cases are still not built.
 
 - **Location:** `proposition3.jl:83` and `proposition3.jl:93`.
 - **Symptom:** `push!(rows, (; case = 3, n, du, deg = dg, matches = true))` hard-codes a field

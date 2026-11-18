@@ -1,0 +1,144 @@
+# Portal metadata of this reproduction (schema vbf-paper-1).
+# Reviewed on 2026-11-18 against the paper (Finite Fields Appl. 15, 2009) and the code of this
+# folder. Open gaps (README, BCL04-1 to BCL04-4, BCL04-6): Proposition 1(3), the hypotheses of
+# Theorem 2, Theorem 3 at n = 8, 10, the completeness of the search of Section 2.1, Remark 3.
+schema = "vbf-paper-1"
+code = []
+corpora = []
+functions = []
+support = ["helpers.jl"]
+unassigned = []
+
+[[publications]]
+key = "Budaghyan_200904"
+role = "primary"
+
+[[claims]]
+id = "theorem1"
+label = "Theorem 1"
+summary = 'If the conditions (1) and (2) on a linear map $\ell_a$ hold for a quadratic APN function $F$ and a quadratic Boolean function $f$, then $F + f$ is APN (with Remarks 1 and 2).'
+files = ["theorem1.jl"]
+targets = ["theorem1"]
+tests = ["test/test_theorem1.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = '$F = x^3$, $f = \mathrm{tr}(x^9)$ and $\ell_a(y) = \mathrm{tr}(a^6 y + a^3 y^2 + a^{-3} y^4)$ for $n = 3$ to 7: both conditions hold and $F + f$ has differential uniformity 2'
+api = ["SBox", "differential_uniformity", "algebraic_degree", "are_ea_equivalent", "gold_apn", "gf_trace"]
+review = "done"
+
+[[claims]]
+id = "proposition1"
+label = "Proposition 1"
+summary = 'For an APN function $F$, three constructions give differentially 4-uniform functions: $F + \mathrm{tr}(G)$, $F \circ A$ and $A \circ F$ with $A$ affine 2-to-1, and a graph map $L(G_F) = G_{F^{\prime}}$.'
+files = ["proposition1.jl"]
+targets = ["proposition1"]
+tests = ["test/test_proposition1.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = "constructions (1) and (2) on examples; construction (3) is not implemented (README, BCL04-1)"
+api = ["SBox", "differential_uniformity", "gold_apn", "gf_trace"]
+review = "done"
+
+[[claims]]
+id = "corollary1"
+label = "Corollary 1"
+summary = 'For every $n$, $x^3 + \mathrm{tr}(x^9)$ is APN on $\mathbb{F}_{2^n}$.'
+files = ["corollary1.jl"]
+targets = ["corollary1"]
+tests = ["test/test_corollary1.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = '$n = 3$ to 9 (n_max): differential uniformity 2 and degree 2'
+api = ["differential_uniformity", "algebraic_degree", "is_permutation"]
+review = "done"
+
+[[claims]]
+id = "proposition2"
+label = "Proposition 2"
+summary = 'The trinomial $F$ and $G = F + \mathrm{tr}(\alpha x^3)$ of Proposition 2 are EA-equivalent.'
+files = ["proposition2.jl"]
+targets = ["proposition2"]
+tests = ["test/test_proposition2.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = '$n = 6$, $m = 3$: both APN; an explicit linear map with $L(F(x)) = G(x)$ for every $x$ (witness $u = 23$)'
+api = ["SBox", "differential_uniformity", "are_ea_equivalent", "primitive_polynomial", "gf_trace"]
+review = "done"
+
+[[claims]]
+id = "theorem2"
+label = "Theorem 2 and Corollary 2"
+summary = 'Theorem 2 extends Theorem 1 to $f : \mathbb{F}_{2^n} \to \mathbb{F}_{2^m}$ with $m \mid n$; Corollary 2 gives two APN functions $F$ and $F^{\prime} = F^{2^m}$ from it.'
+files = ["theorem2.jl", "corollary2.jl"]
+targets = ["theorem2", "corollary2"]
+tests = ["test/test_theorem2.jl", "test/test_corollary2.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = '$(m, n) = (2, 4)$ and $(4, 8)$: both functions are APN and $F^{\prime} = F^{2^m}$. The hypotheses (1) and (2) of Theorem 2 are not checked (README, BCL04-2).'
+api = ["SBox", "differential_uniformity", "algebraic_degree", "gf_relative_trace", "in_subfield"]
+review = "done"
+
+[[claims]]
+id = "section2_1"
+label = "Section 2.1"
+summary = 'The algorithmic approach of Section 2.1: $x^5 + \mathrm{tr}(x^3)$ is APN for $n = 5$ and $x^9 + \mathrm{tr}(x^3)$ for $n = 8$.'
+files = ["section2_1.jl"]
+targets = ["section2_1", "dependence_search"]
+tests = ["test/test_section2_1.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = 'the two examples, and the negative case $x^9 + \mathrm{tr}(x^3)$ for $n = 7$ (differential uniformity 4); the kernel criterion agrees with APN-ness on six rows. The search does not classify its solutions up to EA-equivalence, so it does not confirm the completeness statement of the paper up to $n = 15$ (README, BCL04-4).'
+api = ["SBox", "differential_uniformity", "are_ccz_equivalent", "gold_apn", "kernel_f2", "gf_trace"]
+review = "done"
+
+[[claims]]
+id = "theorem3"
+label = "Theorem 3"
+summary = 'For $n \ge 7$, $x^3 + \mathrm{tr}(x^9)$ is CCZ-inequivalent to every Gold function.'
+files = ["theorem3.jl"]
+targets = ["theorem3"]
+tests = ["test/test_theorem3.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = '$n = 7$: $\Gamma$-rank 4026 against 3610, 3708 and 3610 for the Gold functions. The cases $n = 8, 10$ that the paper checks by computer are not run (README, BCL04-3).'
+api = ["gold_apn", "are_ccz_equivalent", "are_ea_equivalent", "differential_uniformity"]
+review = "done"
+
+[[claims]]
+id = "corollary3"
+label = "Corollary 3"
+summary = 'For $n \ge 7$, $x^3 + \mathrm{tr}(x^9)$ is EA-inequivalent to every power function.'
+files = ["corollary3.jl"]
+targets = ["corollary3"]
+tests = ["test/test_corollary3.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = '$n = 7$'
+api = ["gold_apn", "gf_monomial_lut", "algebraic_degree", "are_ea_equivalent", "differential_uniformity"]
+review = "done"
+
+[[claims]]
+id = "corollary4"
+label = "Corollary 4"
+summary = 'On $\mathbb{F}_{2^7}$, $x^3 + \mathrm{tr}(x^9)$ is CCZ-inequivalent to the power functions and to every known APN function.'
+files = ["corollary4.jl"]
+targets = ["corollary4"]
+tests = ["test/test_corollary4.jl"]
+verification = "computational-check"
+completeness = "complete"
+scope = '$\Delta$-ranks: 212 for $x^3 + \mathrm{tr}(x^9)$, 338 for $x^{13}$ and 436 for $x^{23}$, as in the paper'
+api = ["gf_monomial_lut", "delta_rank", "differential_uniformity"]
+review = "done"
+
+[[claims]]
+id = "proposition3"
+label = "Proposition 3"
+summary = 'Four non-quadratic APN functions CCZ-equivalent to $x^3 + \mathrm{tr}(x^9)$, of degrees 3 and 4.'
+files = ["proposition3.jl"]
+targets = ["proposition3"]
+tests = ["test/test_proposition3.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = 'cases (1) at $n = 7$ and (2) at $n = 6$: APN of degree 3, and equal on every point to the explicit polynomials of the paper; cases (3) at $n = 6$ and (4) at $n = 9$: APN of degree 4 by the graph construction, without a comparison with the explicit forms'
+api = ["SBox", "differential_uniformity", "algebraic_degree", "gf_trace", "gf_relative_trace"]
+review = "done"
