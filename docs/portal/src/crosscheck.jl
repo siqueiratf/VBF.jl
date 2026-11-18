@@ -13,7 +13,13 @@ function CheckContext(db)
     bib = Set(String(r.bib_key) for r in DBInterface.execute(db, "SELECT bib_key FROM bibliography"))
     corpora = Dict(String(r.name) => (bib_key = coalesce(r.bib_key, nothing), store_sha256 = String(r.store_sha256))
                    for r in DBInterface.execute(db, "SELECT name, bib_key, store_sha256 FROM bulk_corpora"))
+    # Public API names: VBF names with or without the module, VBFCatalog and VBFRepro names
+    # with it (the forms that the Library links resolve).
     vbf = Set(string(s) for s in names(VBF; all = false))
+    union!(vbf, ["VBF." * n for n in vbf])
+    for M in (VBFCatalog, VBFRepro)
+        union!(vbf, ["$(nameof(M)).$(s)" for s in names(M; all = false)])
+    end
     CheckContext(bib, corpora, curated_functions(db), vbf)
 end
 
@@ -46,7 +52,7 @@ function check_paper(id::AbstractString, ctx::CheckContext)
         resolve_function(ctx.functions, f) === nothing && push!(errors, "$id: function $f is not a curated name or full key")
     end
     for c in get(meta, "claims", []), a in get(c, "api", [])
-        a in ctx.vbf_names || push!(review, "$id/$(c["id"]): API name $a is not a public VBF binding")
+        a in ctx.vbf_names || push!(review, "$id/$(c["id"]): API name $a is not a public binding of VBF, VBFCatalog or VBFRepro")
     end
     (errors, review)
 end
