@@ -1,0 +1,82 @@
+# Portal metadata of this reproduction (schema vbf-paper-1).
+# Reviewed on 2026-11-18 against the paper (2024) and the code of this folder. The audit
+# corrections at the top of README.md (2026-10-10) supersede the historical defects. Open:
+# the proofs, large dimensions, Table V of Section 5B, Section 5C (README, issues 5 and 6).
+schema = "vbf-paper-1"
+code = []
+corpora = []
+functions = []
+support = ["helpers.jl"]
+unassigned = []
+
+[[publications]]
+key = "Li_202402"
+role = "primary"
+
+[[claims]]
+id = "theorem1"
+label = "Theorem 1"
+summary = 'An infinite family of APN functions on $\mathbb{F}_{2^{3m}}$ in trivariate form, under two bivariate hypotheses and three conditions on polynomials over $\mathbb{F}_q$.'
+files = ["theorem1.jl"]
+targets = ["theorem1"]
+tests = ["tests/test_theorem1.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = 'both bivariate hypotheses evaluated over all of $\mathbb{F}_{2^m}^2$, separately from the APN check; root-free at $m = 3$, failing at $m = 7$; small dimensions only'
+note = 'The proof has several case labels and statements that do not match (README, paper issues 2 to 7).'
+api = ["SBox", "differential_uniformity", "gf_mul", "gf_pow", "is_permutation", "primitive_polynomial"]
+review = "done"
+
+[[claims]]
+id = "proposition4"
+label = "Proposition 4"
+summary = 'For $\gcd(m, 7) = 1$, an explicit APN permutation from Theorem 1 with $q = 2$.'
+files = ["proposition4.jl"]
+targets = ["proposition4"]
+tests = ["tests/test_proposition4.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = '$m = 3$ ($n = 9$): an APN permutation'
+api = ["SBox", "differential_uniformity", "gf_pow", "is_permutation", "primitive_polynomial"]
+review = "done"
+
+[[claims]]
+id = "theorem6"
+label = "Theorem 6"
+summary = 'A second infinite family of APN functions on $\mathbb{F}_{2^{3m}}$, under its own hypotheses.'
+files = ["theorem6.jl"]
+targets = ["theorem6"]
+tests = ["tests/test_theorem6.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = 'the hypotheses evaluated separately from the APN check, for small dimensions'
+api = ["SBox", "differential_uniformity", "gf_mul", "gf_pow", "is_permutation", "primitive_polynomial"]
+review = "done"
+
+[[claims]]
+id = "proposition8"
+label = "Proposition 8"
+summary = 'For $\gcd(m, 7) = 1$, an explicit APN permutation from Theorem 6 with $q = 2$.'
+files = ["proposition8.jl"]
+targets = ["proposition8"]
+tests = ["tests/test_proposition8.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = '$m = 3$ ($n = 9$): an APN permutation'
+note = 'The proof checks the third polynomial of Theorem 1 ($X^7 + X^5 + X^3 + X + 1$) instead of that of Theorem 6 ($X^7 + X^3 + X^2 + X + 1$). The latter is also irreducible, so the conclusion holds (README, paper issue 1).'
+api = ["SBox", "differential_uniformity", "gf_pow", "is_permutation", "primitive_polynomial"]
+review = "done"
+
+[[claims]]
+id = "section5a"
+label = "Section 5A"
+summary = 'The new families are CCZ-inequivalent to the known ones, by their ortho-derivative differential spectra.'
+files = ["section5a.jl"]
+targets = ["section5a"]
+tests = ["tests/test_section5a.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = 'the spectra of the two families agree with the paper, and differ from those of the compared known functions'
+note = 'The paper notes a coincidence of spectra with the family F1-F2 only at $n = 15$. It already occurs at $n = 12$: instances of F1-F2 have exactly the two spectra of Table V. Equal spectra do not prove equivalence, but this separation argument fails there (README, paper issue 8).'
+api = ["SBox", "differential_spectrum", "ortho_derivative"]
+review = "done"
