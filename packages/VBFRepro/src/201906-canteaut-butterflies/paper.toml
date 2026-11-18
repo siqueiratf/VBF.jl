@@ -1,0 +1,145 @@
+# Portal metadata of this reproduction (schema vbf-paper-1).
+# Reviewed on 2026-11-18 against the paper (Cryptogr. Commun., 2019) and the code of this folder.
+# A generalised butterfly operates on 2n bits; Theorem 1 says that an APN one has n = 3.
+schema = "vbf-paper-1"
+code = []
+corpora = []
+functions = []
+support = ["helpers.jl"]
+unassigned = []
+
+[[publications]]
+key = "Canteaut_201906"
+role = "primary"
+
+[[claims]]
+id = "theorem1"
+label = "Theorem 1"
+summary = 'If a generalised butterfly is APN, then it operates on 6 bits ($n = 3$).'
+files = ["proposition6.jl"]
+targets = ["proposition6"]
+tests = ["test/test_proposition6.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = 'from the lookup tables for $n = 3, 5$, and by the refined trace condition of Proposition 5 for every odd $n \le 15$ and every $i$ coprime to $n$: APN butterflies exist only for $n = 3$. The proof for all $n$ is the counting argument of Proposition 6.'
+api = ["is_quadratic_apn", "gf_mul", "gf_pow", "gf_inv"]
+review = "done"
+
+[[claims]]
+id = "definition1"
+label = "Definition 1"
+summary = 'The closed butterfly $V_R$ and the open butterfly $H_R$, with $R_y(x) = (x + \alpha y)^{2^i+1} + \beta y^{2^i+1}$.'
+files = ["definition1.jl"]
+targets = ["definition1"]
+tests = ["test/test_definition1.jl"]
+verification = "computational-check"
+completeness = "complete"
+scope = '$H_R$ is an involution of degree $n + 1$ with the differential uniformity of $V_R$, and $H_R$ is CCZ-equivalent to $V_R$ for all six APN pairs'
+api = ["is_permutation", "algebraic_degree", "differential_uniformity", "are_ccz_equivalent"]
+review = "done"
+
+[[claims]]
+id = "section2_2"
+label = "Section 2.2"
+summary = 'Equivalences between generalised butterflies: the exponent $(2^i+1) 2^t$, the Frobenius map, $\beta \leftrightarrow \beta^{\prime}$ and the mirror $\beta_2$.'
+files = ["equivalences.jl"]
+targets = ["equivalences"]
+tests = ["test/test_equivalences.jl"]
+verification = "computational-check"
+completeness = "complete"
+scope = 'both Frobenius forms, every $t$ and every $(\alpha, \beta)$; the identity for $\beta^{\prime}$ holds exactly'
+note = 'The bullet on the exponent keeps the same $\alpha$ and $\beta$; the exact identity changes $\alpha$ into $\alpha^{2^t}$, or $\beta$ into $\beta^{2^{-t}}$ (README, paper issue P2).'
+api = ["differential_uniformity", "primitive_polynomial"]
+review = "done"
+
+[[claims]]
+id = "proposition1"
+label = "Proposition 1"
+summary = 'The numbers of solutions of $x^{2^i+1} + x = a$ for $n$ odd (Theorem 1 of Helleseth and Kholosha).'
+files = ["proposition1.jl"]
+targets = ["proposition1"]
+tests = ["test/test_proposition1.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = '$n = 3, 5$, every $i$ coprime to $n$, exhaustive'
+api = ["gf_pow", "gf_inv", "gf_trace", "primitive_polynomial"]
+review = "done"
+
+[[claims]]
+id = "proposition2"
+label = "Proposition 2"
+summary = 'The solutions of the linearised equation $U z^{2^{2i}} + V z^{2^i} + (U + V) z = C$ for $n$ odd, in its three cases.'
+files = ["proposition2.jl"]
+targets = ["proposition2"]
+tests = ["test/test_proposition2.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = 'all three cases, exhaustive over $(U, V, C)$ for the tested $n$'
+api = ["gf_mul", "gf_pow", "gf_inv", "gf_trace", "primitive_polynomial"]
+review = "done"
+
+[[claims]]
+id = "lemma1"
+label = "Lemma 1"
+summary = 'The value $\mathcal{B}_{\alpha,\beta}$ of Lemma 1 and its simplified forms.'
+files = ["lemma1.jl"]
+targets = ["lemma1"]
+tests = ["test/test_lemma1.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = 'the three forms of the proof agree, 0 mismatches for $n = 3, 5, 7$'
+api = ["gf_pow", "gf_mul", "gf_inv", "gf_trace", "primitive_polynomial"]
+review = "done"
+
+[[claims]]
+id = "proposition3"
+label = "Proposition 3"
+summary = 'If the generalised butterfly is APN, then $\beta$ is one of two values $\beta_1, \beta_2$ determined by $\alpha$; $\alpha = 1$ is excluded.'
+files = ["proposition3.jl"]
+targets = ["proposition3"]
+tests = ["test/test_proposition3.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = 'every $\beta$ for the tested $n$; with $\alpha = 1$ the smallest differential uniformity is 4'
+api = ["gf_pow", "is_quadratic_apn", "differential_uniformity"]
+review = "done"
+
+[[claims]]
+id = "proposition4"
+label = "Proposition 4"
+summary = 'For $\alpha \ne 0, 1$, the trace condition: the butterfly is APN if and only if $\beta \in \{\beta_1, \beta_2\}$ and a trace equals 1 for every $e \notin \{0, \alpha, 1/\alpha\}$.'
+files = ["proposition4.jl"]
+targets = ["proposition4"]
+tests = ["test/test_proposition4.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = 'both directions at $n = 3$: 3 values of $\alpha$ satisfy the condition, giving the 6 APN pairs'
+note = 'The displayed formula of the proposition has a spurious $\alpha$ (README, paper issue P1).'
+api = ["gf_mul", "gf_pow", "gf_inv", "gf_trace", "primitive_polynomial", "is_quadratic_apn"]
+review = "done"
+
+[[claims]]
+id = "proposition5"
+label = "Proposition 5"
+summary = 'The refined trace condition: for $n$ odd and $\beta = \alpha^{2^i-1} + \alpha^{2^i+1}$, the butterfly is APN if and only if the refined condition holds.'
+files = ["proposition5.jl"]
+targets = ["proposition5"]
+tests = ["test/test_proposition5.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = 'exhaustive for the tested $n$: the condition agrees with APN-ness'
+api = ["is_quadratic_apn"]
+review = "done"
+
+[[claims]]
+id = "proposition6"
+label = "Proposition 6"
+summary = 'If the refined trace condition holds, then $n \le 3$.'
+files = ["proposition6.jl"]
+targets = ["proposition6"]
+tests = ["test/test_proposition6.jl"]
+verification = "replication"
+completeness = "complete"
+scope = 'the counting argument step by step: Eqs. (6) to (8), $T$, $i_1$, $i_3$, the lemma, the bounds and the contradiction'
+api = ["is_quadratic_apn", "gf_mul", "gf_pow", "gf_inv"]
+review = "done"
