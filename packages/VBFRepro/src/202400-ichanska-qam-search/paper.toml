@@ -1,0 +1,87 @@
+# Portal metadata of this reproduction (schema vbf-paper-1).
+# Reviewed on 2026-11-18 against the paper (Cryptology ePrint 2024/1838) and the code of this
+# folder. The audit corrections at the top of README.md (2026-10-10) supersede the historical
+# findings below them. Open (README, reproduction issues): 5 (Theorem 1, the central enabling
+# result), 6 (Tables 10, 11 and the Delta-ranks), 7 (Section 4.1), 8 (matrix structures and
+# Algorithms 3, 4). The full discovery and classification are not run again.
+schema = "vbf-paper-1"
+code = []
+corpora = ["wengtangong2013_n8"]
+functions = []
+support = ["helpers.jl"]
+unassigned = []
+
+[[publications]]
+key = "Ichanska_202400"
+role = "primary"
+
+[[publications]]
+key = "WengTanGong_201300"
+role = "related"
+
+[[claims]]
+id = "section5_1"
+label = "Section 5.1 (Table 5)"
+summary = 'A new quadratic APN function on $\mathbb{F}_2^8$ from the complete case $(n, m) = (8, 2)$, with its ortho-derivative differential spectrum (Table 11).'
+files = ["section5_1.jl"]
+targets = ["section5_1"]
+tests = ["tests/test_section5_1.jl"]
+verification = "computational-check"
+completeness = "complete"
+scope = 'the function of Table 5 is APN with nonlinearity 112 and the ortho-derivative spectrum of Table 11; an explicit EA map, checked on all 256 points, sends it to member 9 of the catalog corpus wengtangong2013_n8'
+note = 'The function is therefore EA-equivalent, and so CCZ-equivalent, to a function of the Weng-Tan-Gong list: it is not new with respect to that list. The attribution of that list to 2013 follows the provenance of the catalog (sboxU); the original 2013 publication is not rebuilt.'
+api = ["SBox", "absolute_walsh_spectrum", "conway_polynomial", "differential_uniformity", "polynomial_to_lut", "VBFCatalog.load_catalog", "VBFCatalog.corpus_function", "VBFCatalog.corpus_store_path"]
+review = "done"
+
+[[claims]]
+id = "section5_3"
+label = "Section 5.3"
+summary = 'The complete case $(n, m) = (10, 1)$: 577 quadratic APN functions in 3 CCZ classes.'
+files = ["section5_3.jl"]
+targets = ["section5_3"]
+tests = ["tests/test_section5_3.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = 'the representatives are APN; the full search that gives 577 functions and 3 classes is not run again'
+api = ["SBox", "conway_polynomial", "differential_uniformity", "gf_inv", "gf_mul", "gf_pow", "VBFCatalog.load_catalog", "VBFCatalog.find_function", "VBFCatalog.load_sbox"]
+review = "done"
+
+[[claims]]
+id = "algorithm1"
+label = "Algorithm 1 and Lemma 1"
+summary = 'The orbit partition of $\mathbb{F}_2^n$ (FINDLINEAR) and its separation into categories without the linear permutations.'
+files = ["algorithm1.jl", "lemma1.jl"]
+targets = ["algorithm1", "lemma1"]
+tests = ["tests/test_algorithm1.jl", "tests/test_lemma1.jl"]
+verification = "replication"
+completeness = "partial"
+scope = 'the partition covers all nonzero elements with one representative per class; Lemma 1 on the tested dimensions, with a category definition that differs from Section 3.2 (README, issue 2)'
+api = ["conway_polynomial", "gf_mul", "gf_pow", "subfield_elements"]
+review = "done"
+
+[[claims]]
+id = "theorem2"
+label = "Theorem 2"
+summary = 'The QAM of $F \circ \alpha x^{2^s}$ is a cyclic shift of the QAM of $F$.'
+files = ["theorem2.jl"]
+targets = ["theorem2"]
+tests = ["tests/test_theorem2.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = '$\alpha = 1$ and Gold $x^3$ at $n = 4$ only (README, issue 3)'
+note = 'The theorem is false as printed for $\alpha \ne 1$: for $x^5$ on $\mathbb{F}_{16}$ the QAM is $\lambda$ times the shift, with $\lambda \in \mathbb{F}_4^*$. The uses in the paper survive, because the scaling keeps the QAM property (README, paper issue 1).'
+api = ["SBox", "conway_polynomial", "gf_pow"]
+review = "done"
+
+[[claims]]
+id = "theorem3"
+label = "Theorem 3"
+summary = 'The rank of a cyclically shifted linear combination of rows, which reduces the number of combinations in the QAM test.'
+files = ["theorem3.jl"]
+targets = ["theorem3"]
+tests = ["tests/test_theorem3.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = 'the identity on small cases; the row-selection regressions cover $(9, 3)$, $(10, 1)$ and $(10, 2)$ with full field width'
+api = ["SBox", "conway_polynomial", "gf_pow", "rank_f2"]
+review = "done"
