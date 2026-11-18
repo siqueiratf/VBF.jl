@@ -8,4 +8,5 @@
     # Degrees live inside the CCZ class of x^3 on F_512: {2, 4, 5} per the
     # paper. A small sample must stay inside that set.
     @test issubset(r.degrees, [2, 4, 5])
+    @test 4 in r.degrees    # degree 4: EA-inequivalent to x^3 and x^(1/3), the point of Section 6.2
 end

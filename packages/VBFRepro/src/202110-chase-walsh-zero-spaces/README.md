@@ -116,7 +116,9 @@ report check it shadows.
   2. Keep the ξ-primitive restriction for Proposition 5.3, which the paper does state.
   3. Reword the `completeness` `print_kv` accordingly.
 
-### 4. The `section6_2` test is weaker than the paper's claim
+### 4. The `section6_2` test is weaker than the paper's claim [RESOLVED 2026-11-18]
+
+> The test now also asserts `4 in r.degrees` (plan step 2, minimum form).
 
 - **Location**: `test/test_section6_2.jl:9` (`@test issubset(r.degrees, [2, 4, 5])`) versus
   `section6_2.jl:101` (`print_check("algebraic degrees found = {2, 4, 5}", r.degrees == [2, 4, 5])`).
