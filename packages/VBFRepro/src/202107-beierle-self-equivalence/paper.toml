@@ -1,0 +1,68 @@
+# Portal metadata of this reproduction (schema vbf-paper-1).
+# Reviewed on 2026-11-18 against the paper (IEEE Trans. Inf. Theory, 2021) and the code of this
+# folder. The audit note at the top of README.md (2026-10-10) supersedes the dated review below
+# it. Not reproduced: the exhaustive uniqueness of Theorem 1, the negative columns of Table 1,
+# Theorems 2 to 4, and exhaustive Algorithm 1 runs for n = 7, 8.
+schema = "vbf-paper-1"
+code = []
+corpora = []
+functions = []
+support = ["helpers.jl"]
+unassigned = []
+
+[[publications]]
+key = "Beierle_202107"
+role = "primary"
+
+[[claims]]
+id = "corollary1"
+label = "Corollary 1"
+summary = 'The classes of pairs $(A, B)$ of linear permutations that an APN permutation $F$ with $F \circ A = B \circ F$ can have, for $n = 6, 7, 8$.'
+files = ["corollary1_n6n7n8.jl"]
+targets = ["corollary1_n6n7n8"]
+tests = []
+verification = "replication"
+completeness = "partial"
+scope = 'generated again: 17, 27 and 32 classes for $n = 6, 7, 8$, equal as sets to the stored constants. These are classes of tuples of linear automorphisms, not classes of APN functions.'
+note = 'The labels $(B, A)$ of Corollary 1 are inconsistent with the solutions column of Table 1: under $F \circ A = B \circ F$ the exponent found is the inverse of the printed one (README, paper issue 1).'
+api = []
+review = "done"
+
+[[claims]]
+id = "algorithm1"
+label = "Algorithm 1 and Table 1"
+summary = 'Algorithm 1 searches for APN permutations with a given linear self-equivalence; Table 1 gives the result for each class.'
+files = ["algorithm1.jl", "lemma5.jl", "lemma6.jl"]
+targets = ["algorithm1"]
+tests = ["test/test_algorithm1.jl", "test/test_lemma5_lemma6.jl", "test/test_APNSearch.jl"]
+verification = "replication"
+completeness = "partial"
+scope = 'the search with the reductions of Lemmas 5 and 6; a 45-second-per-class run at $n = 6$ exhausts classes 1, 2, 3, 7 and 15 with no solution, and classes 10, 11 and 14 hit the time limit. The uniqueness of Theorem 1 and the negative columns of Table 1 are not verified.'
+api = ["search_solutions", "F2LinearMap", "rank_f2", "kernel_f2", "solve_f2", "gf_monomial_lut"]
+review = "done"
+
+[[claims]]
+id = "lemma6"
+label = "Lemma 6"
+summary = 'A linear self-equivalence can fix the APN permutation $x^3$ on a subspace (Definition 5).'
+files = ["lemma6.jl"]
+targets = ["algorithm1"]
+tests = ["test/test_lemma5_lemma6.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = 'class 14 at $n = 6$: all 168 restrictions in $GL(3, 2)$ have invertible commuting lifts; the 1344 APN permutations of $\mathbb{F}_2^3$ that fix 0 are exactly $GL(3,2) \circ x^3 \circ GL(3,2)$'
+api = ["kernel_f2", "solve_f2", "F2LinearMap", "rank_f2", "gf_monomial_lut"]
+review = "done"
+
+[[claims]]
+id = "proposition4"
+label = "Propositions 4 and 5"
+summary = 'Two filters that exclude pairs $(A, B)$ before the search.'
+files = ["proposition4.jl", "proposition5.jl"]
+targets = ["algorithm1"]
+tests = ["test/test_proposition4.jl", "test/test_proposition5.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = 'direct matrix cases, and the precomputed classes for $n = 6$'
+api = []
+review = "done"
