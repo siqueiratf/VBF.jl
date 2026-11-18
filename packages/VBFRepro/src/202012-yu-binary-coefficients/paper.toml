@@ -1,0 +1,119 @@
+# Portal metadata of this reproduction (schema vbf-paper-1).
+# Reviewed on 2026-11-18 against the paper (Finite Fields Appl., 2020) and the code of this
+# folder. The audit note at the top of README.md (2026-10-10) supersedes the historical issue
+# catalog below it. Open (README): the full regeneration of the n = 8 and n = 9 searches.
+schema = "vbf-paper-1"
+code = []
+corpora = []
+functions = []
+support = ["helpers.jl"]
+unassigned = []
+
+[[publications]]
+key = "Yu_202012"
+role = "primary"
+
+[[claims]]
+id = "table2"
+label = "Table 2"
+summary = 'The CCZ classes of quadratic APN functions with coefficients in $\mathbb{F}_2$ for $n = 7$: 15 classes.'
+files = ["table2.jl", "algorithm1.jl"]
+targets = ["table2", "algorithm1"]
+tests = ["test/test_table2.jl", "test/test_algorithm1.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = '15 representatives, all APN of degree 2 and AB, in distinct sigma classes; the exhaustive search over the Frobenius quotient for $n = 7$ (265,957 prefixes, 208,208 complete matrices) finds 14 invariant buckets, which equals the table. These are coverage facts, not a proof that no other class exists.'
+note = 'Rows 4 and 10 of the table are the same polynomial $x^3 + x^9 + x^{18} + x^{66}$, so the table lists 14 classes where the text says 15. The missing class, $x^3 + x^5 + x^9 + x^{40} + x^{96}$, is found by the search (README, paper issue P1).'
+api = ["differential_uniformity", "algebraic_degree", "sigma_hash", "apn_ea_mugshot"]
+review = "done"
+
+[[claims]]
+id = "algorithm1"
+label = "Algorithm 1"
+summary = 'The search over cyclic quadratic APN matrices (QAM) for odd $n$: GetNoneSquare, TranFirRow and GetElemC.'
+files = ["algorithm1.jl"]
+targets = ["algorithm1"]
+tests = ["test/test_algorithm1.jl"]
+verification = "replication"
+completeness = "partial"
+scope = 'for odd $n$, as printed; at $n = 5$ the pruned and unpruned traversals give the same accepted matrices; $n = 7$ is exhausted. Even $n$ use a separate, labelled search.'
+api = ["qam_cyclic_orbits", "qam_from_cyclic", "rank_f2", "is_cyclic_qam", "qam_to_sbox", "apn_ea_mugshot", "partition_refinement_equivalence"]
+review = "done"
+
+[[claims]]
+id = "theorem1"
+label = "Theorem 1"
+summary = 'A quadratic function is APN if and only if its quadratic APN matrix (Definitions 3 and 4) has the stated rank property.'
+files = ["theorem1.jl"]
+targets = ["theorem1"]
+tests = ["test/test_theorem1.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = 'the matrix test agrees with the differential uniformity on the tested functions'
+api = ["quadratic_apn_matrix", "is_qam", "differential_uniformity", "rank_f2"]
+review = "done"
+
+[[claims]]
+id = "theorem2"
+label = "Theorem 2"
+summary = 'The cyclic structure of the QAM of a quadratic function with coefficients in $\mathbb{F}_2$.'
+files = ["theorem2.jl"]
+targets = ["theorem2"]
+tests = ["test/test_theorem2.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = 'checked in the basis that the library uses; the statement in the basis of the paper is not checked (README, R1, reframed)'
+api = ["qam_from_cyclic", "qam_cyclic_orbits", "quadratic_apn_matrix", "search_qam", "apn_ea_mugshot", "differential_uniformity"]
+review = "done"
+
+[[claims]]
+id = "example1"
+label = "Example 1 and Proposition 1"
+summary = 'The worked example of Section 3.2 and Proposition 1 on the QAM of a power function.'
+files = ["example1.jl", "proposition1.jl"]
+targets = ["example1", "proposition1"]
+tests = ["test/test_example1.jl", "test/test_proposition1.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = 'the example as printed, and Proposition 1 on the tested power functions'
+api = ["qam_cyclic_orbits", "qam_from_cyclic", "quadratic_apn_matrix", "qam_to_sbox", "is_qam", "apn_ea_mugshot"]
+review = "done"
+
+[[claims]]
+id = "table1"
+label = "Table 1"
+summary = 'The numbers of quadratic APN functions with coefficients in $\mathbb{F}_2$ found for each dimension.'
+files = ["table1.jl"]
+targets = ["table1"]
+tests = ["test/test_table1.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = 'the listed functions are APN; the counts for $n = 8, 9$ come from searches that are not run again'
+api = ["differential_uniformity", "search_qam"]
+review = "done"
+
+[[claims]]
+id = "table3"
+label = "Table 3"
+summary = 'The CCZ classes for $n = 8$: the two near-identical trinomials are in distinct classes, and two functions are CCZ-equivalent to Edel-Pott functions.'
+files = ["table3.jl"]
+targets = ["table3", "table3_full"]
+tests = ["test/test_table3.jl"]
+verification = "computational-check"
+completeness = "complete"
+scope = 'all 7 rows have distinct sigma signatures, which proves 7 CCZ-inequivalent classes; the two positive equivalences are proved by the complete EA decision of table3_full (about 265 s per pair)'
+api = ["differential_uniformity", "algebraic_degree", "sigma_hash"]
+review = "done"
+
+[[claims]]
+id = "table4"
+label = "Table 4"
+summary = 'Quadratic APN functions for $n = 9$, of which $s_1$ and $s_2$ are new.'
+files = ["table4.jl"]
+targets = ["table4"]
+tests = ["test/test_table4.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = 'all eight representatives are quadratic APN and AB; $s_1$ and $s_2$ differ by exact ortho-derivative invariants from the 12 quadratic APN functions of the catalog and from all six Gold functions, so by Yoshiara (2016) they are CCZ-inequivalent to every APN power function. Novelty against non-power constructions outside the catalog is not established.'
+api = ["differential_uniformity", "algebraic_degree", "absolute_walsh_spectrum", "gold_apn", "VBFCatalog.load_catalog", "VBFCatalog.list_functions", "VBFCatalog.load_sbox"]
+review = "done"
