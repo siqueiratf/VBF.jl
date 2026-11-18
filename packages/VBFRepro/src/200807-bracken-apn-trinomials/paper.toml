@@ -1,0 +1,93 @@
+# Portal metadata of this reproduction (schema vbf-paper-1).
+# Reviewed on 2026-11-18 against the paper (Finite Fields Appl. 14(3), 2008) and the code of
+# this folder. Families (1) and (2) are infinite: each claim checks the stated dimensions.
+schema = "vbf-paper-1"
+code = []
+corpora = []
+functions = []
+support = ["helpers.jl"]
+unassigned = []
+
+[[publications]]
+key = "Bracken_200807"
+role = "primary"
+
+[[claims]]
+id = "theorem1"
+label = "Theorem 1"
+summary = 'Family (1) on $K = \mathbb{F}_{2^{2k}}$ is APN when $k$ and $s$ are odd, $\gcd(k, s) = 1$, $c \notin \mathbb{F}_{2^k}$, $b$ is not a cube and each $r_i \in \mathbb{F}_{2^k}$.'
+files = ["theorem1.jl"]
+targets = ["theorem1", "theorem1_full"]
+tests = ["test/test_theorem1.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = '$n = 6$, $(k, s) = (3, 1)$: all 150,528 valid tuples $(b, c, r_1, r_2)$ (theorem1_full; theorem1 samples 400); examples for $(k, s) = (3, 5)$ and $(5, 1)$; each of 10 single-hypothesis violations gives a non-APN function'
+api = ["SBox", "differential_uniformity", "gf_pow", "gf_is_dth_power", "in_subfield", "subfield_elements"]
+review = "done"
+
+[[claims]]
+id = "lemma2"
+label = "Lemma 2"
+summary = 'Four facts on seventh powers in $\mathbb{F}_{2^k}$ and $\mathbb{F}_{2^{3k}}$, used in the proof of Theorem 3.'
+files = ["theorem3.jl"]
+targets = ["theorem3"]
+tests = ["test/test_theorem3.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = '$k = 2$, $n = 6$; part (i) in $\mathbb{F}_{2^k}$, as the paper states it'
+api = ["gf_pow", "subfield_elements", "in_subfield"]
+review = "done"
+
+[[claims]]
+id = "theorem3"
+label = "Theorem 3"
+summary = 'Family (2) on $\mathbb{F}_{2^{3k}}$ is APN when $\gcd(s, 3k) = 1$, $3 \mid k$, $3 \mid k + s$, $u$ is primitive and $v \in \mathbb{F}_{2^k}$.'
+files = ["theorem3.jl"]
+targets = ["theorem3"]
+tests = ["test/test_theorem3.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = '$n = 6$: all 36 primitive $u$ with all 4 values of $v$ (144 of 144 APN); $n = 12$: both subfamilies; 6 hypothesis violations give non-APN functions'
+note = 'At $n = 6$, 72 of the 108 pairs with a non-primitive $u$ are also APN (exactly those with $\mathrm{ord}(u) \in \{7, 21\}$): the condition is sufficient, not necessary.'
+api = ["SBox", "differential_uniformity", "gf_pow", "gf_is_dth_power", "subfield_elements", "in_subfield"]
+review = "done"
+
+[[claims]]
+id = "theorem4"
+label = "Theorem 4"
+summary = 'For the functions of Family (1) with $c \notin \mathbb{F}_{2^k}$ and $r_j \in \mathbb{F}_{2^k}$, the Boolean function $\mathrm{Tr}(f(x))$ is bent.'
+files = ["theorem4.jl"]
+targets = ["theorem4"]
+tests = ["test/test_theorem4.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = '$n = 6$: $\mathrm{Tr}(v f)$ is bent for all 7 values $v \in \mathbb{F}_8^*$ on three shapes of Family (1), also for cubes $b$, where Theorem 1 does not apply (differential uniformity 8)'
+api = ["SBox", "walsh_transform", "gf_mul", "gf_trace", "in_subfield", "differential_uniformity"]
+review = "done"
+
+[[claims]]
+id = "section5"
+label = "Section 5"
+summary = 'At $n = 6$, Family (1) is CCZ-equivalent to the Dillon function $T_1$, Family (2) with $v \ne 0$ to $T_2$ and with $v = 0$ to Gold $x^3$; Families (1) and (2) with $v \ne 0$ are CCZ-inequivalent to every power map.'
+files = ["theorem6.jl"]
+targets = ["theorem6"]
+tests = ["test/test_theorem6.jl"]
+verification = "computational-check"
+completeness = "complete"
+scope = '$n = 6$: Walsh spectra equal to that of Gold $x^3$; CCZ-equivalence by certificate; inequivalence by different ortho-derivative spectra'
+note = 'T2 needs the Conway modulus $x^6 + x^4 + x^3 + x + 1$; with $x^6 + x + 1$ it has differential uniformity 4.'
+api = ["SBox", "absolute_walsh_spectrum", "are_ccz_equivalent", "gold_apn", "kim_apn", "ea_mappings_from_ortho_derivative"]
+review = "done"
+
+[[claims]]
+id = "theorem6"
+label = "Theorem 6"
+summary = 'Two functions $f, g$ are CCZ-equivalent if and only if the codes $\hat{C}_f$ and $\hat{C}_g$ are equivalent.'
+files = ["theorem6.jl"]
+targets = ["theorem6"]
+tests = ["test/test_theorem6.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = 'the forward direction for the three CCZ-equivalent pairs of Section 5 at $n = 6$: $X \hat{H}_f$ is a column permutation of $\hat{H}_g$; the weight distribution of $\hat{C}_f$ equals the Walsh spectrum for six functions'
+api = ["ccz_matrix", "code_weight_enumerator", "rank_f2", "lat", "are_ccz_equivalent"]
+review = "done"
