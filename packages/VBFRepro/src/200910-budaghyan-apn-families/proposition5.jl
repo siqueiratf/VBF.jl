@@ -1,6 +1,6 @@
 # Implements Proposition 5 — adjoint characterisation of x+L(x³) perm, n even.
 # Paper: Budaghyan, Carlet, Leander (2009), "On a construction of quadratic APN
-#        functions", IEEE Trans. Inf. Theory 55(9):4218-4229.
+#        functions", Proc. IEEE Information Theory Workshop (ITW) 2009, pp. 374-378.
 # Section: III — Sufficient conditions for permutations x+L(x³).
 #
 # Proposition 5: n even. x+L(x³) is a permutation of GF(2ⁿ) iff for every

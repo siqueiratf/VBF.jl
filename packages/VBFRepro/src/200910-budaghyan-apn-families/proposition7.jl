@@ -1,6 +1,6 @@
 # Implements Proposition 7 — subfield-coefficient permutations force L²=0.
 # Paper: Budaghyan, Carlet, Leander (2009), "On a construction of quadratic APN
-#        functions", IEEE Trans. Inf. Theory 55(9):4218-4229.
+#        functions", Proc. IEEE Information Theory Workshop (ITW) 2009, pp. 374-378.
 # Section: III — Sufficient conditions for permutations x+L(x³).
 #
 # Proposition 7: n even, L linear with x+L(x³) a permutation. If all coefficients

@@ -1,6 +1,6 @@
 # Implements Proposition 4 — a trace sufficient condition for x+L(x³) perm.
 # Paper: Budaghyan, Carlet, Leander (2009), "On a construction of quadratic APN
-#        functions", IEEE Trans. Inf. Theory 55(9):4218-4229.
+#        functions", Proc. IEEE Information Theory Workshop (ITW) 2009, pp. 374-378.
 # Section: III — Sufficient conditions for permutations x+L(x³).
 #
 # Proposition 4: L linear. If for every u with L(u)≠0,
@@ -46,10 +46,12 @@ function proposition4_report(io::IO = stdout; save_results::Bool = false)
         Llut = L_class_lut(cls, n)
         cond = satisfies_prop4(Llut, n)
         perm = is_permutation(as_sbox(perm_from_L(Llut, n), n))
-        # Theorem: cond ⟹ perm. Consistency also expects (for these classes) cond ⇔ perm.
-        ok = (!cond || perm) && (cond == perm)
+        # The theorem: cond ⟹ perm (a sufficient condition). That cond ⇔ perm on these
+        # classes is an observation, reported apart and not part of all_ok.
+        ok = !cond || perm
         all_ok &= ok
         print_check("L=$cls n=$n: Prop-4 cond=$cond ⟹ permutation=$perm", ok, io)
+        cond == perm || print_kv("observation", "L=$cls n=$n: the condition fails but x+L(x³) is a permutation", io)
         push!(rows, (cls, n, cond, perm))
     end
     print_kv("note", "Proposition 4 is sufficient (holds ⟹ permutation)", io)

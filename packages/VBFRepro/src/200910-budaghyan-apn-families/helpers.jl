@@ -1,6 +1,6 @@
 # Implements paper-local helpers for the Budaghyan–Carlet–Leander (2009) reproduction.
 # Paper: Budaghyan, Carlet, Leander (2009), "On a construction of quadratic APN
-#        functions", IEEE Trans. Inf. Theory 55(9):4218–4229.
+#        functions", Proc. IEEE Information Theory Workshop (ITW) 2009, pp. 374-378.
 # Section: General — shared LUT builders, adjoint operator, CCZ signatures, I/O.
 #
 # Pseudocode:

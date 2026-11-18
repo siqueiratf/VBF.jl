@@ -29,7 +29,11 @@ no contradiction — just an editorial inconsistency between Corollary 1/3 and C
 
 Defects introduced in our implementation.
 
-#### BCL10-1 — Wrong journal in every file header
+#### BCL10-1 — Wrong journal in every file header [RESOLVED]
+
+> **Resolved 2026-11-18.** All 13 headers name Proc. IEEE ITW 2009, pp. 374-378. The header of
+> `proposition8.jl` also names its source correctly: Prop. 5 of ref. [2] is Budaghyan, Carlet,
+> Pott, IEEE Trans. Inf. Theory 52(3):1141-1152, 2006 (not 55(9):4218-4229).
 
 - **Location:** `helpers.jl:3`, and identically in `proposition1.jl:3` … `proposition8.jl:3`,
   `corollary1.jl:3` … `corollary4.jl:3`, `report.jl:3` — 13 files.
@@ -40,7 +44,10 @@ Defects introduced in our implementation.
 - **Resolution plan:** replace the venue line in all 13 files with
   `Proc. IEEE Information Theory Workshop (ITW) 2009, pp. 374-378`.
 
-#### BCL10-2 — Factually wrong scope note in `proposition3.jl`
+#### BCL10-2 — Factually wrong scope note in `proposition3.jl` [RESOLVED]
+
+> **Resolved 2026-11-18.** The note states that the hypothesis is checked only for F₁, F₂ at
+> n=3, and that L = trₙ is not an instance at n=5, 7.
 
 - **Location:** `proposition3.jl:16-17` — "the superfield demo runs at n=3 (class2/class3) and
   n=5,7 (L=trₙ)".
@@ -56,7 +63,10 @@ Defects introduced in our implementation.
   2. Optionally add a *negative* check `!injective_on_superfield(:trace, 5)` documenting why
      `L=tr` is not a Prop-3 instance.
 
-#### BCL10-3 — `injective_on_superfield` silently accepts 3 ∤ n
+#### BCL10-3 — `injective_on_superfield` silently accepts 3 ∤ n [RESOLVED]
+
+> **Resolved 2026-11-18.** `_L_super` throws `ArgumentError` for class2/class3 when 3 ∤ n;
+> `test/test_proposition3.jl` asserts it at n=5.
 
 - **Location:** `proposition3.jl:39` (`for i = 0:((nn ÷ 3) - 1)`).
 - **Symptom:** for `cls ∈ (:class2, :class3)` and n not divisible by 3, the `tr_n^3` sum is
@@ -68,7 +78,11 @@ Defects introduced in our implementation.
      `_L_super` / `injective_on_superfield`.
   2. Add a `@test_throws ArgumentError injective_on_superfield(:class2, 5)` regression.
 
-#### BCL10-4 — Proposition 4 asserts an equivalence the theorem does not state
+#### BCL10-4 — Proposition 4 asserts an equivalence the theorem does not state [RESOLVED]
+
+> **Resolved 2026-11-18** (steps 1 and 2). `ok = !cond || perm`; a case with `cond ≠ perm`
+> prints an observation outside `all_ok`. Step 3 (a sample where the condition fails and the
+> map is still a permutation) is not done.
 
 - **Location:** `proposition4.jl:50-51` — `ok = (!cond || perm) && (cond == perm)`.
 - **Symptom:** Proposition 4 is a *sufficient* condition; `cond == perm` additionally asserts
@@ -96,7 +110,10 @@ Defects introduced in our implementation.
   2. Add `class2`/`class3` at n=6 (check their coefficients first) and at least one `L` whose
      coefficients are *not* in the subfield, to show the conclusion can fail there.
 
-#### BCL10-6 — Corollary 4's novelty claim is under-verified and the catalog note is stale
+#### BCL10-6 — Corollary 4's novelty claim is under-verified and the catalog note is stale [PARTIALLY RESOLVED]
+
+> **Part 1 resolved 2026-11-18.** The report names the catalog entries n9_Budaghyan2009_eq7 and
+> n9_Budaghyan2009_eq8. Part 2 (comparison with the known polynomial families) is open.
 
 - **Location:** `corollary4.jl:66-79`, `report.jl:55-57`.
 - **Symptom:** two separate problems.

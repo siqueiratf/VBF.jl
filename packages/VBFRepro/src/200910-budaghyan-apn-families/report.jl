@@ -1,6 +1,6 @@
 # Aggregate report for the Budaghyan–Carlet–Leander (2009) reproduction.
 # Paper: Budaghyan, Carlet, Leander (2009), "On a construction of quadratic APN
-#        functions", IEEE Trans. Inf. Theory 55(9):4218-4229.
+#        functions", Proc. IEEE Information Theory Workshop (ITW) 2009, pp. 374-378.
 # Section: General — aggregate report driver.
 #
 # VBF API used: (all calls delegated to included claim files)
@@ -52,9 +52,8 @@ function paper_report(io::IO = stdout; full_search::Bool = false, save_results::
     for (name, res) in pairs(r)
         print_check(String(name), res.all_ok, io)
     end
-    println(io, "\n  [NOTE] n=9 eqs (7),(8) are catalog-gap candidates (new quadratic APN")
-    println(io, "         families, CCZ-distinct from Gold/base by ortho-derivative).")
-    println(io, "         NOT written to VBFCatalog by this reproduction.")
+    println(io, "\n  [NOTE] n=9 eqs (7),(8) are in VBFCatalog as n9_Budaghyan2009_eq7 and")
+    println(io, "         n9_Budaghyan2009_eq8 (packages/VBFCatalog/src/data/apn.toml).")
 
     all_ok = all(res.all_ok for res in r)
     if save_results

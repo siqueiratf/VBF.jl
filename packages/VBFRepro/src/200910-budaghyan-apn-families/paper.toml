@@ -1,0 +1,176 @@
+# Portal metadata of this reproduction (schema vbf-paper-1).
+# Reviewed on 2026-11-18 against the paper (Proc. IEEE ITW 2009, pp. 374-378) and the code of
+# this folder. Open gaps (README): BCL10-5 (the hypothesis of Proposition 7), BCL10-6 part 2
+# (Corollary 4 against the known polynomial families) and BCL10-7 (Lemma 1, Remark 1).
+schema = "vbf-paper-1"
+code = []
+corpora = []
+functions = []
+support = ["helpers.jl"]
+unassigned = []
+
+[[publications]]
+key = "Budaghyan_200910"
+role = "primary"
+
+[[publications]]
+key = "Budaghyan_200506"
+role = "related"
+
+[[claims]]
+id = "proposition1"
+label = "Proposition 1"
+summary = 'For $n$ even and $L$ linear: if $x + L(x^3)$ is a permutation, then $x^3 + L(x^9)$ is APN.'
+files = ["proposition1.jl"]
+targets = ["proposition1"]
+tests = ["test/test_proposition1.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = 'the trace and the two classes of the paper at $n = 6, 8$: $x + L(x^3)$ is a permutation and $x^3 + L(x^9)$ has differential uniformity 2 and degree 2'
+api = ["SBox", "is_permutation", "differential_uniformity", "algebraic_degree"]
+review = "done"
+
+[[claims]]
+id = "corollary1"
+label = "Corollary 1"
+summary = 'For $6 \mid n$, the functions of eqs. (4) and (5) are APN.'
+files = ["corollary1.jl"]
+targets = ["corollary1"]
+tests = ["test/test_corollary1.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = '$n = 6$: differential uniformity 2 and degree 2 for both'
+api = ["SBox", "differential_uniformity", "algebraic_degree"]
+review = "done"
+
+[[claims]]
+id = "proposition2"
+label = "Proposition 2"
+summary = 'The extension of Proposition 1 to two linear maps $L$ and $L^{\prime}$, for $n$ even.'
+files = ["proposition2.jl"]
+targets = ["proposition2"]
+tests = ["test/test_proposition2.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = '$n = 6, 8$: when the permutation condition holds, the function is APN'
+api = ["is_permutation", "differential_uniformity", "algebraic_degree"]
+review = "done"
+
+[[claims]]
+id = "corollary2"
+label = "Corollary 2"
+summary = 'For $n$ even, $a \ne 0$ and $b$ in $\mathbb{F}_{2^n}$, the parametric functions of Corollary 2 are APN.'
+files = ["corollary2.jl"]
+targets = ["corollary2"]
+tests = ["test/test_corollary2.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = '$n = 6, 8$; $a \in \{1, \alpha\}$; $b \in \{0, 1, \alpha\}$: all have differential uniformity 2 and degree 2'
+api = ["SBox", "differential_uniformity", "algebraic_degree"]
+review = "done"
+
+[[claims]]
+id = "corollary3"
+label = "Corollary 3"
+summary = 'For $n$ even and $a \ne 0$, the functions of eqs. (6), (7) and (8) are APN, and they give a new class of APN functions.'
+files = ["corollary3.jl"]
+targets = ["corollary3"]
+tests = ["test/test_corollary3.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = 'eq. (6) at $n = 6, 8, 10$ for $a \in \{1, \alpha\}$; eqs. (7) and (8) at $n = 6$; the ortho-derivative spectra for $a = 1$ and $a = \alpha$ differ at $n = 6$ and $n = 8$ (four frozen values)'
+api = ["differential_uniformity", "algebraic_degree", "ortho_derivative", "differential_spectrum"]
+review = "done"
+
+[[claims]]
+id = "proposition3"
+label = "Proposition 3"
+summary = 'If the map of Proposition 3 is injective on $w + \mathbb{F}_{2^n} \subset \mathbb{F}_{2^{2n}}$, then the corresponding quadratic function is APN on $\mathbb{F}_{2^n}$ for every $n$, odd included.'
+files = ["proposition3.jl"]
+targets = ["proposition3"]
+tests = ["test/test_proposition3.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = 'the two examples of the paper at $n = 3$, the only feasible odd $n$ with $3 \mid n$: injective on $w + \mathbb{F}_{2^3}$ and APN'
+api = ["subfield_elements", "differential_uniformity", "algebraic_degree"]
+review = "done"
+
+[[claims]]
+id = "corollary4"
+label = "Corollary 4"
+summary = 'For every $n$ and $a \ne 0$, the functions of eqs. (6), (7) and (8) are APN; for $n = 9$ the functions of eqs. (7) and (8) are CCZ-inequivalent to the known functions.'
+files = ["corollary4.jl"]
+targets = ["corollary4"]
+tests = ["test/test_corollary4.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = 'eq. (6) at $n = 5, 7, 9$; eqs. (7) and (8) at $n = 3, 9$; at $n = 9$ the three ortho-derivative spectra differ from each other and from those of the Gold functions. The comparison with the known polynomial families is not done (README, BCL10-6).'
+note = 'The functions of eqs. (7) and (8) at $n = 9$ are in the catalog as n9_Budaghyan2009_eq7 and n9_Budaghyan2009_eq8.'
+functions = ["n9_Budaghyan2009_eq7", "n9_Budaghyan2009_eq8"]
+api = ["differential_uniformity", "algebraic_degree", "ortho_derivative", "gold_apn", "known_apn_monomials", "are_ccz_equivalent"]
+review = "done"
+
+[[claims]]
+id = "proposition4"
+label = "Proposition 4"
+summary = 'A sufficient condition on $L$ for $x + L(x^3)$ to be a permutation.'
+files = ["proposition4.jl"]
+targets = ["proposition4"]
+tests = ["test/test_proposition4.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = 'six cases (the trace at $n = 5, 6, 7, 8$ and the two classes at $n = 6$): when the condition holds, the map is a permutation'
+api = ["is_permutation", "gf_trace"]
+review = "done"
+
+[[claims]]
+id = "proposition5"
+label = "Proposition 5"
+summary = 'For $n$ even, a criterion with the adjoint of $L$ for $x + L(x^3)$ to be a permutation.'
+files = ["proposition5.jl"]
+targets = ["proposition5"]
+tests = ["test/test_proposition5.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = '$n = 6$ (the trace, the identity and the two classes) and $n = 8$ (the trace and the identity): the criterion holds exactly when the map is a permutation'
+api = ["is_permutation", "gf_relative_trace"]
+review = "done"
+
+[[claims]]
+id = "proposition6"
+label = "Proposition 6"
+summary = 'For $n$ odd, a criterion with the adjoint of $L$ for $x + L(x^3)$ to be a permutation.'
+files = ["proposition6.jl"]
+targets = ["proposition6"]
+tests = ["test/test_proposition6.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = '$n = 5, 7$ with the zero map, the trace and the identity'
+api = ["is_permutation", "gf_trace"]
+review = "done"
+
+[[claims]]
+id = "proposition7"
+label = "Proposition 7"
+summary = 'For $n$ even and $L$ with all coefficients in $\mathbb{F}_{2^{n/2}}$, a criterion for $x + L(x^3)$ to be a permutation.'
+files = ["proposition7.jl"]
+targets = ["proposition7"]
+tests = ["test/test_proposition7.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = '$L = \mathrm{tr}$ only, at $n = 6, 8$: a permutation, $L$ vanishes on $\mathbb{F}_{2^{n/2}}$ and $L^2 = 0$. The hypothesis on the coefficients is not checked (README, BCL10-5).'
+api = ["is_permutation", "gf_trace", "subfield_elements"]
+review = "done"
+
+[[claims]]
+id = "proposition8"
+label = "Proposition 8"
+summary = 'A characterisation of the permutations $L(x^3) + L^{\prime}(x)$, from Proposition 5 of Budaghyan, Carlet and Pott (2006).'
+files = ["proposition8.jl"]
+targets = ["proposition8"]
+tests = ["test/test_proposition8.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = '$n = 5, 6, 8$, three candidate maps each: the criterion holds exactly when the map is a permutation'
+api = ["is_permutation", "gf_trace"]
+review = "done"

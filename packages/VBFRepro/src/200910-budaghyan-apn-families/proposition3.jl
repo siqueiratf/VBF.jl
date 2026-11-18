@@ -1,6 +1,6 @@
 # Implements Proposition 3 — the n-odd APN construction via a superfield.
 # Paper: Budaghyan, Carlet, Leander (2009), "On a construction of quadratic APN
-#        functions", IEEE Trans. Inf. Theory 55(9):4218-4229.
+#        functions", Proc. IEEE Information Theory Workshop (ITW) 2009, pp. 374-378.
 # Section: II.B — The case n odd.
 #
 # Proposition 3: n any, K ⊇ GF(2ⁿ), L extended to K. With K=GF(2^{2n}),
@@ -13,8 +13,10 @@
 #   then assert x³+L(x⁹) is APN over GF(2ⁿ).
 # VBF API used: gf_pow, subfield_elements, differential_uniformity, algebraic_degree
 #
-# Note: GF(2^{2n}) needs a primitive polynomial of degree 2n (available ≤ 16),
-# so the superfield demo runs at n=3 (class2/class3) and n=5,7 (L=trₙ).
+# Note: GF(2^{2n}) needs a primitive polynomial of degree 2n (available ≤ 16). The
+# hypothesis of Proposition 3 is checked only for the paper's own examples F₁, F₂
+# (class2/class3) at n=3, the only feasible odd n with 3 ∣ n (n=9 needs GF(2¹⁸)).
+# L = trₙ is not an instance: x+trₙ(x³) is not injective on w+GF(2ⁿ) for n=5, 7.
 
 include(joinpath(@__DIR__, "helpers.jl"))
 
@@ -32,6 +34,8 @@ function _L_super(cls::Symbol, y::Integer, n::Integer, bign::Integer; modulus::I
             acc ⊻= gf_pow(y, 1 << i, bign; modulus)
         end
     else
+        # tr_n^3 needs 3 ∣ n; a truncated sum would be another linear map.
+        nn % 3 == 0 || throw(ArgumentError("$cls needs 3 ∣ n, got n = $nn"))
         z =
             cls === :class2 ?
             gf_pow(y, 2, bign; modulus) ⊻ gf_pow(y, 4, bign; modulus) :

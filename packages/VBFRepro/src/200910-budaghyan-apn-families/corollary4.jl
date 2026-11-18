@@ -1,6 +1,6 @@
 # Implements Corollary 4 — (6),(7),(8) for general n; the n=9 new families.
 # Paper: Budaghyan, Carlet, Leander (2009), "On a construction of quadratic APN
-#        functions", IEEE Trans. Inf. Theory 55(9):4218-4229.
+#        functions", Proc. IEEE Information Theory Workshop (ITW) 2009, pp. 374-378.
 # Section: II.B — The case n odd.
 #
 # Corollary 4: (6) is APN over GF(2ⁿ) for any n; if 3 | n, (7),(8) are APN too.

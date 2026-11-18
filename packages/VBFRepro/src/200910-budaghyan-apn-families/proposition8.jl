@@ -1,6 +1,7 @@
 # Implements Proposition 8 — characterisation of permutations L(x³)+L'(x).
 # Paper: Budaghyan, Carlet, Leander (2009), "On a construction of quadratic APN
-#        functions", IEEE Trans. Inf. Theory 55(9):4218-4229 (Prop. 5 of ref. [2]).
+#        functions", Proc. IEEE ITW 2009, pp. 374-378 (Prop. 5 of ref. [2]: Budaghyan,
+#        Carlet, Pott, IEEE Trans. Inf. Theory 52(3):1141-1152, 2006).
 # Section: III — Sufficient conditions for permutations x+L(x³).
 #
 # Proposition 8: F(x)=L(x³)+L'(x) is a permutation of GF(2ⁿ) iff for every
