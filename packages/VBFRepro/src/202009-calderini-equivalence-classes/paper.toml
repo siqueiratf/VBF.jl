@@ -1,0 +1,81 @@
+# Portal metadata of this reproduction (schema vbf-paper-1).
+# Reviewed on 2026-11-18 against the paper (Cryptogr. Commun., 2020) and the code of this folder.
+# The scoped review F051 at the top of README.md supersedes the older text below it.
+# Open (README): R5 (Theorem 6, the new theorem of the paper, is used but not decided at the
+# code level) and R7 (Tables 2 to 4: only bounded searches, no complete counts).
+schema = "vbf-paper-1"
+code = []
+corpora = []
+functions = []
+support = ["helpers.jl"]
+unassigned = []
+
+[[publications]]
+key = "Calderini_202009"
+role = "primary"
+
+[[claims]]
+id = "section3"
+label = "Section 3"
+summary = 'Observation 1, Procedure 2 and Propositions 1 to 3: the EA classes inside a CCZ class from the linear permutations $L_1$ of the graph.'
+files = ["section3.jl"]
+targets = ["section3"]
+tests = ["tests/test_section3.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = 'Observation 1 in both directions; Procedure 2 for every $k$; the pipeline gives 2 EA classes for Gold at $n = 4$ (121 maps, 16 codes), 3 for Gold at $n = 5$ (529, 64) and 1 for $x^{15}$ at $n = 5$; Corollary 1 gives 16, 64 and 2'
+api = ["lat", "walsh_zeroes", "extract_linear_subspaces", "F2LinearMap", "ccz_equivalent_function", "F2AffineMap", "are_affine_equivalent", "are_ea_equivalent", "anf", "nonlinearity"]
+review = "done"
+
+[[claims]]
+id = "section4"
+label = "Section 4"
+summary = 'The linear codes $C_1$ to $C_4$ of a function, and Theorem 6: $C_4(F)$ and $C_4(G + b)$ are equivalent if and only if $F$ and $G$ are affine equivalent.'
+files = ["section4.jl"]
+targets = ["section4"]
+tests = ["tests/test_section4.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = 'the dimensions of $C_1$ to $C_4$ at $n = 6$: (13, 64), (13, 127), (13, 190), (13, 191). Theorem 6 is not decided at the code level: $C_4(F_1)$ and $C_4(F_1^{-1} + b)$ have equal weight enumerators for every $b$ (README, R5).'
+api = ["ccz_matrix", "dillon_apn_permutation", "kim_apn", "are_affine_equivalent", "is_permutation", "compositional_inverse", "random_affine_permutation"]
+review = "done"
+
+[[claims]]
+id = "table1"
+label = "Table 1 and Section 5.1"
+summary = 'The numbers of EA classes in the CCZ classes of the APN functions for $n = 6$, with their degrees; the CCZ class of the Dillon permutation (Section 5.1).'
+files = ["section5.jl"]
+targets = ["section5"]
+tests = ["tests/test_section5.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = 'rows 1 to 13: the EA counts 3, 3, 19, 13, 13, 91, 19, 85, 91, 91, 86, 92, 85 and the degrees of each class agree; Section 5.1: 13 EA classes, 2 with a permutation, 4 affine classes of permutations, the 50, 53 and 55 terms of $F_1$, $F_2$, $F_3$. Row 14 is cross-checked with the catalog only.'
+api = ["kim_apn", "dillon_apn_permutation", "are_ccz_equivalent", "are_affine_equivalent", "algebraic_degree", "enumerate_ccz_class", "differential_uniformity", "is_permutation", "ortho_derivative"]
+review = "done"
+
+[[claims]]
+id = "section6"
+label = "Theorems 7 and 8 and Remarks 5 to 7"
+summary = 'The inverse function has exactly two Walsh-zero subspaces of dimension $n$ (Theorem 7); the EA classes in the CCZ classes of the APN power functions for $n = 5$ to 9 (Theorem 8).'
+files = ["section6.jl"]
+targets = ["section6"]
+tests = ["tests/test_section6.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = 'Theorem 7 for $n = 5$ to 9; Theorem 8: every CCZ class of APN power functions for $n = 5$ to 9, and the counts of Remarks 5 to 7'
+note = 'Remark 5 says that $x^{57}$ on $\mathbb{F}_{2^7}$ is cyclotomic equivalent to its inverse. Its inverse is $x^{78}$, which is not in the cyclotomic coset of 57, and the complete affine test gives $x^{57}$ and $x^{78}$ affine inequivalent (README, paper issue P1).'
+api = ["walsh_zeroes", "extract_linear_subspaces", "conway_polynomial", "gf_monomial_lut", "differential_uniformity", "is_permutation", "VBFCatalog.load_apn_function"]
+review = "done"
+
+[[claims]]
+id = "tables2_4"
+label = "Tables 2 to 4"
+summary = 'Upper bounds on the numbers of EA classes for the APN power functions in dimensions 7, 8 and 9.'
+files = ["table_bounds.jl"]
+targets = ["table_bounds"]
+tests = ["tests/test_table_bounds.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = 'bounded searches for Walsh-zero subspaces on the power rows; a row gets an upper bound only when its search is complete. The trace rows hit their budgets without a bound (README, R7).'
+api = ["walsh_zeroes", "extract_linear_subspaces_bounded", "search_solutions"]
+review = "done"
