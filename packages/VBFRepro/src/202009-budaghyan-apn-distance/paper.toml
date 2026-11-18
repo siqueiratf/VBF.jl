@@ -1,0 +1,107 @@
+# Portal metadata of this reproduction (schema vbf-paper-1).
+# Reviewed on 2026-11-18 against the paper (IEEE Trans. Inf. Theory 66(8), 2020) and the code
+# of this folder. Open (README): the n = 6 and n = 8 rows of Table II (other than 6.1) and the
+# BCP-1, BCP-2 rows of Table III, which need representatives that the code does not load.
+schema = "vbf-paper-1"
+code = []
+corpora = []
+functions = []
+support = ["helpers.jl"]
+unassigned = []
+
+[[publications]]
+key = "Budaghyan_202009"
+role = "primary"
+
+[[claims]]
+id = "proposition2"
+label = "Proposition 2"
+summary = 'Conditions (i) to (vi) for a function $G$ that differs from an APN function $F$ at a few points to be APN.'
+files = ["proposition2.jl"]
+targets = ["proposition2"]
+tests = ["test/test_proposition2.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = 'the conditions agree with a direct APN test on a positive and a negative instance'
+api = ["SBox", "differential_uniformity"]
+review = "done"
+
+[[claims]]
+id = "algorithm1"
+label = "Algorithm 1 and Section IV-A"
+summary = 'Algorithm 1 (domain filtering, with Observation 1) and the three worked examples (a), (b) and (c) of Section IV-A.'
+files = ["algorithm1.jl"]
+targets = ["algorithm1"]
+tests = ["test/test_algorithm1.jl"]
+verification = "computational-check"
+completeness = "complete"
+scope = 'the three examples; example (c) with the primitive element $\beta = 7$'
+note = 'Example (c) depends on the primitive element, which the paper does not fix: only 18 of the 36 primitive elements of $\mathbb{F}_{2^6}$ reproduce it (README, paper issue P3).'
+api = ["SBox", "differential_uniformity", "gold_apn", "span_from_basis", "gf_monomial_lut", "are_ccz_equivalent"]
+review = "done"
+
+[[claims]]
+id = "corollary2"
+label = "Corollary 2 and Propositions 3 to 5"
+summary = 'The lower bound $d(F, G) \ge \lceil m_F / 3 \rceil + 1$ on the distance between APN functions; the multiset $\Pi_F$ is a CCZ invariant (Proposition 3), with an EA refinement (Proposition 4) and independence of $\beta$ for quadratic $F$ (Proposition 5).'
+files = ["corollary2.jl"]
+targets = ["corollary2"]
+tests = ["test/test_corollary2.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = 'Proposition 3 on a pair that is CCZ-equivalent but not EA-equivalent ($F$ and $F^{-1}$), with the full multiset; Proposition 4 with non-trivial affine maps and all $(\beta, t)$'
+api = ["SBox", "pi_multiset", "differential_uniformity", "algebraic_degree", "compositional_inverse", "are_ccz_equivalent", "are_ea_equivalent"]
+review = "done"
+
+[[claims]]
+id = "proposition6"
+label = "Proposition 6, Table I and Section IV-E"
+summary = 'The formula (9) for $|\Pi_F^\beta(b)|$ for the Gold function $x^3$, the values $m_F$ and bounds of Table I, and the witnesses that the bound is tight.'
+files = ["proposition6.jl"]
+targets = ["proposition6"]
+tests = ["test/test_proposition6.jl"]
+verification = "computational-check"
+completeness = "complete"
+scope = 'formula (9) against $|\Pi_F^\beta(b)|$ for every $(\beta, b)$, $n = 3$ to 6 (and 8); Table I for $n = 1$ to 20; tightness witnesses for $n \le 4$'
+note = 'Eq. (9) gives $2^n - 1$ for $b = \beta^3$; the correct value is $2^n$ (README, P2). The tightness witness printed for $n = 3$ is never APN; the bound is still tight at $n = 3$, with $v_1 = v_2 \in \{\alpha, \alpha^2, \alpha^4\}$ (README, P1).'
+api = ["SBox", "pi_multiset", "gf_is_dth_power", "gold_apn", "differential_uniformity"]
+review = "done"
+
+[[claims]]
+id = "table2"
+label = "Table II"
+summary = 'The values $m_F$, the lower bounds and the smallest single-shift distances of known APN functions.'
+files = ["table2.jl"]
+targets = ["table2"]
+tests = ["test/test_table2.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = 'the rows for $n = 4$ and 5, row 6.1, and all rows for $n = 7$, with the smallest single-shift distance; the other rows for $n = 6$ and 8 are not computed'
+api = ["SBox", "differential_uniformity", "gf_monomial_lut", "VBFCatalog.load_apn_function"]
+review = "done"
+
+[[claims]]
+id = "table3"
+label = "Table III"
+summary = 'The values $m_F$, the bounds and the single-shift distances for further APN functions.'
+files = ["table3.jl"]
+targets = ["table3"]
+tests = ["test/test_table3.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = 'the computed columns; the rows BCP-1 and BCP-2 are not computed'
+api = ["SBox", "gf_monomial_lut", "differential_uniformity", "are_ccz_equivalent"]
+review = "done"
+
+[[claims]]
+id = "section5"
+label = "Section V"
+summary = 'The distance from an APN or non-APN function $F$ to the nearest APN function by a single shift.'
+files = ["section5.jl"]
+targets = ["section5"]
+tests = ["test/test_section5.jl"]
+verification = "computational-check"
+completeness = "complete"
+scope = 'both halves (APN and non-APN $F$), with an exhaustive search for the smallest single-shift distance'
+api = ["SBox", "kernel_f2", "differential_uniformity", "gold_apn"]
+review = "done"
