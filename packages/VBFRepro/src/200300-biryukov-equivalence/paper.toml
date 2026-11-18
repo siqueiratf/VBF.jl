@@ -1,0 +1,146 @@
+# Portal metadata of this reproduction (schema vbf-paper-1).
+# Reviewed on 2026-11-18 against the paper (EUROCRYPT 2003) and the code of this folder.
+# Not reproduced, by decision recorded in README.md: Sect. 3.3 (birthday-paradox variant of
+# AE), Sect. 4.3 (almost affine equivalence) and Sect. 5.3 / App. B.1 (DES decompositions,
+# deferred by the paper to its extended version).
+schema = "vbf-paper-1"
+code = []
+corpora = []
+functions = []
+support = ["helpers.jl"]
+unassigned = []
+
+[[publications]]
+key = "Biryukov_200300"
+role = "primary"
+
+[[claims]]
+id = "section2"
+label = "Section 2"
+summary = "The linear equivalence algorithm (LE) decides whether two permutations are linearly equivalent and returns the linear maps."
+files = ["section2.jl"]
+targets = ["section2"]
+tests = ["test/test_section2.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = "known linearly equivalent and inequivalent pairs of catalog functions; the complexity bound is not measured"
+api = ["are_linear_equivalent", "VBFCatalog.load_apn_function"]
+review = "done"
+
+[[claims]]
+id = "section3"
+label = "Section 3"
+summary = "The affine equivalence algorithm (AE), through the canonical linear representative of Section 3.2."
+files = ["section3.jl"]
+targets = ["section3"]
+tests = ["test/test_section3.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = "the representative is the same over a linear equivalence class; Gold $x^3$ and Kasami $x^{15}$ on $\\mathbb{F}_{2^5}$ fall in different affine classes. Section 3.3 is not reproduced."
+api = ["linear_representative", "affine_representative", "are_affine_equivalent", "VBFCatalog.load_apn_function"]
+review = "done"
+
+[[claims]]
+id = "section5_1"
+label = "Section 5.1"
+summary = "The Rijndael S-box has exactly 2040 = 8 × 255 affine self-equivalences (Sect. 4.1 and 5.1, eqs. (10) and (11))."
+files = ["section4.jl"]
+targets = ["section4", "rijndael_2040"]
+tests = ["test/test_section4.jl"]
+verification = "computational-check"
+completeness = "complete"
+scope = "the 2040 pairs of eqs. (10) and (11) are built and checked on all 256 inputs; the target rijndael_2040 counts the self-equivalences exhaustively"
+api = ["SBox", "F2LinearMap", "F2AffineMap", "gf_mul", "gf_pow", "self_affine_equivalences", "VBFCatalog.load_literature_sbox"]
+review = "done"
+
+[[claims]]
+id = "section4_2"
+label = "Section 4.2"
+summary = "The DES S-box $S_4$ is affine equivalent to itself with $A = I$, $B = [4,3,2,1]$, $a = 101111_2$ and $b = 0110_2$."
+files = ["section4.jl"]
+targets = ["section4"]
+tests = ["test/test_section4.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = "the stated relation holds on all 64 inputs and is the only non-trivial one with $A = I$; the other 28 pairs of DES S-boxes are not tested"
+api = ["SBox", "F2AffineMap"]
+review = "done"
+
+[[claims]]
+id = "table3"
+label = "Table 3"
+summary = "Affine equivalence classes of the Serpent and Khazad S-boxes, with the number $s$ of self-equivalences of each class."
+files = ["section5.jl"]
+targets = ["section5"]
+tests = ["test/test_section5.jl"]
+verification = "computational-check"
+completeness = "complete"
+scope = "all seven rows (six Serpent, one Khazad): the members and $s$, by exhaustive enumeration of the self-equivalences"
+api = ["are_affine_equivalent", "self_affine_equivalences", "VBFCatalog.load_literature_sbox", "compositional_inverse"]
+review = "done"
+
+[[claims]]
+id = "section6"
+label = "Section 6"
+summary = "The AE algorithm recovers the secret affine maps of a generalized Even-Mansour scheme $C = A_2(F(A_1(P)))$."
+files = ["section6.jl"]
+targets = ["section6"]
+tests = ["test/test_section6.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = "key recovery for random public permutations on $n = 4, 5, 6$ bits; the complexity $O(n^3 2^{2n})$ is not measured"
+api = ["linear_representative", "random_permutation_sbox", "random_invertible_linear_map", "F2AffineMap"]
+review = "done"
+
+[[claims]]
+id = "table1"
+label = "Table 1"
+summary = "Number of SPN layers needed to decompose a random $n$-bit S-box into $m$-bit S-boxes."
+files = ["section7.jl"]
+targets = ["section7"]
+tests = ["test/test_section7.jl"]
+verification = "replication"
+completeness = "complete"
+scope = "all eight columns of the table; the trailing ninth $n$ entry of the source is a misalignment (README, paper issue 1)"
+api = ["linear_representative", "affine_representative"]
+review = "done"
+
+[[claims]]
+id = "table5"
+label = "Table 5"
+summary = "Number of linear and affine equivalence classes of permutations of $\\mathbb{F}_2^n$, $n \\le 5$."
+files = ["section7.jl"]
+targets = ["section7"]
+tests = ["test/test_section7.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = "$n = 1, 2, 3$ by enumeration of all permutations; the values for $n = 4, 5$ are transcribed, not recomputed"
+api = ["linear_representative", "affine_representative"]
+review = "done"
+
+[[claims]]
+id = "table2"
+label = "Table 2"
+summary = "Complexities of the LE and AE algorithms (Appendix A), as base-2 logarithms."
+files = ["table2.jl"]
+targets = ["table2"]
+tests = ["test/test_table2.jl"]
+verification = "replication"
+completeness = "complete"
+scope = "all 55 cells, as the rounded base-2 logarithms of the closed forms of Appendix A"
+api = []
+review = "done"
+
+[[claims]]
+id = "table4"
+label = "Table 4"
+summary = "Number $s$ of self-equivalences of the Rijndael, Camellia, Misty and Kasumi S-boxes: 2040, 889 and 4599."
+files = ["table4.jl"]
+targets = ["table4", "misty_889"]
+tests = ["test/test_table4.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = "$s = n(2^n - 1)$ for a power permutation of $\\mathbb{F}_{2^n}$, $n = 7, 8, 9$; misty_889 counts it exhaustively for $n = 7$"
+note = "The check uses power permutations, to which the paper states the Misty and Kasumi S-boxes are affine equivalent; the S-box tables of Camellia, Misty and Kasumi are not loaded."
+api = ["SBox", "gf_monomial_lut", "primitive_polynomial", "is_permutation", "self_affine_equivalences"]
+review = "done"
