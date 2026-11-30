@@ -1,6 +1,7 @@
 // Static server for the built portal, as GitHub Pages serves it: the build folder under a
 // base path (/VBF.jl/), index.html for a folder, HTTP Range requests (206) for the query
-// database, and 404 outside the base path. The browser tests and the screenshots use it.
+// database, compressed HEAD responses, and 404 outside the base path. The browser tests and
+// the screenshots use it.
 //
 //   node serve.mjs [PORT] [BUILD_DIR] [BASE]
 //   defaults: 8430, docs/portal/build (next to this folder), /VBF.jl/
@@ -38,6 +39,13 @@ http.createServer((req, res) => {
   const headers = { "Content-Type": types[path.extname(file)] || "application/octet-stream",
     "Accept-Ranges": "bytes", "Content-Length": end - start + 1, "Cache-Control": "no-store" };
   if (status === 206) headers["Content-Range"] = `bytes ${start}-${end}/${size}`;
+  // As GitHub Pages: a HEAD request without a range, with gzip accepted, gets the headers of the
+  // compressed file. Its Content-Length is then not the size of the file.
+  if (req.method === "HEAD" && status === 200 && /gzip/.test(req.headers["accept-encoding"] || "")
+      && headers["Content-Type"] === "application/octet-stream") {
+    headers["Content-Encoding"] = "gzip";
+    headers["Content-Length"] = Math.floor(size * 0.87);
+  }
   res.writeHead(status, headers);
   if (req.method === "HEAD") { res.end(); return; }
   fs.createReadStream(file, { start, end }).pipe(res);
