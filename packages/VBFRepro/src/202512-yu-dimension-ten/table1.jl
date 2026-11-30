@@ -8,9 +8,12 @@
 #   F3(x) = x^513 + x^192 + x^96 + x^48 + x^33 + x^18 + x^12
 #   Verify: is_quadratic_apn(Fi) for i=1,2,3
 #   Verify: ortho-derivative spectra are pairwise distinct (CCZ-inequivalence)
-# VBF API used: is_quadratic_apn, differential_spectrum, ortho_derivative, conway_polynomial
+#   Verify: an EA map sends F3 to x^3 + Tr(x^9), replayed point by point
+# VBF API used: is_quadratic_apn, differential_spectrum, ortho_derivative, conway_polynomial,
+#               partition_refinement_equivalence, search_solutions
 
 include(joinpath(@__DIR__, "helpers.jl"))
+using VBFSearch.DiscoveryEvidence: GraphWitnesses
 
 const N10 = 10
 const MOD10 = conway_polynomial(N10)  # 1135
@@ -32,6 +35,27 @@ function build_table1_sboxes(modulus::Int = MOD10)
     [polynomial_sbox(N10, exps; modulus = modulus) for exps in TABLE1_EXPONENTS]
 end
 
+# The paper presents F3 as a shorter representative of the class of x^3 + Tr(x^9) (Section 4.1).
+# Exponents of Tr(x^9) over GF(2^10): the cyclotomic coset of 9 modulo 2^10 - 1.
+const TR_X9_EXPS_N10 = unique([mod(9 << k, (1 << N10) - 1) for k in 0:N10-1])
+
+"""
+    table1_shorter_representative(; modulus, timeout_seconds) -> NamedTuple
+
+Find an EA map from F3 of Table 1 to x^3 + Tr(x^9) over GF(2^10), and replay it on all 1024
+points. `verified` is `missing` if the search stops before it finds a map.
+"""
+function table1_shorter_representative(; modulus::Int = MOD10, timeout_seconds::Real = 300)
+    F3 = build_table1_sboxes(modulus)[3]
+    G = polynomial_sbox(N10, vcat([3], TR_X9_EXPS_N10); modulus = modulus)
+    outcome = partition_refinement_equivalence(F3, G; relation = :ea, timeout_seconds)
+    outcome isa Found || return (; verified = missing, outcome)
+    A = only(search_solutions(outcome))
+    columns, constant = Int.(A.linear.cols), Int(A.constant)
+    verified = GraphWitnesses.verify_ea_witness(Int.(F3.lut), Int.(G.lut), columns, constant)
+    (; verified, outcome, columns, constant)
+end
+
 function table1_report(io::IO = stdout)
     print_section(io, "Table 1: 3 CCZ-inequivalent representatives for n=10")
 
@@ -51,8 +75,11 @@ function table1_report(io::IO = stdout)
         print_check(io, "F$i and F$j have distinct ortho-derivative spectra (CCZ-inequivalent)", neq)
     end
 
+    r = table1_shorter_representative(; modulus = mod)
+    print_check(io, "F3 is EA-equivalent to x^3+Tr(x^9): EA map replayed on all 1024 points", r.verified === true)
+
     print_kv(io, "n", N10)
-    print_kv(io, "modulus (Conway x^10+x^3+1)", mod)
+    print_kv(io, "modulus (Conway x^10+x^6+x^5+x^3+x^2+x+1)", mod)
     print_kv(io, "completeness",
              "exact APN check; CCZ-inequivalence via ortho-derivative (sufficient but not necessary)")
 end

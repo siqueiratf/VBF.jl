@@ -1,0 +1,98 @@
+# Portal metadata of this reproduction (schema vbf-paper-1).
+# Reviewed on 2026-11-30 against the paper (Appl. Algebra Eng. Commun. Comput., 2025) and the code
+# of this folder. The audit corrections at the top of README.md (2026-10-10) supersede the older
+# notes. Open (README, reproduction issues): 4 (Proposition 1, EA content), 5 (Example 1 data),
+# 9 (cross-check of Algorithm 1 with QAM inputs only), and Table 2 for n >= 8.
+schema = "vbf-paper-1"
+code = []
+corpora = []
+functions = []
+support = ["helpers.jl", "report.jl"]
+unassigned = []
+
+[[publications]]
+key = "Yu_202512"
+role = "primary"
+
+[[claims]]
+id = "table1"
+label = "Section 4.1 and Table 1"
+summary = 'The quadratic APN functions on $\mathbb{F}_{2^{10}}$ with coefficients in $\mathbb{F}_2$ (29,088 homogeneous functions) form 3 CCZ-classes: $x^3$, $x^9$, and the class of $x^3 + \mathrm{Tr}(x^9)$, with the shorter representative $x^{513} + x^{192} + x^{96} + x^{48} + x^{33} + x^{18} + x^{12}$.'
+files = ["table1.jl"]
+targets = ["table1"]
+tests = ["tests/test_table1.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = 'the three representatives are quadratic APN and pairwise CCZ-inequivalent; an EA map, replayed on all 1024 points, sends the shorter representative to $x^3 + \mathrm{Tr}(x^9)$; the search of about 100 days that gives the classification is not run again'
+api = ["conway_polynomial", "differential_spectrum", "is_quadratic_apn", "ortho_derivative", "partition_refinement_equivalence", "search_solutions"]
+review = "done"
+
+[[claims]]
+id = "theorem1"
+label = "Theorem 1 and Proposition 1"
+summary = 'For a quadratic APN function with coefficients in $\mathbb{F}_2$, the QAM in a normal basis satisfies $H[u+1, v+1] = H[u, v]^2$; the elementwise square of $H$ is again a QAM, of an EA-equivalent function (both results from Yu et al. 2020).'
+files = ["theorem1.jl", "proposition1.jl"]
+targets = ["theorem1", "proposition1"]
+tests = ["tests/test_theorem1.jl", "tests/test_proposition1.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = 'Gold functions in small dimensions: the diagonal property holds, and $H$ and its square are both QAMs'
+note = 'The EA-equivalence part of Proposition 1 is not checked (README, issue 4).'
+api = ["conway_polynomial", "gf_pow", "gold_apn", "is_qam"]
+review = "done"
+
+[[claims]]
+id = "theorem2"
+label = "Theorem 2, Example 1 and Corollary 1"
+summary = 'Cyclically equivalent linear combinations of the rows of $H$ have the same rank, so about $2^n/n$ combinations decide whether $H$ is a QAM.'
+files = ["theorem2.jl", "example1.jl", "corollary1.jl"]
+targets = ["theorem2", "example1", "corollary1"]
+tests = []
+verification = "computational-check"
+completeness = "partial"
+scope = 'Theorem 2: all $2^n - 1$ masks for the Gold functions $x^{2^k+1}$ with $(n, k) = (5, 1), (5, 3), (6, 1)$; Corollary 1: $K$ for $n = 5, \dots, 10$ is within a factor 2 of $2^n/n$'
+note = 'In Example 1(ii), the last equality of the chain is wrong: $\mathrm{Rank}(H[4, :] + H[1, :])$ must be $\mathrm{Rank}(H[4, :] + H[0, :])$. For $a = 1$, $b = 2$ the former rank is 3 and the others are 4 (README, paper issue 1). The report uses a Gold matrix, not the data of the paper (README, issue 5).'
+api = ["conway_polynomial", "gf_pow", "gold_apn", "rank_f2"]
+review = "done"
+
+[[claims]]
+id = "algorithm1"
+label = "Algorithms 1 and 2, Example 2"
+summary = 'The QAM test with the cyclic representatives (Algorithm 1), and the depth-first search over the diagonals of $H$ (Algorithm 2).'
+files = ["algorithm1.jl", "algorithm2.jl", "example2.jl"]
+targets = ["algorithm2", "example2"]
+tests = ["tests/test_algorithm2.jl", "tests/test_example2.jl"]
+verification = "replication"
+completeness = "partial"
+scope = 'Example 2 exactly ($n = 5$: CR, IDlen and ID); $|F_n|$ for $n = 5, 6$; bounded searches for $n = 5, 6$ find APN functions'
+note = 'The cross-check of the fast QAM test uses QAM inputs only (README, issue 9).'
+api = ["conway_polynomial", "gf_mul", "gf_pow", "gf_primitive_element", "gold_apn", "is_qam", "rank_f2"]
+review = "done"
+
+[[claims]]
+id = "table2"
+label = "Section 4.2 and Table 2"
+summary = 'Algorithm 3, the partial search with variables restricted to $F_n$, gives 4, 78, 142, 26 and 45 APN functions for $n = 6, \dots, 10$.'
+files = ["table2.jl", "algorithm3.jl"]
+targets = ["table2", "table2_n7", "algorithm3"]
+tests = ["tests/test_table2.jl"]
+verification = "replication"
+completeness = "partial"
+scope = '$n = 6, 7$: exhaustive, 4 and 78 with the minimum discrete logarithm as the representative; $n = 8, 9$ give 109 and 25, not 142 and 26'
+note = 'Definition 2 does not say which representative of each Frobenius orbit is in $F_n$, and the count depends on that choice (for $n = 8$: 82, 102, 109 or 84 with four natural choices). Algorithm 3 as printed admits no matrix for even $n$, because the self-paired diagonal needs a value in $\mathbb{F}_{2^{n/2}}$; the code keeps that diagonal free (README, paper issues 2 and 3).'
+api = ["conway_polynomial"]
+review = "done"
+
+[[claims]]
+id = "table3"
+label = "Table 3 and the conjecture for n = 11"
+summary = 'Six quadratic APN functions with coefficients in $\mathbb{F}_2$ on $\mathbb{F}_{2^{11}}$ ($x^3$, $x^5$, $x^9$, $x^{17}$, $x^{33}$, $x^3 + \mathrm{Tr}(x^9)$), conjectured to be all the CCZ-classes.'
+files = ["table3.jl"]
+targets = ["table3"]
+tests = ["tests/test_table3.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = 'all six are quadratic APN, and the combined differential and Walsh invariants of their ortho-derivatives are pairwise distinct; the conjecture is not tested'
+note = 'The differential spectrum of the ortho-derivative alone does not separate $x^3$ and $x^{33}$; the Walsh part is necessary, as the paper says.'
+api = ["apn_ea_mugshot", "conway_polynomial", "differential_spectrum", "is_quadratic_apn", "ortho_derivative"]
+review = "done"

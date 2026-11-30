@@ -210,6 +210,9 @@ claim, and one "paper error" recorded in the reproduction does not exist in the 
   3. Add a `print_check` documenting paper issue 1 with the `a=1, b=2` counter-example.
 
 ### 6. The paper's only new contribution is never tied to its claim
+- **RESOLVED (2026-11-30)**: `table1_shorter_representative` finds an EA map from F3 to
+  `x³+Tr(x⁹)` over `GF(2¹⁰)` and replays it on all 1024 points with
+  `GraphWitnesses.verify_ea_witness`. `tests/test_table1.jl` asserts it.
 
 - **Location**: `table1.jl:19-29` builds `x⁵¹³+x¹⁹²+x⁹⁶+x⁴⁸+x³³+x¹⁸+x¹²` but never builds
   `x³+Tr(x⁹)` over `GF(2¹⁰)`.
@@ -228,6 +231,7 @@ claim, and one "paper error" recorded in the reproduction does not exist in the 
   4. Assert the "≤ n terms" claim (7 ≤ 10).
 
 ### 7. Wrong modulus label
+- **RESOLVED (2026-11-30)**: the report label now names `x¹⁰+x⁶+x⁵+x³+x²+x+1` (1135).
 
 - **Location**: `table1.jl:16` (`MOD10 = conway_polynomial(N10)  # 1135`) and `:55`
   `print_kv(io, "modulus (Conway x^10+x^3+1)", mod)`.
