@@ -1,0 +1,132 @@
+# Portal metadata of this reproduction (schema vbf-paper-1).
+# Reviewed on 2026-11-30 against the paper (arXiv:2601.11247v1; the arXiv record has the title
+# "On Known APNs", the PDF has "Observation of known APNs") and the code of this folder. The
+# input census of 716 EA representatives comes from 202509-baudrin-apn-exploration. The saved
+# result files of the full runs (results/) are ignored by git and are not archived.
+# catalog_validation.jl (catalog copy of the fourteen roots) is not used by a target or a test.
+schema = "vbf-paper-1"
+code = []
+corpora = []
+functions = []
+support = ["helpers.jl", "fetch_inputs.jl", "report.jl", "catalog_validation.jl"]
+unassigned = []
+
+[[publications]]
+key = "Gillot_202601"
+role = "primary"
+
+[[publications]]
+key = "Baudrin_202509"
+role = "related"
+
+[[claims]]
+id = "section2"
+label = "Sections 2 and 3, Table 1"
+summary = 'Invariants of Boolean functions from the restriction to pairs of hyperplanes, and the counting function; Table 1 gives the 15 classes of 6-variable Boolean functions with a normalized fourth moment smaller than 2.'
+files = ["section2.jl", "section3.jl", "table1.jl"]
+targets = ["section2", "section3", "table1"]
+tests = ["test/test_section2.jl", "test/test_helpers.jl", "test/test_tables.jl"]
+verification = "replication"
+completeness = "complete"
+scope = 'Table 1: all 150,356 Boolean representatives of the primary classification (fetch_inputs); all 15 printed rows agree'
+note = 'The lift by restriction is an explicit instance of the construction of Brier and Langevin (2003); the paper does not give all its parameters.'
+api = ["VBFTable", "parity", "walsh_hadamard", "algebraic_degree", "anf", "SBox"]
+review = "done"
+
+[[claims]]
+id = "table2"
+label = "Section 5.1, Tables 2 and 3"
+summary = 'The Code-64 representatives of the 14 known CCZ-classes of 6-bit APN functions, with their degrees and invariants, and the cost of the invariants.'
+files = ["table2.jl", "table3.jl"]
+targets = ["table2", "table3"]
+tests = ["test/test_tables.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = 'Table 2: all 14 functions are APN and each one has an EA map to a known CCZ root; Table 3: the graph annihilators, the Gamma- and Delta-ranks and some valuations of the 14 roots'
+note = 'In Table 2, the Code-64 rows are displaced cyclically by five rows from their degree and Gamma columns; the code matches functions by equivalence, not by row. Table 3 does not give enough parameters for all its values.'
+api = ["SBox", "algebraic_degree", "differential_uniformity", "gamma_rank", "delta_rank", "partition_refinement_equivalence", "search_solutions", "rank_f2"]
+review = "done"
+
+[[claims]]
+id = "fact1"
+label = "Lemma 1, Fact 1 and Table 4"
+summary = 'The nonzero components of an APN function in even dimension have at least two distinct normalized fourth moments (Lemma 1); the components of the known 6-bit APN functions fall into 37 Boolean EA-classes at 8 moment levels (Fact 1).'
+files = ["lemma1.jl", "table4.jl"]
+targets = ["lemma1", "table4"]
+tests = ["test/test_extensions.jl", "test/test_tables.jl"]
+verification = "replication"
+completeness = "complete"
+scope = 'all 45,108 nonzero components of the 716 EA representatives: 37 Boolean EA-classes, 8 moment levels, no inconclusive decision; Lemma 1 on all 716 inputs'
+note = 'The header counts of Table 4 do not agree with its list of 37 classes.'
+api = ["algebraic_degree", "differential_uniformity", "gold_apn", "inputbits", "outputbits", "partition_refinement_automorphisms", "partition_refinement_equivalence", "search_solutions"]
+review = "done"
+
+[[claims]]
+id = "fact2"
+label = "Fact 2, Table 5 and Proposition 1"
+summary = 'Each known 6-bit APN function has an affine counting function (Fact 2); the APN functions of type (1, 4) are quadratic (Proposition 1).'
+files = ["table5.jl", "proposition1.jl"]
+targets = ["table5", "proposition1"]
+tests = ["test/test_tables.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = 'Fact 2 on all 716 inputs, with the full degree histograms; the implication of Proposition 1 on all 716 inputs, not the proof'
+note = 'The multiplicities of Table 5 sum to 503, and its number of cubic classes does not agree with the census of 716 EA-classes.'
+api = ["algebraic_degree", "gold_apn", "inputbits"]
+review = "done"
+
+[[claims]]
+id = "fact3"
+label = "Section 6, Lemma 2 and Fact 3"
+summary = 'The set of known 6-bit APN functions is closed under 1-switching; the 1-connection graph of the 14 CCZ-classes has two connected components.'
+files = ["section6.jl", "lemma2.jl"]
+targets = ["section6", "lemma2"]
+tests = ["test/test_tables.jl", "test/test_extensions.jl"]
+verification = "replication"
+completeness = "complete"
+scope = 'all 716 parents, 45,108 projections and 20,674 nonzero completions; every APN completion has a checked graph map into a known root; two components'
+note = 'The APN column of the paper counts the directions of a quotient basis, not all the nonzero combinations; the number of classes in that column depends on the choice of basis.'
+api = ["F2AffineMap", "SBox", "VBFTable", "apn_extension_space", "apn_extensions", "differential_uniformity", "search_solutions"]
+review = "done"
+
+[[claims]]
+id = "fact4"
+label = "Section 7, Fact 4 and Table 6"
+summary = 'The set of known 6-bit APN functions is closed under 2-switching: 466,116 backtracking runs over the codimension-2 subfunctions.'
+files = ["table6.jl"]
+targets = ["table6"]
+tests = ["test/test_tables.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = '28 of 9,114 seed projections (two from each CCZ seed): 48 APN completions, 46 matched to known roots, one inconclusive and one unclassified at the time limit'
+note = 'The paper prints 615 subspaces of codimension 2; the Gaussian binomial gives 651, and 716 x 651 = 466,116 as the paper says.'
+api = ["VBFTable", "apn_extensions", "extract_linear_subspaces_bounded", "gold_apn", "parity", "search_solutions"]
+review = "done"
+
+[[claims]]
+id = "fact5"
+label = "Section 8, Lemmas 3 and 4, Fact 5 and Table 7"
+summary = 'Two extension tests (Lemmas 3 and 4); among bihomogeneous two-level maps of type (1.75, 4), the only APN classes are those of the Dublin permutation (Fact 5).'
+files = ["section8.jl", "lemma3.jl", "lemma4.jl", "table7.jl"]
+targets = ["section8", "lemma3", "lemma4", "table7"]
+tests = ["test/test_extensions.jl", "test/test_tables.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = 'Table 7: three of four configurations agree; Section 8: all 14 seed types, 30,128 bounded evaluations, no extension candidate; Lemmas 3 and 4 on Gold examples'
+note = 'For the second seed count of Table 7, the primary data give 7, the paper prints 6 (the cubic seeds only). The run does not reproduce the 506,880 APN functions of Fact 5.'
+api = ["F2LinearMap", "VBFTable", "algebraic_degree", "apn_extension_tests", "apn_extensions", "partition_refinement_automorphisms", "rank_f2", "span_from_basis"]
+review = "done"
+
+[[claims]]
+id = "fact6"
+label = "Section 9, Fact 6 and Tables 8 and 9"
+summary = 'The bent 3-spaces in the components of the known APN functions (Table 8), and all APN extensions of the 13 classes of (6, 3)-bent functions are known: 150 EA-classes (Fact 6).'
+files = ["table8.jl", "table9.jl"]
+targets = ["table8", "table9"]
+tests = ["test/test_tables.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = 'Table 8: all 716 inputs, 3,455 bent 3-spaces, all 11 printed rows agree; Table 9: the 13 bent seeds with a time limit, four completions matched to known roots'
+note = 'The bounded run does not show the eight empty extension sets or the union of 150 EA-classes. The rows of Table 9 overlap, so their sum is not the union; the text says 8 of 14, but there are 13 bent classes.'
+api = ["VBFTable", "apn_extensions", "extract_linear_subspaces_bounded", "gold_apn", "proves_emptiness", "search_solutions"]
+review = "done"
