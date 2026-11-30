@@ -7,7 +7,7 @@
 #   1. Print banner (paper title, parameters, scope)
 #   2. Section IV  — V_A construction and RREF (section4_report)
 #   3. Algorithm 1 — bounded Phase 1 sampling (algorithm1_report)
-#   4. Theorem 4   — CCZ-class structure via Table VII (theorem4_report)
+#   4. Theorem 4   — CCZ-class structure on the artifact representatives (theorem4_report)
 #   5. Table II    — σ-signature distinctness (table2_report)
 #   6. Table III   — CCZ-class vs V_A membership (table3_report)
 # VBF API used: print_banner, print_section, print_kv
@@ -30,7 +30,7 @@ function paper_report(
     print_kv("Section IV  (V_A via RREF)", "exact", io)
     print_kv("Algorithm 1 (Phase 1 sampling)", "bounded — $(sample_size) samples, seed $(seed)", io)
     print_kv("Phase 2     (Gröbner basis / msolve)", "exact — open-source GB over GF(2), no Magma", io)
-    print_kv("Theorem 4   (Table VII S-box checks)", "exact", io)
+    print_kv("Theorem 4   (artifact S-box checks; Table VII not evaluated)", "exact", io)
     print_kv("Table II    (σ-signature distinctness)", "exact", io)
     print_kv("Table III   (CCZ-class vs V_A)", "exact", io)
     print_kv("Phase 4/5   (database comparison)", "not executed — requires sboxU + BBL2021 data", io)

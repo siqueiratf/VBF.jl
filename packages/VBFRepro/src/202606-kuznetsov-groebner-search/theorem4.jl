@@ -1,11 +1,12 @@
-# Implements Theorem 4 — CCZ-class structure of V_A (cross-checks Table VII)
+# Implements Theorem 4 — CCZ-class structure of V_A, on the artifact representatives
+# (the printed Table VII is not evaluated: its LUTs differ; README, reproduction issue 4)
 # Paper: Kuznetsov (2026), "Quadratic APN Functions in Dimension 8 via
 #        Gröbner Basis Search in a Self-Equivalence Subspace",
 #        IEEE Trans. Inf. Theory (2026) / arXiv:2606.11967
 # Section: VI — CCZ Classification of APN Functions in V_A (Theorem 4)
 #
 # Pseudocode:
-#   For each of the 6 CCZ-class representatives (Table VII):
+#   For each of the 6 CCZ-class representatives of the author's artifact:
 #   1. Verify |LUT| = 256
 #   2. Verify differential_uniformity = 2  (APN)
 #   3. Verify algebraic_degree = 2          (quadratic)
@@ -39,7 +40,7 @@ end
 
 function theorem4_report(io::IO = stdout)
     r = theorem4_run()
-    print_section("Theorem 4 — CCZ-class structure (Table VII S-box verification)", io)
+    print_section("Theorem 4 — CCZ-class structure (artifact representatives, not Table VII)", io)
 
     expected_va     = Dict(:class_a => true,  :class_b => false,
                            :class_c => false, :class_d => false,

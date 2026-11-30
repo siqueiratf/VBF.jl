@@ -1,0 +1,89 @@
+# Portal metadata of this reproduction (schema vbf-paper-1).
+# Reviewed on 2026-11-30 against the paper (arXiv:2606.11967) and the code of this folder. The
+# current audit at the top of README.md (2026-10-10) supersedes the historical review below it.
+# The six representatives come from the author's artifact (ccz_verify_representatives.m), not
+# from the printed Table VII. Not reproduced: Theorem 5 and Table IV, the Table VI hashes,
+# Table VII. solve_n7_class16.jl is an extra n = 7 experiment that no claim of the paper uses.
+schema = "vbf-paper-1"
+code = ["codes_mencioned_in_original_paper/ccz_verify_representatives.m"]
+corpora = ["edelpott2009_n8", "beierleleanderperrin2022_n8"]
+functions = []
+support = ["helpers.jl", "anf.jl", "report.jl"]
+unassigned = ["solve_n7_class16.jl"]
+
+[[publications]]
+key = "Kuznetsov_202600"
+role = "primary"
+
+[[publications]]
+key = "Edel_200900"
+role = "related"
+
+[[claims]]
+id = "section4"
+label = "Section IV, the subspace V_A"
+summary = 'The linear map $A$ of order 5 and the subspace $V_A = \{F : F \circ A = A \circ F\}$ of quadratic functions on $\mathbb{F}_2^8$: the system $M_A$ has rank 184, so $\dim V_A = 40$.'
+files = ["section4.jl", "exhaustive_phase2.jl"]
+targets = ["section4"]
+tests = ["test/test_section4.jl", "test/test_projection.jl"]
+verification = "replication"
+completeness = "complete"
+scope = '$A^5 = I$ and $A^k \ne I$ for $k < 5$; rank 184 and 40 free coordinates; the slice geometry: rank 24 on the intra-slice columns, 168 on the center columns, so $2^{40}$ slices meet $V_A$'
+note = 'Section IV-E of the paper is wrong: the projection of $V_A$ onto the center coefficients is injective, so each NL=4 slice contains at most one element of $V_A$, and $2^{40}$ slices meet $V_A$, not $2^{16}$. The coverage of Table I (0.65 percent) and the estimate of Section VII-C (54 days) are therefore wrong (README, paper issue 1).'
+api = ["rref_f2!"]
+review = "done"
+
+[[claims]]
+id = "algorithm1"
+label = "Algorithm 1, Phase 1"
+summary = 'Random sampling in $V_A$, by the RREF parameterization, finds APN center functions.'
+files = ["algorithm1.jl"]
+targets = ["algorithm1"]
+tests = ["test/test_algorithm1.jl"]
+verification = "replication"
+completeness = "partial"
+scope = 'bounded sampling with replacement; it never reports full coverage; the APN density experiment ($10^8$ samples) is not run'
+api = ["SBox", "differential_uniformity"]
+review = "done"
+
+[[claims]]
+id = "phase2"
+label = "Section V-B, Phase 2"
+summary = 'A Gröbner basis computation enumerates all APN functions in the NL=4 slice through an APN center.'
+files = ["phase2.jl"]
+targets = ["phase2"]
+tests = ["test/test_phase2.jl"]
+verification = "replication"
+completeness = "partial"
+scope = 'two slices of the author: the open-source Gröbner basis (AlgebraicSolving, msolve) gives exactly the same set of functions as the paper; the 428 slices are not run again'
+note = 'The paper uses Magma. Condition (2) of Remark 8 is always true, because $a$ is in the kernel of $L_a$, so the code leaves it out. Section V-B(1) says that each APN function in the slice of $F_0$ is in $V_A$; Table III shows that this is false (README, paper issues 2 and 5).'
+api = ["SBox", "differential_uniformity"]
+review = "done"
+
+[[claims]]
+id = "theorem4"
+label = "Theorem 4, Tables II and III"
+summary = 'The 566 APN functions found fall into six CCZ-classes; CLASS-A and the Gold classes E and F intersect $V_A$, the classes B, C and D do not.'
+files = ["theorem4.jl", "table2.jl", "table3.jl"]
+targets = ["theorem4", "table2", "table3"]
+tests = ["test/test_theorem4.jl", "test/test_table2.jl", "test/test_table3.jl"]
+verification = "computational-check"
+completeness = "partial"
+scope = 'the six artifact representatives: APN, degree 2, not permutations; their six invariants are distinct, E and F are the Gold classes of $x^3$ and $x^9$; A, E, F are in $V_A$ and B, C, D are not'
+note = 'So $V_A$ contains APN functions, but the class index of Beierle, Brinkmann and Leander (2021) reports none. The printed Table VII is not evaluated: its four rows realize only three CCZ-classes, and its row CLASS-B is a Gold function (README, paper issue 4).'
+api = ["algebraic_degree", "differential_uniformity", "is_permutation", "absolute_walsh_spectrum", "differential_spectrum", "gold_apn", "ortho_derivative", "sigma_key"]
+review = "done"
+
+[[claims]]
+id = "theorem6"
+label = "Theorem 6, the main result"
+summary = 'The 500 functions of CLASS-A to CLASS-D are CCZ-inequivalent to all functions of the Beierle et al. 2025 database, of the 12,921 instances of the BBL2021 database, and to the Gold functions; the paper presents the four classes as new.'
+files = ["theorem6.jl", "theorem6_exact.jl", "novelty.jl", "novelty_report.jl"]
+targets = ["theorem6", "theorem6_exact", "novelty"]
+tests = ["test/test_theorem6_exact.jl", "test/test_theorem6_coverage.jl", "test/test_novelty.jl"]
+verification = "computational-check"
+completeness = "complete"
+scope = 'explicit EA maps, replayed on all 256 points, send the representatives A, B, C, D to the members 18, 5, 3 and 4 of the catalog corpus edelpott2009_n8; the invariants have no match in the 12,923 entries of beierleleanderperrin2022_n8'
+note = 'The four classes are not new: they are in the classification of Edel and Pott (2009). The inequivalences of Theorem 6 against the two databases hold, but those databases do not contain all the functions published before 2020. The scan of the 3,775,599 functions of the 2025 database is a local log only, not a run in the repository.'
+api = ["partition_refinement_equivalence", "search_solutions", "sigma_hash", "sigma_key", "gold_apn", "algebraic_degree", "differential_uniformity", "VBFCatalog.load_catalog", "VBFCatalog.corpus_function", "VBFCatalog.corpus_info", "VBFCatalog.catalog_path"]
+review = "done"

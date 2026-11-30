@@ -207,6 +207,9 @@ numbers, test counts, and resolution plans are superseded by this status.
   3. Add it to `runtests.jl` behind an index-present guard.
 
 ### 4. The reproduction never evaluates Table VII but claims to
+- **PARTLY RESOLVED (2026-11-30)**: step 4 is done. `theorem4.jl`, `report.jl` and the
+  `representative_sboxes` docstring now name the artifact as the source and say that
+  Table VII is not evaluated. Steps 1 to 3 (`table7.jl`) remain open.
 
 - **Location**: `theorem4.jl:1-8` header ("cross-checks Table VII"), `:42`
   `print_section("... (Table VII S-box verification)")`; `helpers.jl:242-250` docstring ("The

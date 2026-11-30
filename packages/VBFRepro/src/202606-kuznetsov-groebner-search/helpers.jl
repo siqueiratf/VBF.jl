@@ -202,13 +202,14 @@ function in_va(
     true
 end
 
-# ─── Representative S-boxes (Table VII) ──────────────────────────────────────
+# ─── Representative S-boxes (author's artifact, not the printed Table VII) ────
 
 """
-The six representative S-boxes from Table VII / Table III of the paper
-(one genuine CCZ-class representative per class).  Source: the author's
-artifact `codes_mencioned_in_original_paper/ccz_verify_representatives.m`
-(github.com/KuznetsovKarazin/apn-gb-search).  Per Table III, CLASS-A, E, F
+The six CCZ-class representatives of Table III, one per class.  Source: the
+author's artifact `codes_mencioned_in_original_paper/ccz_verify_representatives.m`
+(github.com/KuznetsovKarazin/apn-gb-search).  These LUTs are not the ones printed in
+Table VII of the paper (for example, the printed CLASS-A starts 0,0,0,63,0,42,97,116);
+the printed table is not evaluated (README, reproduction issue 4).  Per Table III, CLASS-A, E, F
 lie inside V_A (F∘A = A∘F); CLASS-B, C, D lie outside.  CLASS-E is a V_A
 copy of Gold x³/x¹²⁹; CLASS-F a V_A copy of Gold x⁹/x³³ (note these are the
 self-equivalent copies, NOT the canonical monomials, which are not in V_A).
